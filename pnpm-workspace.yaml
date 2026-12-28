@@ -29,3 +29,8 @@ overrides:
     '@types/node@*': 'catalog:'
     vite@*: 'catalog:'
     vitest@*: 'catalog:'
+
+minimumReleaseAge: 0
+
+allowBuilds:
+    esbuild: false
