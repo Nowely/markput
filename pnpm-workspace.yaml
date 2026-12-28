@@ -34,3 +34,8 @@ minimumReleaseAge: 0
 
 allowBuilds:
     esbuild: false
+
+autoDedupe: true
+
+lockfile:
+    includeResolutionSettings: true
