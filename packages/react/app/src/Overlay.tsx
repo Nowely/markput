@@ -1,5 +1,6 @@
-import {useOverlay} from '@markput/react'
 import {useEffect, useMemo, useState} from 'react'
+
+import {useOverlay} from '@markput/react'
 
 import {MENTIONS, TAGS} from './content'
 

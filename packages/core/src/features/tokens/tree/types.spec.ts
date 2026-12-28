@@ -61,11 +61,9 @@ describe('tree contract types', () => {
 			insertAfter: (text: string) => boolean
 			mergeWith: (next: TreeNode) => boolean
 		}>()
-		// NodeAnchor: text offsets, boundary forms, document edges — the annotation is the check
-		const start: NodeAnchor = 'start'
-		const end: NodeAnchor = 'end'
-		void start
-		void end
+		// NodeAnchor: text offsets, boundary forms, document edges
+		expectTypeOf<'start'>().toExtend<NodeAnchor>()
+		expectTypeOf<'end'>().toExtend<NodeAnchor>()
 		// Mark interiors are NOT anchorable (spec §2.3): they are reached through slot text nodes
 		expectTypeOf<{node: MarkNode; offset: number}>().not.toExtend<NodeAnchor>()
 		// TransactionResult carries the one field production reads — growing it back must be deliberate

@@ -605,6 +605,7 @@ describe('rowKeys control guard', () => {
 		expect(store.tokens.value()).toBe('one\n\ntwo\n\n')
 	})
 })
+
 /**
  * THE ROW KEYMAP, one case per rule × caret position × depth. Every case is stated over a
  * document with KINDS and, where the rule is about depth, over a NESTED one: the ladder's two

@@ -8,7 +8,7 @@ export const useFetch = <T,>(url: string, deps: unknown[]) => {
 		fetch(url, {signal: abortController.signal})
 			.then(res => res.json())
 			.then(setData)
-			.catch(error => {
+			.catch((error: unknown) => {
 				// Ignore aborts triggered during cleanup to avoid noisy test errors.
 				if (error instanceof DOMException && error.name === 'AbortError') return
 				console.error(error)

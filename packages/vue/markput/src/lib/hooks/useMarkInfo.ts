@@ -1,6 +1,7 @@
+import {inject} from 'vue'
+
 import type {MarkInfo} from '@markput/core'
 import {toMarkInfo} from '@markput/core'
-import {inject} from 'vue'
 
 import {TOKEN_KEY} from '../providers/tokenKey'
 

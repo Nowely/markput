@@ -1,7 +1,8 @@
 <script lang="ts">
+import {defineComponent, h, markRaw, provide, toRef, type PropType, type VNode} from 'vue'
+
 import type {TreeNode} from '@markput/core'
 import {renderSubscription} from '@markput/core'
-import {defineComponent, h, markRaw, provide, toRef, type PropType, type VNode} from 'vue'
 
 import {useMarkput} from '../lib/hooks/useMarkput'
 import {useStore} from '../lib/hooks/useStore'

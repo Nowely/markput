@@ -504,6 +504,7 @@ describe('mergeWith', () => {
 		expect(store.tokens.value()).toBe('he@[x]llo')
 	})
 })
+
 describe('row removal and duplication at the document end (review findings)', () => {
 	it('removing the document-final row takes the previous separator with it', () => {
 		const store = rowSetup('alpha\n\nbeta')
@@ -720,6 +721,7 @@ describe('moveTo', () => {
 		expect(rootRows(store)[0].moveTo(atRoot(1))).toBe(false)
 	})
 })
+
 describe('entering a fresh row', () => {
 	/**
 	 * A markup with a LITERAL PREFIX — the only shape that can tell the three old new-row caret

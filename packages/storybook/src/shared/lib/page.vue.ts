@@ -1,9 +1,10 @@
-import type {MarkputHandle} from '@markput/core'
 import type {composeStories as composeStoriesType} from '@storybook/vue3-vite'
 import {composeStories} from '@storybook/vue3-vite'
 import {render} from 'vitest-browser-vue'
 import type {Component, PropType} from 'vue'
 import {defineComponent, h, ref, shallowRef} from 'vue'
+
+import type {MarkputHandle} from '@markput/core'
 
 import {findEditingHost} from './dom'
 import type {Echoed, EchoOptions, Mounted, MountedHandle, Remountable, StoryAnnotations} from './page.shared'

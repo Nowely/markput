@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import {denote} from '@markput/vue'
 import {computed, ref} from 'vue'
+
+import {denote} from '@markput/vue'
 
 import {DOCS_URL, GITHUB_URL, INITIAL_VALUE, MentionMarkup, STORYBOOK_URL, TagMarkup} from './content'
 import Editor from './Editor.vue'

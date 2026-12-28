@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import {computed, onScopeDispose, ref, watchEffect} from 'vue'
+
 import {ROW_MENU_ITEMS, getAlwaysShowHandle} from '@markput/core'
 import type {RowBox} from '@markput/core'
-import {computed, onScopeDispose, ref, watchEffect} from 'vue'
 
 import {useMarkput} from '../lib/hooks/useMarkput'
 import {useStore} from '../lib/hooks/useStore'

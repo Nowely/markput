@@ -1,7 +1,8 @@
-import type {TreeNode} from '@markput/core'
-import {renderSubscription} from '@markput/core'
 import type {CSSProperties} from 'react'
 import {memo, useMemo} from 'react'
+
+import type {TreeNode} from '@markput/core'
+import {renderSubscription} from '@markput/core'
 
 import {useMarkput} from '../lib/hooks/useMarkput'
 import {TokenContext} from '../lib/providers/TokenContext'

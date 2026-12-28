@@ -1,5 +1,6 @@
-import type {MarkProps} from '@markput/react'
 import {useEffect} from 'react'
+
+import type {MarkProps} from '@markput/react'
 
 /**
  * The one fixture of `renderCount.spec.ts` that a `MarkSpec` cannot express. Its render-counting

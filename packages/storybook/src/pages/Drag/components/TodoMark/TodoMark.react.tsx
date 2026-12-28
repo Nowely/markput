@@ -1,6 +1,7 @@
+import {useState} from 'react'
+
 import {useMark, useMarkput} from '@markput/react'
 import type {MarkProps} from '@markput/react'
-import {useState} from 'react'
 
 import styles from './TodoMark.module.css'
 

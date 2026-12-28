@@ -1,6 +1,7 @@
 <script setup lang="ts" generic="TMarkProps = MarkProps, TOverlayProps extends CoreOption['overlay'] = OverlayProps">
-import {type CoreOption, type CoreSlots, Store} from '@markput/core'
 import {computed, markRaw, provide, toRaw, watch} from 'vue'
+
+import {type CoreOption, type CoreSlots, Store} from '@markput/core'
 
 import {STORE_KEY} from '../lib/providers/storeKey'
 import type {MarkedInputProps, MarkProps, OverlayProps} from '../types'

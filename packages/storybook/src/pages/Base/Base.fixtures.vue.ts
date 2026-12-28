@@ -1,5 +1,6 @@
-import type {RowProps} from '@markput/vue'
 import {defineComponent} from 'vue'
+
+import type {RowProps} from '@markput/vue'
 
 import Button from '../../shared/components/Button/Button.vue'
 

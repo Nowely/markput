@@ -1,6 +1,7 @@
+import {createContext, useContext, useMemo} from 'react'
+
 import type {MarkProps} from '@markput/react'
 import {MarkedInput} from '@markput/react'
-import {createContext, useContext, useMemo} from 'react'
 
 import {MentionMarkup, TagMarkup} from './content'
 import {SuggestionOverlay} from './Overlay'

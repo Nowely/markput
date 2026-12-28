@@ -5,7 +5,7 @@ prev: false
 title: "SpanProps"
 ---
 
-Defined in: [react/markput/src/types.ts:33](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L33)
+Defined in: [react/markput/src/types.ts:34](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L34)
 
 Props passed to the global `Span` — the component that paints a TEXT token.
 
@@ -27,7 +27,7 @@ caret cannot resolve into it.
 children?: ReactNode;
 ```
 
-Defined in: [react/markput/src/types.ts:21](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L21)
+Defined in: [react/markput/src/types.ts:22](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L22)
 
 Rendered children content (ReactNode) for nested marks
 
@@ -43,7 +43,7 @@ Rendered children content (ReactNode) for nested marks
 meta?: string;
 ```
 
-Defined in: [react/markput/src/types.ts:19](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L19)
+Defined in: [react/markput/src/types.ts:20](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L20)
 
 Additional metadata for the mark
 
@@ -59,7 +59,7 @@ Additional metadata for the mark
 ref?: RefCallback<HTMLElement>;
 ```
 
-Defined in: [react/markput/src/types.ts:35](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L35)
+Defined in: [react/markput/src/types.ts:36](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L36)
 
 Spread onto the element the component renders — see [RowProps.ref](/api/interfaces/rowprops/#ref) for the same rule.
 
@@ -71,7 +71,7 @@ Spread onto the element the component renders — see [RowProps.ref](/api/interf
 value?: string;
 ```
 
-Defined in: [react/markput/src/types.ts:17](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L17)
+Defined in: [react/markput/src/types.ts:18](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L18)
 
 Main content value of the mark
 

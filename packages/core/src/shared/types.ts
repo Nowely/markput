@@ -16,6 +16,7 @@ import type {Anchors} from '../features/tokens/tree/types'
  *
  * Without augmentation, `Slot` falls back to `unknown`.
  */
+// oxlint-disable-next-line typescript/no-empty-object-type -- module augmentation target
 export interface SlotRegistry {}
 
 /** Framework-provided component type. Resolves to `unknown` unless `SlotRegistry` is augmented. */

@@ -1,6 +1,7 @@
+import {shallowRef, onUnmounted, type Ref} from 'vue'
+
 import {effect, readSelected} from '@markput/core'
 import type {SignalValues, Store, Selectable, ObjectSelector} from '@markput/core'
-import {shallowRef, onUnmounted, type Ref} from 'vue'
 
 import {useStore} from './useStore'
 

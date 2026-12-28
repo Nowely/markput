@@ -66,7 +66,7 @@ import type {RowNode, TreeNode} from './tree/types'
  */
 
 /** Keeps a measured call's result observable so nothing is optimized out. */
-let sink = 0
+export let sink = 0
 
 const SEPARATOR = '\n'
 

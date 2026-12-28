@@ -1,6 +1,7 @@
-import {MarkedInput} from '@markput/vue'
 import type {PropType} from 'vue'
 import {computed, defineComponent, reactive} from 'vue'
+
+import {MarkedInput} from '@markput/vue'
 
 import {defineMark} from '../../shared/lib/marks'
 import type {PageArgs} from '../../shared/lib/stories'

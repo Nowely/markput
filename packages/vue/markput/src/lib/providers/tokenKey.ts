@@ -1,5 +1,6 @@
-import type {TreeNode} from '@markput/core'
 import type {InjectionKey, Ref} from 'vue'
+
+import type {TreeNode} from '@markput/core'
 
 /**
  * Render-time token context: `depth` arrives from the tree map by construction (a top-level

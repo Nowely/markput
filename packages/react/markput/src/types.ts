@@ -1,3 +1,5 @@
+import type {ComponentType, ElementType, ReactNode, RefCallback} from 'react'
+
 import type {
 	CoreOption,
 	CoreSlotProps,
@@ -7,7 +9,6 @@ import type {
 	RowNode,
 	Suggestion,
 } from '@markput/core'
-import type {ComponentType, ElementType, ReactNode, RefCallback} from 'react'
 
 /**
  * Props passed to Mark components.

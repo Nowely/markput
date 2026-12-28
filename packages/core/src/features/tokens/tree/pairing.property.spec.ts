@@ -220,6 +220,7 @@ describe('pairing: the content gate', () => {
 		expect(tree.roots().map(node => node.id)).toEqual(ids)
 	})
 })
+
 /**
  * The docstring's central claim about the mover, made checkable: the splice is the narrowest
  * CHANGED RANGE of lines, which under nesting is tighter than the common ancestor's span. Nothing

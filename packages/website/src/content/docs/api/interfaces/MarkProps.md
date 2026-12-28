@@ -5,7 +5,7 @@ prev: false
 title: "MarkProps"
 ---
 
-Defined in: [react/markput/src/types.ts:15](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L15)
+Defined in: [react/markput/src/types.ts:16](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L16)
 
 Props passed to Mark components.
 
@@ -21,7 +21,7 @@ Props passed to Mark components.
 children?: ReactNode;
 ```
 
-Defined in: [react/markput/src/types.ts:21](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L21)
+Defined in: [react/markput/src/types.ts:22](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L22)
 
 Rendered children content (ReactNode) for nested marks
 
@@ -33,7 +33,7 @@ Rendered children content (ReactNode) for nested marks
 meta?: string;
 ```
 
-Defined in: [react/markput/src/types.ts:19](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L19)
+Defined in: [react/markput/src/types.ts:20](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L20)
 
 Additional metadata for the mark
 
@@ -45,6 +45,6 @@ Additional metadata for the mark
 value?: string;
 ```
 
-Defined in: [react/markput/src/types.ts:17](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L17)
+Defined in: [react/markput/src/types.ts:18](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L18)
 
 Main content value of the mark

@@ -1,6 +1,7 @@
+import {useState} from 'react'
+
 import type {MarkProps} from '@markput/react'
 import {MarkedInput} from '@markput/react'
-import {useState} from 'react'
 
 import {Mark} from '../../shared/lib/marks'
 

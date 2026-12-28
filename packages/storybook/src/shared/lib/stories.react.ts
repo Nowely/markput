@@ -1,6 +1,7 @@
+import type {Meta, StoryObj} from '@storybook/react-vite'
+
 import type {MarkedInputProps, MarkProps} from '@markput/react'
 import {MarkedInput} from '@markput/react'
-import type {Meta, StoryObj} from '@storybook/react-vite'
 
 /**
  * The story-authoring seam. `stories.react.ts` and `stories.vue.ts` expose the same three

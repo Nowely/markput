@@ -535,6 +535,7 @@ describe('adopt: ported reconcile fixtures', () => {
 		expect(stripIds(snapshot(tree.roots()))).toEqual(stripIds(slotParser.parse('#[a]')))
 	})
 })
+
 const textAnchorOf = (anchor: NodeAnchor): {node: TextNode; offset: number} => {
 	if (typeof anchor === 'string' || !('node' in anchor)) throw new Error('expected a text anchor')
 	return anchor

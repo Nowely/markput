@@ -133,6 +133,7 @@ describe('API: the caret an edit leaves', () => {
 		}
 	)
 })
+
 /**
  * THE EDITOR FOLLOWS ITS OWN CARET. Every caret in this editor is written programmatically, and a
  * programmatic `Selection.collapse` scrolls nothing — so typing at the end of a long page put the

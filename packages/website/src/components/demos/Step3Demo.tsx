@@ -1,5 +1,6 @@
-import {MarkedInput, useOverlay} from '@markput/react'
 import {type RefObject, useEffect, useState} from 'react'
+
+import {MarkedInput, useOverlay} from '@markput/react'
 
 const userStyle: React.CSSProperties = {display: 'inline-flex', gap: '0.5rem'}
 const userClickableStyle: React.CSSProperties = {display: 'flex', padding: '0.5rem', cursor: 'pointer'}

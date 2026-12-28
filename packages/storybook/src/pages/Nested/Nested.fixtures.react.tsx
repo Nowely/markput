@@ -1,8 +1,10 @@
 // oxlint-disable jsx_a11y/prefer-tag-over-role -- a nested mark shell can contain interactive children
-import type {MarkProps} from '@markput/react'
-import {MarkedInput, useMark, useMarkInfo} from '@markput/react'
+
 import type {ElementType} from 'react'
 import {useState} from 'react'
+
+import type {MarkProps} from '@markput/react'
+import {MarkedInput, useMark, useMarkInfo} from '@markput/react'
 
 import {useTab} from '../../shared/components/Tabs'
 import {defineMark} from '../../shared/lib/marks'

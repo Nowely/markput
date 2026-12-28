@@ -1,6 +1,7 @@
-import type {Markup} from '@markput/core'
 import {afterEach, describe, expect, it} from 'vite-plus/test'
 import {page, userEvent} from 'vite-plus/test/browser'
+
+import type {Markup} from '@markput/core'
 
 import {getElement, rowsOf, textSurfaces} from '../../shared/lib/dom'
 import {focusAtEnd, verifyCaretPosition} from '../../shared/lib/focus'
@@ -320,6 +321,7 @@ describe('API: the row menu', () => {
 		await expect.poll(() => getElement(page.getByText('Heading 1')).className).not.toBe(before)
 	})
 })
+
 /**
  * A POPUP THAT WOULD NOT FIT OPENS WHERE IT FITS. Both popups were positioned by
  * `anchor.bottom + gap` and nothing else, so at the bottom of a page a menu was measured at

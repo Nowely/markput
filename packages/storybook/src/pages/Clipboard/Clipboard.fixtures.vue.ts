@@ -1,5 +1,6 @@
-import {MarkedInput} from '@markput/vue'
 import {computed, defineComponent, ref} from 'vue'
+
+import {MarkedInput} from '@markput/vue'
 
 import {Mark} from '../../shared/lib/marks'
 

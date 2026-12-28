@@ -1,7 +1,8 @@
-import type {Option, RowProps} from '@markput/react'
-import {Atomic, useControlRef} from '@markput/react'
 import type {ReactNode} from 'react'
 import {useCallback, useState} from 'react'
+
+import type {Option, RowProps} from '@markput/react'
+import {Atomic, useControlRef} from '@markput/react'
 
 import {Due, Effort, Highlight, Link, Mention, Status, Who} from './marks'
 import {theme} from './theme'

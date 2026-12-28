@@ -6,7 +6,6 @@ const globalTypes = {
 	showPlainValue: {
 		name: 'Plain Value',
 		description: 'Plain value panel position',
-		defaultValue: 'right',
 		toolbar: {
 			icon: 'sidebaralt',
 			items: [
@@ -20,20 +19,10 @@ const globalTypes = {
 
 export const annotationsBase = {
 	globalTypes,
+	initialGlobals: {showPlainValue: 'right'},
 	parameters: {
 		controls: {
-			hideNoControlsWarning: true,
 			expanded: true,
-		},
-		options: {
-			storySort: {
-				method: 'alphabetical',
-				order: ['Markput', 'Styled', 'API'],
-				locales: 'en-US',
-			},
-		},
-		docs: {
-			codePanel: true,
 		},
 	},
 }

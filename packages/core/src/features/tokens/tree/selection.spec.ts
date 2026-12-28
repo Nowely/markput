@@ -63,6 +63,7 @@ describe('createSelection', () => {
 			caret(harness, 5)
 			expect(rangeOf(harness)).toEqual({start: 5, end: 5})
 		})
+
 		it('collapses an extended selection', () => {
 			const harness = build('hello')
 			harness.selection.selectAll()
@@ -75,11 +76,13 @@ describe('createSelection', () => {
 		it('returns false when the value is empty', () => {
 			expect(build('').selection.isAllSelected()).toBe(false)
 		})
+
 		it('returns false when the selection is collapsed', () => {
 			const harness = build('hello')
 			caret(harness, 2)
 			expect(harness.selection.isAllSelected()).toBe(false)
 		})
+
 		it('returns false for a caret that COINCIDES with both document edges', () => {
 			// The case the assertion above cannot reach, and the one that made this rule
 			// load-bearing rather than decorative: a document whose whole content is a typed row
@@ -103,11 +106,13 @@ describe('createSelection', () => {
 
 			expect(store.tokens.selection.isAllSelected()).toBe(false)
 		})
+
 		it('returns false for a partial range', () => {
 			const {tree, selection} = build('hello')
 			selection.select(anchorAt(tree.roots(), 1), anchorAt(tree.roots(), 3))
 			expect(selection.isAllSelected()).toBe(false)
 		})
+
 		it('returns true when range spans the entire value', () => {
 			// STORE-based on purpose, and measured: this case is the second killer of
 			// `selectAll`'s node anchors (replacing them with the `'start'`/`'end'` edges fails

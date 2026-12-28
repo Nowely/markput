@@ -5,7 +5,7 @@ prev: false
 title: "RowProps"
 ---
 
-Defined in: [react/markput/src/types.ts:44](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L44)
+Defined in: [react/markput/src/types.ts:45](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L45)
 
 Props passed to a ROW KIND's component — what `option.row.Component` receives.
 
@@ -20,7 +20,7 @@ not the document's, so they never reach a component and no caret may enter them.
 children?: ReactNode;
 ```
 
-Defined in: [react/markput/src/types.ts:48](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L48)
+Defined in: [react/markput/src/types.ts:49](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L49)
 
 The row's own inline content, already rendered.
 
@@ -32,7 +32,7 @@ The row's own inline content, already rendered.
 className?: string;
 ```
 
-Defined in: [react/markput/src/types.ts:80](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L80)
+Defined in: [react/markput/src/types.ts:81](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L81)
 
 ***
 
@@ -42,7 +42,7 @@ Defined in: [react/markput/src/types.ts:80](https://github.com/Nowely/marked-inp
 depth: number;
 ```
 
-Defined in: [react/markput/src/types.ts:69](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L69)
+Defined in: [react/markput/src/types.ts:70](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L70)
 
 Nesting depth, counted from 0: a ROOT row is at depth 0, its child at depth 1.
 
@@ -58,7 +58,7 @@ rather than made cheaper is ADR-0013.
 meta?: string;
 ```
 
-Defined in: [react/markput/src/types.ts:46](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L46)
+Defined in: [react/markput/src/types.ts:47](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L47)
 
 The kind's metadata gap — a todo's checked flag, a fence's language.
 
@@ -70,7 +70,7 @@ The kind's metadata gap — a todo's checked flag, a fence's language.
 node: RowNode;
 ```
 
-Defined in: [react/markput/src/types.ts:71](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L71)
+Defined in: [react/markput/src/types.ts:72](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L72)
 
 The live row node: its id, its own text and its verbs.
 
@@ -82,7 +82,7 @@ The live row node: its id, its own text and its verbs.
 ref?: RefCallback<HTMLElement>;
 ```
 
-Defined in: [react/markput/src/types.ts:79](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L79)
+Defined in: [react/markput/src/types.ts:80](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L80)
 
 A row kind's component is a SLOT component: spread `ref`, `className` and `style` onto the
 element it renders, the way `slots.container` and `slots.paragraph` consumers already do. The
@@ -98,7 +98,7 @@ it otherwise; the other two cost a row that looks wrong rather than one the edit
 rows?: ReactNode;
 ```
 
-Defined in: [react/markput/src/types.ts:61](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L61)
+Defined in: [react/markput/src/types.ts:62](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L62)
 
 The row's CHILD ROWS, already rendered; `undefined` when there are none. A kind that renders
 them decides where they go — a toggle hides them, a bullet nests a list inside its `<li>`.
@@ -119,4 +119,4 @@ would walk into a row with no element.
 style?: CSSProperties;
 ```
 
-Defined in: [react/markput/src/types.ts:81](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L81)
+Defined in: [react/markput/src/types.ts:82](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L82)

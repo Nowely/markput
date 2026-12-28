@@ -1,5 +1,6 @@
-import type {Store, TreeNode} from '@markput/core'
 import {createContext, useContext} from 'react'
+
+import type {Store, TreeNode} from '@markput/core'
 
 export type TokenContextValue = {
 	readonly store: Store

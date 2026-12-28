@@ -1,8 +1,9 @@
+import type {ComponentType, RefCallback} from 'react'
+import {createElement} from 'react'
+
 import type {CSSProperties} from '@markput/core'
 import type {MarkProps} from '@markput/react'
 import {useMark, useMarkInfo} from '@markput/react'
-import type {ComponentType, RefCallback} from 'react'
-import {createElement} from 'react'
 
 // The exact sibling, not the seam name: oxlint does not honour `moduleSuffixes`.
 import type {MarkContext, MarkSpec} from './marks.shared'

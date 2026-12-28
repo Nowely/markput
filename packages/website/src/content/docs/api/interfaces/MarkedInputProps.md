@@ -5,7 +5,7 @@ prev: false
 title: "MarkedInputProps"
 ---
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:28](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L28)
+Defined in: [react/markput/src/components/MarkedInput.tsx:29](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L29)
 
 Props for MarkedInput component.
 
@@ -36,7 +36,7 @@ Props for MarkedInput component.
 className?: string;
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:44](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L44)
+Defined in: [react/markput/src/components/MarkedInput.tsx:45](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L45)
 
 Additional classes
 
@@ -48,7 +48,7 @@ Additional classes
 defaultValue?: string;
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:71](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L71)
+Defined in: [react/markput/src/components/MarkedInput.tsx:72](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L72)
 
 Initial value for uncontrolled mode — the value the editor starts from when no `value`
 prop is given. It is read once: setting it later does not move an editor that already
@@ -64,7 +64,7 @@ earlier text, pass it.
 draggable?: boolean | DraggableConfig;
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:115](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L115)
+Defined in: [react/markput/src/components/MarkedInput.tsx:116](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L116)
 
 Enable drag interaction on rows. Ineffective when `separator` is `null`.
 
@@ -82,7 +82,7 @@ false
 history?: boolean;
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:111](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L111)
+Defined in: [react/markput/src/components/MarkedInput.tsx:112](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L112)
 
 Does the editor keep its own undo stack (ADR-0012). Ctrl/Cmd+Z undoes and Shift+Ctrl/Cmd+Z
 redoes, in both value modes — in a controlled editor an entry is recorded only once the
@@ -107,7 +107,7 @@ true
 indent?: string;
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:99](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L99)
+Defined in: [react/markput/src/components/MarkedInput.tsx:100](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L100)
 
 The indent unit a NESTED row leads with (ADR-0010): editor-level like `separator`, and
 structural in the same sense — a leading run of it at a row's own start belongs to no
@@ -131,7 +131,7 @@ indentation as content.
 Mark?: ComponentType<TMarkProps>;
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:34](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L34)
+Defined in: [react/markput/src/components/MarkedInput.tsx:35](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L35)
 
 Global component used for rendering markups (fallback for option.Mark)
 
@@ -143,7 +143,7 @@ Global component used for rendering markups (fallback for option.Mark)
 onChange?: (value) => void;
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:73](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L73)
+Defined in: [react/markput/src/components/MarkedInput.tsx:74](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L74)
 
 Change event handler
 
@@ -165,7 +165,7 @@ Change event handler
 options?: Option<TMarkProps, TOverlayProps>[];
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:42](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L42)
+Defined in: [react/markput/src/components/MarkedInput.tsx:43](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L43)
 
 Configuration options for markups and overlays.
 Each option can specify its own component via option.Mark or option.Overlay.
@@ -179,7 +179,7 @@ Falls back to global Mark/Overlay components when not specified.
 Overlay?: ComponentType<TOverlayProps>;
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:36](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L36)
+Defined in: [react/markput/src/components/MarkedInput.tsx:37](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L37)
 
 Global component used for rendering overlays (fallback for option.Overlay)
 
@@ -191,7 +191,7 @@ Global component used for rendering overlays (fallback for option.Overlay)
 readOnly?: boolean;
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:75](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L75)
+Defined in: [react/markput/src/components/MarkedInput.tsx:76](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L76)
 
 Read-only mode
 
@@ -203,7 +203,7 @@ Read-only mode
 ref?: Ref<MarkputHandle>;
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:30](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L30)
+Defined in: [react/markput/src/components/MarkedInput.tsx:31](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L31)
 
 Ref to the editor API (spec §2.3)
 
@@ -215,7 +215,7 @@ Ref to the editor API (spec §2.3)
 separator?: string | null;
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:88](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L88)
+Defined in: [react/markput/src/components/MarkedInput.tsx:89](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L89)
 
 The structural row separator (issue 08, ADR-0011): editor-level, never part of any markup,
 and the whole of what makes a document rows. Each piece between two separators is a row,
@@ -241,7 +241,7 @@ were `null`.
 showOverlayOn?: OverlayTrigger;
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:61](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L61)
+Defined in: [react/markput/src/components/MarkedInput.tsx:62](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L62)
 
 Events that trigger overlay display
 
@@ -259,7 +259,7 @@ Events that trigger overlay display
 slotProps?: SlotProps;
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:56](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L56)
+Defined in: [react/markput/src/components/MarkedInput.tsx:57](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L57)
 
 Props to pass to slot components
 
@@ -277,7 +277,7 @@ slotProps={{ container: { onKeyDown: handler } }}
 slots?: Slots;
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:51](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L51)
+Defined in: [react/markput/src/components/MarkedInput.tsx:52](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L52)
 
 Override internal components using slots
 
@@ -295,7 +295,7 @@ slots={{ container: 'div' }}
 Span?: ComponentType<SpanProps>;
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:32](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L32)
+Defined in: [react/markput/src/components/MarkedInput.tsx:33](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L33)
 
 Global component used for rendering text tokens (default: built-in Span)
 
@@ -307,7 +307,7 @@ Global component used for rendering text tokens (default: built-in Span)
 style?: CSSProperties;
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:46](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L46)
+Defined in: [react/markput/src/components/MarkedInput.tsx:47](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L47)
 
 Additional style
 
@@ -319,6 +319,6 @@ Additional style
 value?: string;
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:63](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L63)
+Defined in: [react/markput/src/components/MarkedInput.tsx:64](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L64)
 
 Annotated text with markups

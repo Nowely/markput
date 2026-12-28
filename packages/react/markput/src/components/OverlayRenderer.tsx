@@ -1,5 +1,6 @@
-import {key} from '@markput/core'
 import {memo, useMemo} from 'react'
+
+import {key} from '@markput/core'
 
 import {useMarkput} from '../lib/hooks/useMarkput'
 import {OverlayList} from './OverlayList/OverlayList'

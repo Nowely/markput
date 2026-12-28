@@ -315,6 +315,7 @@ describe('SelectionDriver', () => {
 			expect(sel?.focusOffset).toBe(5)
 			container.remove()
 		})
+
 		it('retains range intent when the DOM has no target yet', () => {
 			const store = new Store()
 			store.props.set({separator: null, defaultValue: 'hello'})
