@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import {computed, watch} from 'vue'
+
 import type {CSSProperties, RowNode} from '@markput/core'
 import {cx, renderSubscription} from '@markput/core'
-import {computed, watch} from 'vue'
 
 import {useMarkput} from '../lib/hooks/useMarkput'
 import {useStore} from '../lib/hooks/useStore'

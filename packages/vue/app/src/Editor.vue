@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import {h, type FunctionalComponent} from 'vue'
+
 import type {MarkProps} from '@markput/vue'
 import {MarkedInput} from '@markput/vue'
-import {h, type FunctionalComponent} from 'vue'
 
 import {MentionMarkup, TagMarkup} from './content'
 import Overlay from './Overlay.vue'

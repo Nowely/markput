@@ -1,7 +1,8 @@
-import type {Option, RowNode} from '@markput/vue'
-import {Atomic, useControlRef} from '@markput/vue'
 import type {Component} from 'vue'
 import {computed, defineComponent, ref} from 'vue'
+
+import type {Option, RowNode} from '@markput/vue'
+import {Atomic, useControlRef} from '@markput/vue'
 
 import {Due, Effort, Highlight, Link, Mention, Status, Who} from './marks'
 import {theme} from './theme'

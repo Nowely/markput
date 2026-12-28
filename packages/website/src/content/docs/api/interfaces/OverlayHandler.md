@@ -5,7 +5,7 @@ prev: false
 title: "OverlayHandler"
 ---
 
-Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:7](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L7)
+Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:8](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L8)
 
 ## Type Parameters
 
@@ -21,7 +21,7 @@ Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:7](https://github.com/No
 activate: () => () => void;
 ```
 
-Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:29](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L29)
+Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:30](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L30)
 
 Bind the list's keyboard protocol — arrows move the highlight, Enter chooses — to the
 editing host, and return the unbind. OPT-IN, because an overlay that is not a list must not
@@ -40,7 +40,7 @@ get the same contract.
 active: number;
 ```
 
-Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:22](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L22)
+Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:23](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L23)
 
 Index into [OverlayHandler.rows](/api/interfaces/overlayhandler/#rows) of the highlighted row; NaN when none is.
 
@@ -52,7 +52,7 @@ Index into [OverlayHandler.rows](/api/interfaces/overlayhandler/#rows) of the hi
 choose: (pick) => boolean;
 ```
 
-Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:35](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L35)
+Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:36](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L36)
 
 The one accept path. `{option}` turns the caret's row into that option's row kind and
 removes the trigger in the same splice; `{value, meta}` writes the trigger option's markup,
@@ -76,7 +76,7 @@ which is what [select](/api/interfaces/overlayhandler/#select) does.
 close: () => void;
 ```
 
-Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:12](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L12)
+Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:13](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L13)
 
 #### Returns
 
@@ -92,7 +92,7 @@ match:
   | undefined;
 ```
 
-Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:36](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L36)
+Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:37](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L37)
 
 ***
 
@@ -102,7 +102,7 @@ Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:36](https://github.com/N
 ref: RefObject<TElement | null>;
 ```
 
-Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:47](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L47)
+Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:48](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L48)
 
 THE OVERLAY'S OWN ELEMENT, handed back so core can measure the popup and flip it above the
 caret when it does not fit below. A consumer attaches it to whatever element it paints.
@@ -121,7 +121,7 @@ the same object with the type the consumer already knows.
 rows: readonly OverlayRow[];
 ```
 
-Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:20](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L20)
+Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:21](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L21)
 
 THE LIST the open overlay offers, already narrowed by what was typed after the trigger: the
 matched option's `overlay.data` when it declares any, and the ROW MENU — every option
@@ -136,7 +136,7 @@ neither source; it paints `label` and hands `pick` back to [OverlayHandler.choos
 select: (value) => void;
 ```
 
-Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:13](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L13)
+Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:14](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L14)
 
 #### Parameters
 
@@ -158,7 +158,7 @@ Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:13](https://github.com/N
 style: object;
 ```
 
-Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:8](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L8)
+Defined in: [react/markput/src/lib/hooks/useOverlay.tsx:9](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useOverlay.tsx#L9)
 
 #### left
 

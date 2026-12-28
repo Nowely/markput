@@ -642,6 +642,7 @@ describe('anchorFor across a control', () => {
 		expect(offsetOfAnchor(roots, anchors.head)).toBe(8)
 	})
 })
+
 /**
  * A ROW ELEMENT IS ITS OWN INLINE HOST — `Row.tsx` and `Row.vue` both hand the same element to
  * `consign` and to `children(id)` — so a boundary on it takes {@link fromHostAnchor}'s arm, with

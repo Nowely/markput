@@ -1,5 +1,6 @@
-import type {Option, Suggestion} from '@markput/vue'
 import {defineComponent} from 'vue'
+
+import type {Option, Suggestion} from '@markput/vue'
 
 import {CoverBand, kinds, NOTION_THEME, notionOptions, PageChrome, Paragraph, theme} from './notion'
 import {TEAM} from './team'

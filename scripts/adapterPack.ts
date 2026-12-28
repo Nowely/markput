@@ -22,7 +22,7 @@ export function adapterPack(
 		minify: true,
 		plugins,
 		dts: {
-			vue,
+			...(vue ? {tsc: {vue: true}} : {}),
 			// `@markput/core` never reaches npm: its types are inlined from source, not imported.
 			compilerOptions: {paths: {'@markput/core': ['../../core/index.ts']}},
 			// Defaults to the root tsconfig's `declarationMap`, and turns on the JS map too. Both would

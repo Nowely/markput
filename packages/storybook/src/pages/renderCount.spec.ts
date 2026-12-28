@@ -1,6 +1,7 @@
-import type {MarkNode} from '@markput/core'
 import {describe, expect, it} from 'vite-plus/test'
 import {page, userEvent} from 'vite-plus/test/browser'
+
+import type {MarkNode} from '@markput/core'
 
 import {getElement, rowsOf} from '../shared/lib/dom'
 import {focusAtEnd} from '../shared/lib/focus'

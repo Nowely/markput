@@ -383,6 +383,7 @@ describe('mergeWith', () => {
 		expect(store.tokens.value()).toBe('a\n\tb\nc')
 	})
 })
+
 describe('turnInto', () => {
 	const heading: CoreOption = {markup: '# __slot__', row: {Component: 'h1'}}
 	const todo: CoreOption = {markup: '- [__meta__] __slot__', row: {Component: 'li'}}
@@ -574,6 +575,7 @@ describe('turnInto', () => {
 		expect([after[0], after[2]]).toEqual([root, last])
 	})
 })
+
 describe('splitAt', () => {
 	const bullet: CoreOption = {markup: '- __slot__', row: {Component: 'li', continues: true}}
 	const heading: CoreOption = {markup: '# __slot__', row: {Component: 'h1'}}
@@ -795,6 +797,7 @@ describe('splitAt', () => {
 		expect(store.tokens.value()).toBe('a\nb')
 	})
 })
+
 /**
  * The inputs a verb meets once and gets wrong forever. Each one is a shape the flat world could
  * not produce, so none of them is covered by the per-verb cases above.
@@ -1058,6 +1061,7 @@ describe('moveTo', () => {
 		expect(store.tokens.value()).toBe('b\na')
 	})
 })
+
 /**
  * THE SET, which is `moveTo` widened to what a multi-row drag names and lowered onto the same
  * plan. One splice for the whole set is forced rather than preferred: two verbs cannot compose in

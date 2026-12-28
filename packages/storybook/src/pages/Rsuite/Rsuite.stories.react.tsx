@@ -1,10 +1,11 @@
-import type {MarkProps, MarkedInputProps} from '@markput/react'
-import {MarkedInput, useOverlay} from '@markput/react'
 import type {Meta, StoryObj} from '@storybook/react-vite'
 import type {ComponentType} from 'react'
 import {useEffect, useState} from 'react'
 import {Input, Popover, Tag} from 'rsuite'
 import type {TagProps} from 'rsuite'
+
+import type {MarkProps, MarkedInputProps} from '@markput/react'
+import {MarkedInput, useOverlay} from '@markput/react'
 
 import {MarkedInputStory} from '../../shared/lib/markedInput.react'
 import {withStyle} from '../../shared/lib/withStyle.react'
@@ -72,7 +73,6 @@ export const Overridden = () => {
 
 export const TaggedInput: StoryObj<MarkedInputProps<TagProps>> = {
 	args: {
-		// oxlint-disable-next-line no-unsafe-type-assertion
 		Mark: Tag as ComponentType<TagProps>,
 		Overlay,
 		defaultValue: initialState,

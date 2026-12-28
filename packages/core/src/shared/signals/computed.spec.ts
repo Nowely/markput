@@ -81,11 +81,15 @@ describe('computed', () => {
 
 	it('receive previous value in getter', () => {
 		const count = signal<number>({initial: 1})
+		const seen: (number | undefined)[] = []
 		const withPrev = computed((prev?: number) => {
-			void prev
+			seen.push(prev)
 			return count() + 1
 		})
 		expect(withPrev()).toBe(2)
+		count(5)
+		expect(withPrev()).toBe(6)
+		expect(seen).toEqual([undefined, 2])
 	})
 
 	it('work inside batch', () => {

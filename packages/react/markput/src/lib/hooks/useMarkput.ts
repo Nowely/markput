@@ -1,6 +1,7 @@
+import {useSyncExternalStore, useContext, useRef} from 'react'
+
 import {computed, watch, readSelected} from '@markput/core'
 import type {SignalValues, Store, Selectable, ObjectSelector} from '@markput/core'
-import {useSyncExternalStore, useContext, useRef} from 'react'
 
 import {StoreContext} from '../providers/StoreContext'
 

@@ -1,5 +1,6 @@
-import type {OverlayMatch, OverlayPick, OverlayRow} from '@markput/core'
 import {computed, type Ref, type ComputedRef} from 'vue'
+
+import type {OverlayMatch, OverlayPick, OverlayRow} from '@markput/core'
 
 import type {Option} from '../../types'
 import {useMarkput} from './useMarkput'

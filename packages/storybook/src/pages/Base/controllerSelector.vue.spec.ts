@@ -1,6 +1,7 @@
-import {useMarkput} from '@markput/vue'
 import {describe, expect, it} from 'vite-plus/test'
 import {defineComponent, h} from 'vue'
+
+import {useMarkput} from '@markput/vue'
 
 import {mountComponent} from '../../shared/lib/page'
 

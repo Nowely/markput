@@ -1,3 +1,5 @@
+import type {Component, CSSProperties, VNodeChild} from 'vue'
+
 import type {
 	CoreOption,
 	CoreSlotProps,
@@ -9,7 +11,6 @@ import type {
 	Slot,
 	Suggestion,
 } from '@markput/core'
-import type {Component, CSSProperties, VNodeChild} from 'vue'
 
 export interface MarkProps {
 	value?: string

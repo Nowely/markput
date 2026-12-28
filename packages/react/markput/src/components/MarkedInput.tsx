@@ -1,7 +1,8 @@
-import type {CoreOption, DraggableConfig, MarkputHandle, OverlayTrigger} from '@markput/core'
-import {Store} from '@markput/core'
 import type {ComponentType, CSSProperties, Ref} from 'react'
 import {useImperativeHandle, useLayoutEffect, useState} from 'react'
+
+import type {CoreOption, DraggableConfig, MarkputHandle, OverlayTrigger} from '@markput/core'
+import {Store} from '@markput/core'
 
 import {StoreContext} from '../lib/providers/StoreContext'
 import type {MarkProps, Option, OverlayProps, SlotProps, Slots, SpanProps} from '../types'

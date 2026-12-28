@@ -1,10 +1,11 @@
-import type {MarkProps, MarkedInputProps} from '@markput/react'
-import {MarkedInput} from '@markput/react'
 import type {ChipProps, InputBaseComponentProps} from '@mui/material'
 import {Chip, Input} from '@mui/material'
 import type {Meta, StoryObj} from '@storybook/react-vite'
 import type {ComponentType, ChangeEvent} from 'react'
 import {useState} from 'react'
+
+import type {MarkProps, MarkedInputProps} from '@markput/react'
+import {MarkedInput} from '@markput/react'
 
 import {MaterialMentions} from './components/MaterialMentions'
 

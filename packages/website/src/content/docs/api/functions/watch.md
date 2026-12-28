@@ -15,7 +15,7 @@ function watch<T>(
 ): () => void;
 ```
 
-Defined in: [core/src/shared/signals/signal.ts:659](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/signals/signal.ts#L659)
+Defined in: [core/src/shared/signals/signal.ts:660](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/signals/signal.ts#L660)
 
 ### Type Parameters
 
@@ -45,7 +45,7 @@ function watch<T>(
 ): () => void;
 ```
 
-Defined in: [core/src/shared/signals/signal.ts:664](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/signals/signal.ts#L664)
+Defined in: [core/src/shared/signals/signal.ts:665](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/signals/signal.ts#L665)
 
 ### Type Parameters
 
@@ -75,7 +75,7 @@ function watch<T>(
 ): () => void;
 ```
 
-Defined in: [core/src/shared/signals/signal.ts:669](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/signals/signal.ts#L669)
+Defined in: [core/src/shared/signals/signal.ts:670](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/signals/signal.ts#L670)
 
 ### Type Parameters
 

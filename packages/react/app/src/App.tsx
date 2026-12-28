@@ -1,5 +1,6 @@
-import {denote} from '@markput/react'
 import {useState} from 'react'
+
+import {denote} from '@markput/react'
 
 import {DOCS_URL, GITHUB_URL, INITIAL_VALUE, MentionMarkup, STORYBOOK_URL, TagMarkup} from './content'
 import {Editor} from './Editor'

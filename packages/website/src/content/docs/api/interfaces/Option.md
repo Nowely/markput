@@ -5,7 +5,7 @@ prev: false
 title: "Option"
 ---
 
-Defined in: [react/markput/src/types.ts:110](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L110)
+Defined in: [react/markput/src/types.ts:111](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L111)
 
 React-specific markup option for defining mark behavior and styling.
 
@@ -37,7 +37,7 @@ const option: Option<ChipProps> = {
 mark?: TMarkProps | ((props) => TMarkProps);
 ```
 
-Defined in: [react/markput/src/types.ts:120](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L120)
+Defined in: [react/markput/src/types.ts:121](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L121)
 
 Props for the mark component.
 Can be a static object or a function that transforms MarkProps.
@@ -50,7 +50,7 @@ Can be a static object or a function that transforms MarkProps.
 Mark?: ComponentType<TMarkProps>;
 ```
 
-Defined in: [react/markput/src/types.ts:115](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L115)
+Defined in: [react/markput/src/types.ts:116](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L116)
 
 Per-option component for rendering this mark
 
@@ -62,7 +62,7 @@ Per-option component for rendering this mark
 markup?: Markup;
 ```
 
-Defined in: [core/src/shared/types.ts:63](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/types.ts#L63)
+Defined in: [core/src/shared/types.ts:64](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/types.ts#L64)
 
 Template string in which the mark is rendered.
 Must contain placeholders: `__value__`, `__meta__`, and/or `__slot__`
@@ -109,7 +109,7 @@ suggestion inserts nothing rather than writing a markup no parser can read back.
 menu?: MenuSpec;
 ```
 
-Defined in: [core/src/shared/types.ts:91](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/types.ts#L91)
+Defined in: [core/src/shared/types.ts:92](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/types.ts#L92)
 
 ONE contribution to the row menu an overlay offers, and its PRESENCE is what puts the option
 there — an option that declares a menu entry IS the menu, so no list of kinds is written
@@ -133,7 +133,7 @@ consumer's, exactly like every other entry.
 overlay?: TOverlayProps;
 ```
 
-Defined in: [react/markput/src/types.ts:126](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L126)
+Defined in: [react/markput/src/types.ts:127](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L127)
 
 Props for the overlay component.
 
@@ -149,7 +149,7 @@ Props for the overlay component.
 Overlay?: ComponentType<TOverlayProps>;
 ```
 
-Defined in: [react/markput/src/types.ts:122](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L122)
+Defined in: [react/markput/src/types.ts:123](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L123)
 
 Per-option component for rendering this overlay
 
@@ -161,7 +161,7 @@ Per-option component for rendering this overlay
 row?: RowSpec;
 ```
 
-Defined in: [core/src/shared/types.ts:74](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/types.ts#L74)
+Defined in: [core/src/shared/types.ts:75](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/types.ts#L75)
 
 Presence makes this a ROW option: its `markup` is matched ONLY at a row's own start, never
 anywhere inside a line, and matching it TYPES the row — the row renders through this

@@ -1,7 +1,8 @@
-import type {RowNode} from '@markput/core'
-import {cx, renderSubscription} from '@markput/core'
 import type {CSSProperties} from 'react'
 import {memo, useCallback, useEffect, useMemo} from 'react'
+
+import type {RowNode} from '@markput/core'
+import {cx, renderSubscription} from '@markput/core'
 
 import {useMarkput} from '../lib/hooks/useMarkput'
 // oxlint-disable-next-line import/no-cycle -- A recursive component pair: `Rows` maps a sibling list and `Row` paints one row and its own list. The cycle is the recursion, and both sides are used only inside a render body.

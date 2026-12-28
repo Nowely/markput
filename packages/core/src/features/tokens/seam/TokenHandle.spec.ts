@@ -32,8 +32,7 @@ function mountRowDoc(value: string) {
 	document.body.append(container)
 	store.host.container(container)
 
-	for (const node of store.tokens.nodes()) {
-		void node
+	for (const _node of store.tokens.nodes()) {
 		container.append(buildRow())
 	}
 

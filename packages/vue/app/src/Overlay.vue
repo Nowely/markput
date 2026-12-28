@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import {useOverlay} from '@markput/vue'
 import {computed, onMounted, onUnmounted, ref, watch, type ComponentPublicInstance} from 'vue'
+
+import {useOverlay} from '@markput/vue'
 
 import {MENTIONS, TAGS} from './content'
 

@@ -1,6 +1,7 @@
-import {cx} from '@markput/core'
 import type {MouseEvent, ReactNode} from 'react'
 import {useEffect, useRef} from 'react'
+
+import {cx} from '@markput/core'
 
 import styles from '@markput/core/styles.module.css'
 

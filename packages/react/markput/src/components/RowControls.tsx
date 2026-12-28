@@ -1,6 +1,7 @@
+import {memo, useCallback, useEffect, useLayoutEffect, useMemo, useState} from 'react'
+
 import {ROW_MENU_ITEMS, cx, getAlwaysShowHandle} from '@markput/core'
 import type {RowBox} from '@markput/core'
-import {memo, useCallback, useEffect, useLayoutEffect, useMemo, useState} from 'react'
 
 import {useMarkput} from '../lib/hooks/useMarkput'
 import {List} from './Popup/List'

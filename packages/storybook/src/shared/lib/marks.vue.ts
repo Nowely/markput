@@ -1,8 +1,9 @@
+import type {VNodeArrayChildren} from 'vue'
+import {defineComponent, h} from 'vue'
+
 import type {CSSProperties} from '@markput/core'
 import type {MarkProps} from '@markput/vue'
 import {useMark, useMarkInfo} from '@markput/vue'
-import type {VNodeArrayChildren} from 'vue'
-import {defineComponent, h} from 'vue'
 
 // The exact sibling, not the seam name: oxlint does not honour `moduleSuffixes`.
 import type {MarkContext, MarkSpec} from './marks.shared'

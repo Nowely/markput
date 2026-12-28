@@ -1,9 +1,10 @@
-import type {MarkputHandle} from '@markput/core'
 import type {composeStories as composeStoriesType} from '@storybook/react-vite'
 import {composeStories} from '@storybook/react-vite'
 import type {ComponentType} from 'react'
 import {useState} from 'react'
 import {render} from 'vitest-browser-react'
+
+import type {MarkputHandle} from '@markput/core'
 
 import {findEditingHost} from './dom'
 import type {Echoed, EchoOptions, Mounted, MountedHandle, Remountable, StoryAnnotations} from './page.shared'

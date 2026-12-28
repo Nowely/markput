@@ -1,6 +1,7 @@
+import {defineComponent} from 'vue'
+
 import type {MarkProps} from '@markput/vue'
 import {useMark} from '@markput/vue'
-import {defineComponent} from 'vue'
 
 /**
  * Story fixtures: the framework half of this page's stories. There is no shared interface to

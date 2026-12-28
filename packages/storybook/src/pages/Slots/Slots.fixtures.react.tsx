@@ -1,6 +1,7 @@
-import {MarkedInput} from '@markput/react'
 import type {HTMLAttributes, KeyboardEvent, Ref} from 'react'
 import {useState} from 'react'
+
+import {MarkedInput} from '@markput/react'
 
 import {defineMark} from '../../shared/lib/marks'
 import type {PageArgs} from '../../shared/lib/stories'

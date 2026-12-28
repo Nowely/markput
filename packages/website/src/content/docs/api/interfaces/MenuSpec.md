@@ -5,7 +5,7 @@ prev: false
 title: "MenuSpec"
 ---
 
-Defined in: [core/src/shared/types.ts:95](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/types.ts#L95)
+Defined in: [core/src/shared/types.ts:96](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/types.ts#L96)
 
 What an option declares to appear in OverlayListModel.rows.
 
@@ -17,7 +17,7 @@ What an option declares to appear in OverlayListModel.rows.
 keywords?: readonly string[];
 ```
 
-Defined in: [core/src/shared/types.ts:105](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/types.ts#L105)
+Defined in: [core/src/shared/types.ts:106](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/types.ts#L106)
 
 Extra query terms that never appear on screen — `'h1'` for Heading 1.
 
@@ -29,7 +29,7 @@ Extra query terms that never appear on screen — `'h1'` for Heading 1.
 label: string;
 ```
 
-Defined in: [core/src/shared/types.ts:103](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/types.ts#L103)
+Defined in: [core/src/shared/types.ts:104](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/types.ts#L104)
 
 What the row shows, and what the typed query is RANKED against: an exact match first, then a
 label the query is a prefix of, then a label holding it anywhere — and only then the same
@@ -45,7 +45,7 @@ character is typed.
 meta?: string;
 ```
 
-Defined in: [core/src/shared/types.ts:117](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/types.ts#L117)
+Defined in: [core/src/shared/types.ts:118](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/types.ts#L118)
 
 SEEDS for the row this entry writes, and both are DATA rather than a callback: the entry
 says what the row starts as, and `choose` is the only thing that writes it. They apply only
@@ -65,4 +65,4 @@ splits the construct across two depths.
 text?: string;
 ```
 
-Defined in: [core/src/shared/types.ts:118](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/types.ts#L118)
+Defined in: [core/src/shared/types.ts:119](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/types.ts#L119)

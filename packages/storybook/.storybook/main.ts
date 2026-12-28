@@ -44,8 +44,13 @@ const withFrameworkResolution = (framework: 'react' | 'vue') => async (config: I
 const shared = {
 	addons: ['@storybook/addon-links', '@storybook/addon-docs'],
 	core: {disableTelemetry: true},
+	// Shared *.stories.ts use moduleSuffixes + story() helper and *.stories.react.tsx skips server docgen's regex; builder docgen preserves autodocs prop tables.
+	features: {docgenServer: false},
+	storySorts: [{method: 'alphabetical' as const, order: ['Markput', 'Styled', 'API'], locales: 'en-US'}],
 	experimental_indexers: (existing: Indexer[] = []) => existing.map(indexer => ({...indexer, test: storyTest})),
-	staticDirs: ['../public'],
+	// Builder-vite auto-adds `publicDir` in production builds, but not in dev (where the favicon preset only checks `staticDirs`).
+	staticDirs: (dirs: ({from: string; to: string} | string)[] = [], {configType}: {configType?: string}) =>
+		configType === 'DEVELOPMENT' ? [...dirs, '../public'] : dirs,
 }
 
 const react: ReactConfig = {
@@ -57,7 +62,7 @@ const react: ReactConfig = {
 
 const vue3: VueConfig = {
 	...shared,
-	stories: ['../src/pages/**/*.stories.ts', '../src/pages/**/*.stories.vue.ts'],
+	stories: ['../src/pages/**/*.stories.ts'],
 	framework: {name: '@storybook/vue3-vite', options: {}},
 	viteFinal: withFrameworkResolution('vue'),
 	// async viteFinal(config) {

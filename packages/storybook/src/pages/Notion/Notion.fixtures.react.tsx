@@ -1,5 +1,6 @@
-import type {Option, Suggestion} from '@markput/react'
 import type {ComponentType, ReactNode} from 'react'
+
+import type {Option, Suggestion} from '@markput/react'
 
 import {CoverBand, kinds, NOTION_THEME, notionOptions, PageChrome, Paragraph, theme} from './notion'
 import {TEAM} from './team'

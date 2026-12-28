@@ -23,15 +23,19 @@ describe('gapWindow', () => {
 	it('derives the replaced range for a middle edit', () => {
 		expect(gapWindow('hello', 'heXYllo')).toEqual({start: 2, end: 2, insertedLength: 2})
 	})
+
 	it('clamps overlapping prefix/suffix (aa → aaa)', () => {
 		expect(gapWindow('aa', 'aaa')).toEqual({start: 2, end: 2, insertedLength: 1})
 	})
+
 	it('handles prepend (previous value is a suffix of the next)', () => {
 		expect(gapWindow('bc', 'abc')).toEqual({start: 0, end: 0, insertedLength: 1})
 	})
+
 	it('handles full replacement', () => {
 		expect(gapWindow('abc', 'xyz')).toEqual({start: 0, end: 3, insertedLength: 3})
 	})
+
 	it('pins the identical-value no-op window at the end of the value', () => {
 		expect(gapWindow('abc', 'abc')).toEqual({start: 3, end: 3, insertedLength: 0})
 	})

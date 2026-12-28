@@ -1,9 +1,10 @@
-import type {MarkProps, MarkedInputProps} from '@markput/react'
-import {MarkedInput} from '@markput/react'
 import type {Meta, StoryObj} from '@storybook/react-vite'
 import type {TagProps} from 'antd'
 import {Tag} from 'antd'
 import type {ComponentType} from 'react'
+
+import type {MarkProps, MarkedInputProps} from '@markput/react'
+import {MarkedInput} from '@markput/react'
 
 export default {
 	title: 'Styled/Ant',

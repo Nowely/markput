@@ -1,5 +1,6 @@
-import type {MarkNode} from '@markput/core'
 import {inject} from 'vue'
+
+import type {MarkNode} from '@markput/core'
 
 import {TOKEN_KEY} from '../providers/tokenKey'
 

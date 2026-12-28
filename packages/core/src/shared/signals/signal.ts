@@ -317,6 +317,7 @@ function effectScopeOper(this: ReactiveNode): void {
 // signal via the `computed` option. `C` is the *value* record (e.g. `{isDark:
 // boolean}`), not a record of getters; the getter shape is collapsed at the
 // `signal()` overload boundary.
+// oxlint-disable-next-line typescript/no-empty-object-type -- empty computed-view map
 export type Signal<T, C extends Record<string, unknown> = {}> = {
 	(): T
 	(value: T | undefined): boolean

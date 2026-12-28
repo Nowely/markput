@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import {key, type OverlayMatch} from '@markput/core'
 import {computed, type Ref} from 'vue'
+
+import {key, type OverlayMatch} from '@markput/core'
 
 import {useMarkput} from '../lib/hooks/useMarkput'
 import type {Option} from '../types'

@@ -5,7 +5,7 @@ prev: false
 title: "OverlayProps"
 ---
 
-Defined in: [react/markput/src/types.ts:87](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L87)
+Defined in: [react/markput/src/types.ts:88](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L88)
 
 Props for Overlay components.
 
@@ -17,7 +17,7 @@ Props for Overlay components.
 data?: readonly Suggestion[];
 ```
 
-Defined in: [react/markput/src/types.ts:91](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L91)
+Defined in: [react/markput/src/types.ts:92](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L92)
 
 Data array for suggestions/autocomplete
 
@@ -29,6 +29,6 @@ Data array for suggestions/autocomplete
 trigger?: string;
 ```
 
-Defined in: [react/markput/src/types.ts:89](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L89)
+Defined in: [react/markput/src/types.ts:90](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/types.ts#L90)
 
 Trigger character(s) that activate the overlay

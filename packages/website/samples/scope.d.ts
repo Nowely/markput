@@ -1,4 +1,3 @@
-import type * as Markput from '@markput/react'
 /**
  * The scope a docs PAGE establishes and its later fences lean on.
  *
@@ -11,6 +10,8 @@ import type * as Markput from '@markput/react'
  * with its own binding rather than colliding with it.
  */
 import type * as ReactTypes from 'react'
+
+import type * as Markput from '@markput/react'
 
 declare global {
 	// ── React, as a page's first fence imports it ──────────────────────────────

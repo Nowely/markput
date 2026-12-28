@@ -1,5 +1,6 @@
-import type {Store} from '@markput/core'
 import {inject} from 'vue'
+
+import type {Store} from '@markput/core'
 
 import {STORE_KEY} from '../providers/storeKey'
 
