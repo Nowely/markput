@@ -20,5 +20,5 @@ export const MENTIONS = [
 export const TAGS = ['release', 'docs', 'design', 'feedback', 'roadmap', 'breaking-change']
 
 export const DOCS_URL = 'https://markput.vercel.app'
-export const GITHUB_URL = 'https://github.com/Nowely/marked-input'
+export const GITHUB_URL = 'https://github.com/Nowely/markput'
 export const STORYBOOK_URL = 'https://markput-react.vercel.app'

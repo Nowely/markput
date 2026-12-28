@@ -53,4 +53,4 @@ Markput is a component library for React and Vue for building editors with **cus
 - **Plain text only** - Use native `<textarea>` if no markup needed
 - **Code editing** - Use [CodeMirror](https://codemirror.net/) for syntax highlighting and LSP
 
-**Have questions or found a bug?** [Start a discussion](https://github.com/Nowely/marked-input/discussions) or [open an issue](https://github.com/Nowely/marked-input/issues) on GitHub.
+**Have questions or found a bug?** [Start a discussion](https://github.com/Nowely/markput/discussions) or [open an issue](https://github.com/Nowely/markput/issues) on GitHub.

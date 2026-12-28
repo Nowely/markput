@@ -9,7 +9,7 @@ title: "useControlRef"
 function useControlRef(): RefCallback<HTMLElement>;
 ```
 
-Defined in: [react/markput/src/lib/hooks/useControlRef.ts:22](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useControlRef.ts#L22)
+Defined in: [react/markput/src/lib/hooks/useControlRef.ts:22](https://github.com/Nowely/markput/blob/next/packages/react/markput/src/lib/hooks/useControlRef.ts#L22)
 
 The ref a CONSUMER'S CONTROL takes: a toggle's arrow, a to-do's checkbox, a language
 `<select>`, a view-tab bar. Everything a row's component paints sits inside the one

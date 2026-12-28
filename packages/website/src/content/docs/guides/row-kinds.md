@@ -458,7 +458,7 @@ Notes on the pieces:
 
 The full vocabulary this kind was taken from — headings, callouts, fences, toggles, tables, a board
 and a metrics strip — is the showcase page in
-[`packages/storybook/src/pages/Notion/`](https://github.com/Nowely/marked-input/tree/next/packages/storybook/src/pages/Notion).
+[`packages/storybook/src/pages/Notion/`](https://github.com/Nowely/markput/tree/next/packages/storybook/src/pages/Notion).
 It imports the published adapter and React and nothing else.
 
 ## See also

@@ -13,7 +13,7 @@ function denote(
 ): string;
 ```
 
-Defined in: [core/src/features/tokens/parser/utils/denote.ts:36](https://github.com/Nowely/marked-input/blob/next/packages/core/src/features/tokens/parser/utils/denote.ts#L36)
+Defined in: [core/src/features/tokens/parser/utils/denote.ts:36](https://github.com/Nowely/markput/blob/next/packages/core/src/features/tokens/parser/utils/denote.ts#L36)
 
 Transform annotated text to another text by recursively processing all tokens
 

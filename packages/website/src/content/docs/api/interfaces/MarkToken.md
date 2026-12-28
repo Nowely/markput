@@ -5,7 +5,7 @@ prev: false
 title: "MarkToken"
 ---
 
-Defined in: [core/src/features/tokens/parser/types.ts:17](https://github.com/Nowely/marked-input/blob/next/packages/core/src/features/tokens/parser/types.ts#L17)
+Defined in: [core/src/features/tokens/parser/types.ts:17](https://github.com/Nowely/markput/blob/next/packages/core/src/features/tokens/parser/types.ts#L17)
 
 ## Properties
 
@@ -15,7 +15,7 @@ Defined in: [core/src/features/tokens/parser/types.ts:17](https://github.com/Now
 children: Token[];
 ```
 
-Defined in: [core/src/features/tokens/parser/types.ts:34](https://github.com/Nowely/marked-input/blob/next/packages/core/src/features/tokens/parser/types.ts#L34)
+Defined in: [core/src/features/tokens/parser/types.ts:34](https://github.com/Nowely/markput/blob/next/packages/core/src/features/tokens/parser/types.ts#L34)
 
 ***
 
@@ -25,7 +25,7 @@ Defined in: [core/src/features/tokens/parser/types.ts:34](https://github.com/Now
 content: string;
 ```
 
-Defined in: [core/src/features/tokens/parser/types.ts:19](https://github.com/Nowely/marked-input/blob/next/packages/core/src/features/tokens/parser/types.ts#L19)
+Defined in: [core/src/features/tokens/parser/types.ts:19](https://github.com/Nowely/markput/blob/next/packages/core/src/features/tokens/parser/types.ts#L19)
 
 ***
 
@@ -35,7 +35,7 @@ Defined in: [core/src/features/tokens/parser/types.ts:19](https://github.com/Now
 descriptor: MarkupDescriptor;
 ```
 
-Defined in: [core/src/features/tokens/parser/types.ts:26](https://github.com/Nowely/marked-input/blob/next/packages/core/src/features/tokens/parser/types.ts#L26)
+Defined in: [core/src/features/tokens/parser/types.ts:26](https://github.com/Nowely/markput/blob/next/packages/core/src/features/tokens/parser/types.ts#L26)
 
 ***
 
@@ -45,7 +45,7 @@ Defined in: [core/src/features/tokens/parser/types.ts:26](https://github.com/Now
 id?: number;
 ```
 
-Defined in: [core/src/features/tokens/parser/types.ts:25](https://github.com/Nowely/marked-input/blob/next/packages/core/src/features/tokens/parser/types.ts#L25)
+Defined in: [core/src/features/tokens/parser/types.ts:25](https://github.com/Nowely/markput/blob/next/packages/core/src/features/tokens/parser/types.ts#L25)
 
 Stable identity id, stamped by the tree's snapshot (`tree/snapshot.ts`) — NOT by the parser. Absent on freshly parsed trees.
 
@@ -57,7 +57,7 @@ Stable identity id, stamped by the tree's snapshot (`tree/snapshot.ts`) — NOT 
 meta?: string;
 ```
 
-Defined in: [core/src/features/tokens/parser/types.ts:28](https://github.com/Nowely/marked-input/blob/next/packages/core/src/features/tokens/parser/types.ts#L28)
+Defined in: [core/src/features/tokens/parser/types.ts:28](https://github.com/Nowely/markput/blob/next/packages/core/src/features/tokens/parser/types.ts#L28)
 
 ***
 
@@ -67,7 +67,7 @@ Defined in: [core/src/features/tokens/parser/types.ts:28](https://github.com/Now
 position: object;
 ```
 
-Defined in: [core/src/features/tokens/parser/types.ts:20](https://github.com/Nowely/marked-input/blob/next/packages/core/src/features/tokens/parser/types.ts#L20)
+Defined in: [core/src/features/tokens/parser/types.ts:20](https://github.com/Nowely/markput/blob/next/packages/core/src/features/tokens/parser/types.ts#L20)
 
 #### end
 
@@ -89,7 +89,7 @@ start: number;
 slot?: object;
 ```
 
-Defined in: [core/src/features/tokens/parser/types.ts:29](https://github.com/Nowely/marked-input/blob/next/packages/core/src/features/tokens/parser/types.ts#L29)
+Defined in: [core/src/features/tokens/parser/types.ts:29](https://github.com/Nowely/markput/blob/next/packages/core/src/features/tokens/parser/types.ts#L29)
 
 #### content
 
@@ -117,7 +117,7 @@ start: number;
 type: "mark";
 ```
 
-Defined in: [core/src/features/tokens/parser/types.ts:18](https://github.com/Nowely/marked-input/blob/next/packages/core/src/features/tokens/parser/types.ts#L18)
+Defined in: [core/src/features/tokens/parser/types.ts:18](https://github.com/Nowely/markput/blob/next/packages/core/src/features/tokens/parser/types.ts#L18)
 
 ***
 
@@ -127,4 +127,4 @@ Defined in: [core/src/features/tokens/parser/types.ts:18](https://github.com/Now
 value: string;
 ```
 
-Defined in: [core/src/features/tokens/parser/types.ts:27](https://github.com/Nowely/marked-input/blob/next/packages/core/src/features/tokens/parser/types.ts#L27)
+Defined in: [core/src/features/tokens/parser/types.ts:27](https://github.com/Nowely/markput/blob/next/packages/core/src/features/tokens/parser/types.ts#L27)

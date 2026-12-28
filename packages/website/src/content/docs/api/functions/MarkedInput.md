@@ -9,7 +9,7 @@ title: "MarkedInput"
 function MarkedInput<TMarkProps, TOverlayProps>(props): Element;
 ```
 
-Defined in: [react/markput/src/components/MarkedInput.tsx:119](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L119)
+Defined in: [react/markput/src/components/MarkedInput.tsx:119](https://github.com/Nowely/markput/blob/next/packages/react/markput/src/components/MarkedInput.tsx#L119)
 
 ## Type Parameters
 

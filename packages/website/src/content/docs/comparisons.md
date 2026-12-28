@@ -185,4 +185,4 @@ Choose other editors if you need:
 - Document-style editing
 - Collaborative editing features
 
-**Still unsure?** Ask in [GitHub Discussions](https://github.com/Nowely/marked-input/discussions)!
+**Still unsure?** Ask in [GitHub Discussions](https://github.com/Nowely/markput/discussions)!
