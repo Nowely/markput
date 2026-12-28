@@ -199,4 +199,4 @@ const Mention = ({value}: MarkProps) => <span className="mention">{value}</span>
 const mark = ({value, meta}: MarkProps) => ({username: value, userId: meta})
 ```
 
-**Questions?** Ask in [GitHub Discussions](https://github.com/Nowely/marked-input/discussions).
+**Questions?** Ask in [GitHub Discussions](https://github.com/Nowely/markput/discussions).

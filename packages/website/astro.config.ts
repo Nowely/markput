@@ -117,6 +117,8 @@ export default defineConfig({
 						classPropertiesFormat: 'table',
 						interfacePropertiesFormat: 'list',
 						gitRevision: 'next',
+						// Pin the repo URL so stale remotes or contributor forks do not rewrite generated api/ links.
+						sourceLinkTemplate: 'https://github.com/Nowely/markput/blob/{gitRevision}/{path}#L{line}',
 					},
 				}),
 			],
@@ -138,12 +140,12 @@ export default defineConfig({
 			lastUpdated: true,
 			editLink: {
 				// Starlight appends src/content/docs/<file> itself; with it in the base the built URL doubled the segment and 404ed.
-				baseUrl: 'https://github.com/Nowely/marked-input/edit/next/packages/website/',
+				baseUrl: 'https://github.com/Nowely/markput/edit/next/packages/website/',
 			},
 			social: [
 				{
 					label: 'GitHub',
-					href: 'https://github.com/Nowely/marked-input',
+					href: 'https://github.com/Nowely/markput',
 					icon: 'github',
 				},
 				{

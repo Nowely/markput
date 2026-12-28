@@ -5,7 +5,7 @@ prev: false
 title: "Store"
 ---
 
-Defined in: [core/src/store/Store.ts:26](https://github.com/Nowely/marked-input/blob/next/packages/core/src/store/Store.ts#L26)
+Defined in: [core/src/store/Store.ts:26](https://github.com/Nowely/markput/blob/next/packages/core/src/store/Store.ts#L26)
 
 ONE editor: every feature's state hangs off a field here, and the field name is how core, both
 adapters and a consumer's own selector all address it.
@@ -25,7 +25,7 @@ surface, against no defect and no better name.
 readonly clipboard: ClipboardController;
 ```
 
-Defined in: [core/src/store/Store.ts:49](https://github.com/Nowely/marked-input/blob/next/packages/core/src/store/Store.ts#L49)
+Defined in: [core/src/store/Store.ts:49](https://github.com/Nowely/markput/blob/next/packages/core/src/store/Store.ts#L49)
 
 ***
 
@@ -35,7 +35,7 @@ Defined in: [core/src/store/Store.ts:49](https://github.com/Nowely/marked-input/
 readonly edit: EditController;
 ```
 
-Defined in: [core/src/store/Store.ts:34](https://github.com/Nowely/marked-input/blob/next/packages/core/src/store/Store.ts#L34)
+Defined in: [core/src/store/Store.ts:34](https://github.com/Nowely/markput/blob/next/packages/core/src/store/Store.ts#L34)
 
 ***
 
@@ -45,7 +45,7 @@ Defined in: [core/src/store/Store.ts:34](https://github.com/Nowely/marked-input/
 readonly handle: MarkputHandle;
 ```
 
-Defined in: [core/src/store/Store.ts:51](https://github.com/Nowely/marked-input/blob/next/packages/core/src/store/Store.ts#L51)
+Defined in: [core/src/store/Store.ts:51](https://github.com/Nowely/markput/blob/next/packages/core/src/store/Store.ts#L51)
 
 ***
 
@@ -55,7 +55,7 @@ Defined in: [core/src/store/Store.ts:51](https://github.com/Nowely/marked-input/
 readonly history: HistoryModel;
 ```
 
-Defined in: [core/src/store/Store.ts:36](https://github.com/Nowely/marked-input/blob/next/packages/core/src/store/Store.ts#L36)
+Defined in: [core/src/store/Store.ts:36](https://github.com/Nowely/markput/blob/next/packages/core/src/store/Store.ts#L36)
 
 ***
 
@@ -65,7 +65,7 @@ Defined in: [core/src/store/Store.ts:36](https://github.com/Nowely/marked-input/
 readonly host: Host;
 ```
 
-Defined in: [core/src/store/Store.ts:27](https://github.com/Nowely/marked-input/blob/next/packages/core/src/store/Store.ts#L27)
+Defined in: [core/src/store/Store.ts:27](https://github.com/Nowely/markput/blob/next/packages/core/src/store/Store.ts#L27)
 
 ***
 
@@ -75,7 +75,7 @@ Defined in: [core/src/store/Store.ts:27](https://github.com/Nowely/marked-input/
 readonly keyboard: KeyboardController;
 ```
 
-Defined in: [core/src/store/Store.ts:47](https://github.com/Nowely/marked-input/blob/next/packages/core/src/store/Store.ts#L47)
+Defined in: [core/src/store/Store.ts:47](https://github.com/Nowely/markput/blob/next/packages/core/src/store/Store.ts#L47)
 
 ***
 
@@ -85,7 +85,7 @@ Defined in: [core/src/store/Store.ts:47](https://github.com/Nowely/marked-input/
 readonly overlay: OverlayController;
 ```
 
-Defined in: [core/src/store/Store.ts:38](https://github.com/Nowely/marked-input/blob/next/packages/core/src/store/Store.ts#L38)
+Defined in: [core/src/store/Store.ts:38](https://github.com/Nowely/markput/blob/next/packages/core/src/store/Store.ts#L38)
 
 ***
 
@@ -95,7 +95,7 @@ Defined in: [core/src/store/Store.ts:38](https://github.com/Nowely/marked-input/
 readonly props: PropsModel;
 ```
 
-Defined in: [core/src/store/Store.ts:28](https://github.com/Nowely/marked-input/blob/next/packages/core/src/store/Store.ts#L28)
+Defined in: [core/src/store/Store.ts:28](https://github.com/Nowely/markput/blob/next/packages/core/src/store/Store.ts#L28)
 
 ***
 
@@ -105,7 +105,7 @@ Defined in: [core/src/store/Store.ts:28](https://github.com/Nowely/marked-input/
 readonly rows: RowController;
 ```
 
-Defined in: [core/src/store/Store.ts:42](https://github.com/Nowely/marked-input/blob/next/packages/core/src/store/Store.ts#L42)
+Defined in: [core/src/store/Store.ts:42](https://github.com/Nowely/markput/blob/next/packages/core/src/store/Store.ts#L42)
 
 ***
 
@@ -115,7 +115,7 @@ Defined in: [core/src/store/Store.ts:42](https://github.com/Nowely/marked-input/
 readonly slots: SlotsFeature;
 ```
 
-Defined in: [core/src/store/Store.ts:32](https://github.com/Nowely/marked-input/blob/next/packages/core/src/store/Store.ts#L32)
+Defined in: [core/src/store/Store.ts:32](https://github.com/Nowely/markput/blob/next/packages/core/src/store/Store.ts#L32)
 
 ***
 
@@ -125,4 +125,4 @@ Defined in: [core/src/store/Store.ts:32](https://github.com/Nowely/marked-input/
 readonly tokens: TokenModel;
 ```
 
-Defined in: [core/src/store/Store.ts:30](https://github.com/Nowely/marked-input/blob/next/packages/core/src/store/Store.ts#L30)
+Defined in: [core/src/store/Store.ts:30](https://github.com/Nowely/markput/blob/next/packages/core/src/store/Store.ts#L30)

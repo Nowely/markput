@@ -11,7 +11,7 @@ title: "useMarkput"
 function useMarkput<T>(selector): T;
 ```
 
-Defined in: [react/markput/src/lib/hooks/useMarkput.ts:13](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useMarkput.ts#L13)
+Defined in: [react/markput/src/lib/hooks/useMarkput.ts:13](https://github.com/Nowely/markput/blob/next/packages/react/markput/src/lib/hooks/useMarkput.ts#L13)
 
 ### Type Parameters
 
@@ -35,7 +35,7 @@ Defined in: [react/markput/src/lib/hooks/useMarkput.ts:13](https://github.com/No
 function useMarkput<R>(selector): SignalValues<R>;
 ```
 
-Defined in: [react/markput/src/lib/hooks/useMarkput.ts:14](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useMarkput.ts#L14)
+Defined in: [react/markput/src/lib/hooks/useMarkput.ts:14](https://github.com/Nowely/markput/blob/next/packages/react/markput/src/lib/hooks/useMarkput.ts#L14)
 
 ### Type Parameters
 
@@ -59,7 +59,7 @@ Defined in: [react/markput/src/lib/hooks/useMarkput.ts:14](https://github.com/No
 function useMarkput<T>(selector): T;
 ```
 
-Defined in: [react/markput/src/lib/hooks/useMarkput.ts:29](https://github.com/Nowely/marked-input/blob/next/packages/react/markput/src/lib/hooks/useMarkput.ts#L29)
+Defined in: [react/markput/src/lib/hooks/useMarkput.ts:29](https://github.com/Nowely/markput/blob/next/packages/react/markput/src/lib/hooks/useMarkput.ts#L29)
 
 A member of the store with nothing reactive about it — `s.rows`, `s.edit`, `s.tokens`. It is
 handed back AS IT IS, identity and all, because a controller outlives every render of the

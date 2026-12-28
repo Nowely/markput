@@ -547,4 +547,4 @@ and contributes nothing; the console is the first place to look when an option a
 
 ---
 
-**Still stuck?** Ask in [GitHub Discussions](https://github.com/Nowely/marked-input/discussions).
+**Still stuck?** Ask in [GitHub Discussions](https://github.com/Nowely/markput/discussions).

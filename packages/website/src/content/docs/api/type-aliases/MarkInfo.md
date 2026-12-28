@@ -9,7 +9,7 @@ title: "MarkInfo"
 type MarkInfo = object;
 ```
 
-Defined in: [core/src/shared/editorContracts.ts:5](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/editorContracts.ts#L5)
+Defined in: [core/src/shared/editorContracts.ts:5](https://github.com/Nowely/markput/blob/next/packages/core/src/shared/editorContracts.ts#L5)
 
 ## Properties
 
@@ -19,7 +19,7 @@ Defined in: [core/src/shared/editorContracts.ts:5](https://github.com/Nowely/mar
 readonly depth: number;
 ```
 
-Defined in: [core/src/shared/editorContracts.ts:7](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/editorContracts.ts#L7)
+Defined in: [core/src/shared/editorContracts.ts:7](https://github.com/Nowely/markput/blob/next/packages/core/src/shared/editorContracts.ts#L7)
 
 Nesting level: a top-level mark has depth 0.
 
@@ -31,6 +31,6 @@ Nesting level: a top-level mark has depth 0.
 readonly hasNestedMarks: boolean;
 ```
 
-Defined in: [core/src/shared/editorContracts.ts:9](https://github.com/Nowely/marked-input/blob/next/packages/core/src/shared/editorContracts.ts#L9)
+Defined in: [core/src/shared/editorContracts.ts:9](https://github.com/Nowely/markput/blob/next/packages/core/src/shared/editorContracts.ts#L9)
 
 Whether this mark directly contains other marks.

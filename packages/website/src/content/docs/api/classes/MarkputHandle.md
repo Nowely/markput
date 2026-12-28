@@ -5,7 +5,7 @@ prev: false
 title: "MarkputHandle"
 ---
 
-Defined in: [core/src/store/MarkputHandle.ts:18](https://github.com/Nowely/marked-input/blob/next/packages/core/src/store/MarkputHandle.ts#L18)
+Defined in: [core/src/store/MarkputHandle.ts:18](https://github.com/Nowely/markput/blob/next/packages/core/src/store/MarkputHandle.ts#L18)
 
 What a consumer holds through the `ref` prop: React's `useImperativeHandle` target
 (`react/.../MarkedInput.tsx`) and Vue's `defineExpose` argument (`vue/.../MarkedInput.vue`).
@@ -28,7 +28,7 @@ layer for the caret — so the shape of the handle can move without moving state
 new MarkputHandle(host, tokens): MarkputHandle;
 ```
 
-Defined in: [core/src/store/MarkputHandle.ts:19](https://github.com/Nowely/marked-input/blob/next/packages/core/src/store/MarkputHandle.ts#L19)
+Defined in: [core/src/store/MarkputHandle.ts:19](https://github.com/Nowely/markput/blob/next/packages/core/src/store/MarkputHandle.ts#L19)
 
 #### Parameters
 
@@ -51,7 +51,7 @@ Defined in: [core/src/store/MarkputHandle.ts:19](https://github.com/Nowely/marke
 get container(): HTMLElement | null;
 ```
 
-Defined in: [core/src/store/MarkputHandle.ts:24](https://github.com/Nowely/marked-input/blob/next/packages/core/src/store/MarkputHandle.ts#L24)
+Defined in: [core/src/store/MarkputHandle.ts:24](https://github.com/Nowely/markput/blob/next/packages/core/src/store/MarkputHandle.ts#L24)
 
 ##### Returns
 
@@ -65,7 +65,7 @@ Defined in: [core/src/store/MarkputHandle.ts:24](https://github.com/Nowely/marke
 focus(): void;
 ```
 
-Defined in: [core/src/store/MarkputHandle.ts:28](https://github.com/Nowely/marked-input/blob/next/packages/core/src/store/MarkputHandle.ts#L28)
+Defined in: [core/src/store/MarkputHandle.ts:28](https://github.com/Nowely/markput/blob/next/packages/core/src/store/MarkputHandle.ts#L28)
 
 #### Returns
 
