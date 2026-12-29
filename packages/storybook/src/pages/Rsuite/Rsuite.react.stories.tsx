@@ -61,8 +61,11 @@ export const Overridden = () => {
 			Mark={Tag as ComponentType<MarkProps>}
 			Overlay={Overlay}
 			value={value}
-			// oxlint-disable-next-line no-unsafe-type-assertion
-			onChange={(_, value) => setValue(value as unknown as string)}
+			// Rsuite's InputBase invokes onChange(event.target?.value, event);
+			// MarkedInput passes a string rather than an event, so the value arrives as the second arg.
+			onChange={(_: unknown, next: unknown) => {
+				if (typeof next === 'string') setValue(next)
+			}}
 			options={[
 				{
 					markup: '@[__value__](common)',

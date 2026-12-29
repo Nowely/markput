@@ -139,3 +139,10 @@ parseRows('@[x]\n\nplain', '\n\n')
   (and passing `customConditions` in Vue's `resolve-component.ts` / `story-docs`), and adding
   `extensionAlias` in `interpret-files.ts`.
 
+- **Issue 30 — "The Material 'Overridden' story throws on every keystroke."** DONE. Updated
+  `Material.react.stories.tsx` `Overridden` `onChange` to narrow `next: unknown` to `string`
+  (MUI's `InputBase` forwards `MarkedInput`'s string value directly instead of a `ChangeEvent`),
+  and replaced the unsafe cast in `Rsuite.react.stories.tsx` `Overridden` `onChange` with a
+  matching `typeof next === 'string'` check. Pinned both with Chromium typing tests in
+  `Material.react.spec.tsx` and `Rsuite.react.spec.tsx`.
+
