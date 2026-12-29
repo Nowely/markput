@@ -66,6 +66,8 @@ export const Overridden = () => {
 			onChange={(_: unknown, next: unknown) => {
 				if (typeof next === 'string') setValue(next)
 			}}
+			// Rsuite's InputBase passes data-size="md" to `as`, which MarkedInput does not forward to its container slot.
+			slotProps={{container: {dataSize: 'md'}}}
 			options={[
 				{
 					markup: '@[__value__](common)',
@@ -82,20 +84,17 @@ export const TaggedInput: StoryObj<MarkedInputProps<TagProps>> = {
 		Mark: Tag as ComponentType<TagProps>,
 		Overlay,
 		defaultValue: initialState,
-		className: 'rs-picker-tag-wrapper rs-picker-input rs-picker-toggle-wrapper rs-picker-tag',
-		style: {
-			minHeight: 36,
-			paddingRight: 5,
-		},
+		className: 'rs-input',
 		options: [
 			{
 				markup: '@[__value__](common)',
-				mark: ({value}: MarkProps) => ({children: value, style: {marginLeft: 0}}),
+				mark: ({value}: MarkProps) => ({children: value}),
 				overlay: {trigger: '@'},
 			},
 		],
 		slotProps: {
 			container: {
+				dataSize: 'md',
 				onKeyDown: (e: React.KeyboardEvent) => e.key === 'Enter' && e.preventDefault(),
 			},
 		},

@@ -1471,7 +1471,7 @@ div > div > section > div:nth-child(2) > div:nth-child(2) > button:nth-child(3) 
 `;
 
 exports[`Component: stories > Rsuite stories > Story Overridden 1`] = `
-"<div contenteditable="true">
+"<div data-size="md" contenteditable="true">
   <span>Type the '@' to begin creating a </span>
   <span contenteditable="false">
     <div data-size="md">
@@ -1490,6 +1490,7 @@ exports[`Component: stories > Rsuite stories > Story Overridden 1`] = `
 div {
   position: relative;
   background-color: rgb(255, 255, 255);
+  padding: 7px 9px;
   border: 1px solid rgb(229, 229, 234);
   border-radius: 6px;
   box-sizing: border-box;
@@ -1523,7 +1524,7 @@ div > span:nth-child(4) > div > span {
 `;
 
 exports[`Component: stories > Rsuite stories > Story TaggedInput 1`] = `
-"<div contenteditable="true">
+"<div data-size="md" contenteditable="true">
   <span>Type the '@' to begin creating a </span>
   <span contenteditable="false">
     <div data-size="md">
@@ -1541,7 +1542,10 @@ exports[`Component: stories > Rsuite stories > Story TaggedInput 1`] = `
 <style>
 div {
   position: relative;
-  padding: 0px 5px 0px 0px;
+  background-color: rgb(255, 255, 255);
+  padding: 7px 9px;
+  border: 1px solid rgb(229, 229, 234);
+  border-radius: 6px;
   box-sizing: border-box;
 }
 div > span:nth-child(1),
