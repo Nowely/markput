@@ -93,7 +93,7 @@ export default defineMain({
 	// Classic builder docgen preserves autodocs prop tables until upstream fixes / Storybook 12.
 	features: {docgenServer: false},
 	storySorts: [
-		{method: 'alphabetical', order: ['Markput', 'Notion', 'Styled', 'API', 'Clipboard'], locales: 'en-US'},
+		{method: 'alphabetical', order: ['Markput', ['Overview', '*'], 'Notion', 'Styled', 'API'], locales: 'en-US'},
 	],
 	staticDirs: devPublicStaticDirs,
 	viteFinal: vueViteFinal,

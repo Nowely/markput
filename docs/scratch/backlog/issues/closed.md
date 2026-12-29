@@ -146,3 +146,11 @@ parseRows('@[x]\n\nplain', '\n\n')
   matching `typeof next === 'string'` check. Pinned both with Chromium typing tests in
   `Material.react.spec.tsx` and `Rsuite.react.spec.tsx`.
 
+- **Issue 21 — "Storybook page grouping."** DONE (sidebar taxonomy). The bare `Api` root was
+  already gone. Renamed `Base` (`Markput` → `Markput/Overview`) and `Clipboard` (`Clipboard` →
+  `Markput/Clipboard`), leaving four roots (`Markput`, `Notion`, `Styled`, `API`). Updated
+  `storySorts.order` in both `.storybook-{react,vue}/main.ts` to
+  `['Markput', ['Overview', '*'], 'Notion', 'Styled', 'API']`. Story IDs/URLs for those two pages
+  changed (`markput--*` → `markput-overview--*`, `clipboard--*` → `markput-clipboard--*`); HTML
+  snapshots are unaffected.
+
