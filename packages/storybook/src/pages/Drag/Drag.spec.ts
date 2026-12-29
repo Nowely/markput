@@ -949,7 +949,10 @@ describe('Feature: drag rows', () => {
 			new Promise<void>(resolve => {
 				const settle = new ResizeObserver(() => {
 					settle.disconnect()
-					resolve()
+					// Defer past the current ResizeObserver delivery cycle so the caller's
+					// `host.style.paddingTop` write runs in the next frame without triggering
+					// Chromium's "ResizeObserver loop completed with undelivered notifications".
+					requestAnimationFrame(() => resolve())
 				})
 				settle.observe(target)
 			})
@@ -966,26 +969,35 @@ describe('Feature: drag rows', () => {
 		 * simplification down to one observation fails exactly one of them.
 		 */
 		const restingGrip = async (containerStyle: Record<string, string>) => {
-			const {host} = await mountComponent({
-				options: [],
-				defaultValue: 'alpha\n\nbeta\n\ngamma\n\n',
-				separator: '\n\n',
-				draggable: {alwaysShowHandle: true},
-				style: {marginLeft: '64px'},
-				slotProps: {container: {style: containerStyle}},
-			})
-			await expect.poll(() => host.querySelectorAll('[class*="SidePanel"]').length).toBe(1)
-			const grip = host.querySelector('[class*="SidePanel"]')!
-			const row = rowsOf(host)[0]
-			expect(Math.abs(centerY(grip) - centerY(row))).toBeLessThan(2)
+			const errors: string[] = []
+			const onError = (event: ErrorEvent) => errors.push(event.message)
+			window.addEventListener('error', onError)
 
-			await settleResizeObservers(host)
-			const topBefore = row.getBoundingClientRect().top
-			host.style.paddingTop = '60px'
+			try {
+				const {host} = await mountComponent({
+					options: [],
+					defaultValue: 'alpha\n\nbeta\n\ngamma\n\n',
+					separator: '\n\n',
+					draggable: {alwaysShowHandle: true},
+					style: {marginLeft: '64px'},
+					slotProps: {container: {style: containerStyle}},
+				})
+				await expect.poll(() => host.querySelectorAll('[class*="SidePanel"]').length).toBe(1)
+				const grip = host.querySelector('[class*="SidePanel"]')!
+				const row = rowsOf(host)[0]
+				expect(Math.abs(centerY(grip) - centerY(row))).toBeLessThan(2)
 
-			// The reflow really moved the row; without this the drift assertion passes vacuously.
-			await expect.poll(() => row.getBoundingClientRect().top - topBefore).toBeGreaterThan(55)
-			await expect.poll(() => Math.abs(centerY(grip) - centerY(row))).toBeLessThan(2)
+				await settleResizeObservers(host)
+				const topBefore = row.getBoundingClientRect().top
+				host.style.paddingTop = '60px'
+
+				// The reflow really moved the row; without this the drift assertion passes vacuously.
+				await expect.poll(() => row.getBoundingClientRect().top - topBefore).toBeGreaterThan(55)
+				await expect.poll(() => Math.abs(centerY(grip) - centerY(row))).toBeLessThan(2)
+				expect(errors).toEqual([])
+			} finally {
+				window.removeEventListener('error', onError)
+			}
 		}
 
 		it('keep the RESTING grip on its row when padding grows the container', async () => {
