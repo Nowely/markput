@@ -1,7 +1,7 @@
 import type {ChipProps, InputBaseComponentProps} from '@mui/material'
 import {Chip, Input} from '@mui/material'
 import type {Meta, StoryObj} from '@storybook/react-vite'
-import type {ComponentType, ChangeEvent} from 'react'
+import type {ComponentType} from 'react'
 import {useState} from 'react'
 
 import type {MarkProps, MarkedInputProps} from '@markput/react'
@@ -11,6 +11,7 @@ import {MaterialMentions} from './components/MaterialMentions'
 
 export default {
 	title: 'Styled/Material',
+	tags: ['react-only'],
 	component: MarkedInput,
 	/** A plain annotated field: this page never splits its value into rows (ADR-0011). */
 	args: {separator: null},
@@ -67,7 +68,11 @@ export const Overridden = () => {
 				],
 			}}
 			value={value}
-			onChange={(e: ChangeEvent<HTMLInputElement>) => setValue(e.target.value)}
+			// MUI's InputBase forwards whatever its inputComponent passes to onChange;
+			// MarkedInput passes the new string value directly rather than a React ChangeEvent.
+			onChange={(next: unknown) => {
+				if (typeof next === 'string') setValue(next)
+			}}
 		/>
 	)
 }

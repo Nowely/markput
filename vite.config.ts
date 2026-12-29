@@ -8,7 +8,7 @@ const BOUNDARY_SPEC = 'packages/storybook/src/pages/Notion/boundary.spec.ts'
 
 const browserBase = {
 	enabled: true,
-	provider: playwright(),
+	provider: playwright({contextOptions: {deviceScaleFactor: 1}}),
 	viewport: {width: 1280, height: 720},
 	headless: true,
 	screenshotFailures: false,
@@ -81,8 +81,10 @@ export default defineConfig({
 					include: [
 						'packages/storybook/src/pages/**/*.react.spec.tsx',
 						'packages/storybook/src/pages/**/*.spec.ts',
+						'packages/storybook/src/shared/lib/**/*.spec.ts',
+						'packages/storybook/src/shared/lib/**/*.react.spec.tsx',
 					],
-					exclude: ['**/node_modules/**', 'packages/storybook/src/pages/**/*.vue.spec.ts', BOUNDARY_SPEC],
+					exclude: ['**/node_modules/**', 'packages/storybook/src/**/*.vue.spec.*', BOUNDARY_SPEC],
 					browser: {
 						...browserBase,
 						instances: [{browser: 'chromium' as const}],
@@ -106,8 +108,9 @@ export default defineConfig({
 					include: [
 						'packages/storybook/src/pages/**/*.vue.spec.ts',
 						'packages/storybook/src/pages/**/*.spec.ts',
+						'packages/storybook/src/shared/lib/**/*.vue.spec.ts',
 					],
-					exclude: ['**/node_modules/**', BOUNDARY_SPEC],
+					exclude: ['**/node_modules/**', 'packages/storybook/src/**/*.react.spec.*', BOUNDARY_SPEC],
 					browser: {
 						...browserBase,
 						instances: [{browser: 'chromium' as const}],
@@ -284,8 +287,6 @@ export default defineConfig({
 					'**/*.spec.tsx',
 					'**/*.stories.ts',
 					'**/*.stories.tsx',
-					'**/*.stories.react.tsx',
-					'**/*.stories.vue.ts',
 					'**/*.fixtures.react.tsx',
 					'**/*.fixtures.vue.ts',
 					'**/*.bench.ts',

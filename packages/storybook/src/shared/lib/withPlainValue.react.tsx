@@ -1,17 +1,10 @@
-import type {Decorator} from '@storybook/react'
+import type {Decorator} from '@storybook/react-vite'
 import {useCallback, useEffect, useRef, useState} from 'react'
 import type {ComponentType} from 'react'
-import {useArgs, useGlobals} from 'storybook/preview-api'
+import {useArgs} from 'storybook/preview-api'
 
 import {PlainValuePanel} from '../components/Text'
-
-function narrowPosition(v: unknown): 'right' | 'bottom' | undefined {
-	return v === 'right' || v === 'bottom' ? v : undefined
-}
-
-function narrowGlobal(v: unknown): 'right' | 'bottom' | 'hide' {
-	return v === 'right' || v === 'bottom' || v === 'hide' ? v : 'right'
-}
+import {narrowGlobal, narrowPosition, observeNarrow, type PanelGlobalPosition} from './withPlainValue.shared'
 
 // ─── Proper React component that owns all local state ─────────────────────────
 // withPlainValue (a Storybook decorator) is NOT called as a React component —
@@ -25,7 +18,7 @@ interface PanelContainerProps {
 	Story: ComponentType<{args?: Record<string, unknown>}>
 	args: Record<string, unknown>
 	value: string
-	position: 'right' | 'bottom'
+	position: PanelGlobalPosition
 	updateArgs: (update: Record<string, unknown>) => void
 }
 
@@ -41,18 +34,19 @@ function PanelContainer({Story, args, value: valueProp, position: positionProp, 
 	}
 
 	const wrapperRef = useRef<HTMLDivElement>(null)
-	const [position, setPosition] = useState<'right' | 'bottom'>(positionProp)
+	const [isNarrow, setIsNarrow] = useState(false)
+	const isHidden = positionProp === 'hide'
 
 	// Responsive: switch to 'bottom' when wrapper is narrower than 600px.
 	useEffect(() => {
+		if (isHidden) {
+			setIsNarrow(false)
+			return
+		}
 		const el = wrapperRef.current
 		if (!el) return
-		const observer = new ResizeObserver(([entry]) => {
-			setPosition(entry.contentRect.width < 600 ? 'bottom' : positionProp)
-		})
-		observer.observe(el)
-		return () => observer.disconnect()
-	}, [positionProp])
+		return observeNarrow(el, setIsNarrow)
+	}, [isHidden])
 
 	const handleChange = useCallback(
 		(newValue: string) => {
@@ -63,6 +57,13 @@ function PanelContainer({Story, args, value: valueProp, position: positionProp, 
 	)
 
 	const storyArgs = {...args, value, onChange: handleChange}
+
+	// Panel opted in but globally hidden — keep PanelContainer mounted so local state and onChange stay in sync.
+	if (isHidden) {
+		return <Story args={storyArgs} />
+	}
+
+	const position = isNarrow ? 'bottom' : positionProp
 
 	if (position === 'right') {
 		return (
@@ -89,32 +90,23 @@ function PanelContainer({Story, args, value: valueProp, position: positionProp, 
 export const withPlainValue: Decorator = (Story, context) => {
 	// Only Storybook hooks at this level — no React hooks.
 	const [args, updateArgs] = useArgs()
-	const [globals] = useGlobals()
 
 	const mergedArgs = {...context.args, ...args}
 	const isControlled = 'value' in mergedArgs
 	const rawPosition = narrowPosition(context.parameters.plainValue)
-	const showPanel = rawPosition === 'right' || rawPosition === 'bottom'
-	const globalValue = narrowGlobal(globals.showPlainValue ?? 'right')
-	const showPlainValue = globalValue !== 'hide'
 
 	// Stories that don't opt in to the panel, or are uncontrolled.
-	if (!showPanel || !isControlled) {
+	if (!rawPosition || !isControlled) {
 		return <Story />
 	}
 
-	// Panel opted in but globally hidden — still wire onChange so controls stay in sync.
-	if (!showPlainValue) {
-		return <Story args={{...mergedArgs, onChange: (v: string) => updateArgs({value: v})}} />
-	}
-
-	const position = rawPosition
+	const position = narrowGlobal(context.globals.showPlainValue) ?? rawPosition
 
 	return (
 		<PanelContainer
 			Story={Story}
 			args={mergedArgs}
-			value={mergedArgs.value ?? ''}
+			value={typeof mergedArgs.value === 'string' ? mergedArgs.value : ''}
 			position={position}
 			updateArgs={updateArgs}
 		/>

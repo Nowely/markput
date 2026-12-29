@@ -7,6 +7,7 @@ import {render} from 'vitest-browser-react'
 import type {MarkputHandle} from '@markput/core'
 
 import {findEditingHost} from './dom'
+import {captureStorySnapshot} from './htmlSnapshot'
 import type {Echoed, EchoOptions, Mounted, MountedHandle, Remountable, StoryAnnotations} from './page.shared'
 import {assertEchoable} from './page.shared'
 // The exact sibling, not the seam name: oxlint does not honour `moduleSuffixes`.
@@ -61,13 +62,14 @@ export async function mountEcho(
 }
 
 /**
- * The markup a story renders, root included — what the story sweep snapshots. Unlike
- * {@link mount} this keeps the render root rather than the editing host, because a story
- * decorator's wrapper is part of what the snapshot pins.
+ * The markup and resolved allowlisted computed styles a story renders, root included — what the
+ * story sweep snapshots while the element is still mounted. Unlike {@link mount} this keeps the
+ * render root rather than the editing host, because a story decorator's wrapper is part of what
+ * the snapshot pins.
  */
 export async function renderStoryHtml(Story: StoryComponent): Promise<string> {
 	const {container} = await render(<Story />)
-	return container.innerHTML
+	return captureStorySnapshot(container)
 }
 
 /** Mounts the component itself, for the pages whose specs never go through a story. */

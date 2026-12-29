@@ -19,7 +19,6 @@ const globalTypes = {
 
 export const annotationsBase = {
 	globalTypes,
-	initialGlobals: {showPlainValue: 'right'},
 	parameters: {
 		controls: {
 			expanded: true,

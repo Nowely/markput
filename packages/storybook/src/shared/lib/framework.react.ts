@@ -1,5 +1,6 @@
-import type {Decorator} from '@storybook/react'
+import type {Decorator} from '@storybook/react-vite'
 import {createElement} from 'react'
+import type {ComponentType} from 'react'
 
 import {useCaretInfo} from '../hooks/useCaretInfo.react'
 
@@ -39,11 +40,13 @@ export function containerRef() {
 	return {ref, current: () => ref.current}
 }
 
-/** Debug aid with no Vue counterpart: a tooltip on `document.body`, outside the story container. */
-const withCaretInfo: Decorator = Story => {
+function CaretInfoHost({Story}: {Story: ComponentType}) {
 	useCaretInfo(true)
 	return createElement(Story)
 }
+
+/** Debug aid with no Vue counterpart: a tooltip on `document.body`, outside the story container. */
+const withCaretInfo: Decorator = Story => createElement(CaretInfoHost, {Story})
 
 /** Only the react instance hides a story from its docs page; the vue one shows it. */
 export const hiddenFromDocs = {docs: {disable: true}}

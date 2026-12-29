@@ -3,7 +3,15 @@
 exports[`Component: stories > Base stories > Story Autocomplete 1`] = `
 "<div contenteditable="true">
   <span>Hello, clickable marked @world!</span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+}
+div > span {
+  white-space: pre-wrap;
+}
+</style>"
 `;
 
 exports[`Component: stories > Base stories > Story Configured 1`] = `
@@ -39,7 +47,93 @@ exports[`Component: stories > Base stories > Story Configured 1`] = `
       <span>37 words · 271 chars · 3 lines</span>
     </div>
   </div>
-</div>"
+</div>
+<style>
+div {
+  display: flex;
+}
+div > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(2) {
+  overflow: auto;
+}
+div > div:nth-child(1) > div {
+  position: relative;
+}
+div > div:nth-child(1) > div > span:nth-child(1),
+div > div:nth-child(1) > div > span:nth-child(3),
+div > div:nth-child(1) > div > span:nth-child(5),
+div > div:nth-child(1) > div > span:nth-child(7),
+div > div:nth-child(1) > div > span:nth-child(9) {
+  white-space: pre-wrap;
+}
+div > div:nth-child(1) > div > span:nth-child(2),
+div > div:nth-child(1) > div > span:nth-child(4),
+div > div:nth-child(1) > div > span:nth-child(6),
+div > div:nth-child(1) > div > span:nth-child(8) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > div:nth-child(1) > div > span:nth-child(2) > button,
+div > div:nth-child(1) > div > span:nth-child(6) > button {
+  color: rgb(255, 255, 255);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: rgb(30, 167, 253);
+  padding: 10px 16px;
+  border: none;
+  border-radius: 36px;
+}
+div > div:nth-child(1) > div > span:nth-child(4) > button,
+div > div:nth-child(1) > div > span:nth-child(8) > button {
+  color: rgb(51, 51, 51);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 10px 16px;
+  border: none;
+  border-radius: 36px;
+}
+div > div:nth-child(2) {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  border-left: 1px solid rgb(229, 231, 235);
+  overflow: hidden;
+}
+div > div:nth-child(2) > button:nth-child(1) {
+  color: rgb(107, 114, 128);
+  white-space: nowrap;
+  font-size: 10px;
+  cursor: pointer;
+  display: block;
+  position: absolute;
+  background-color: rgb(255, 255, 255);
+  padding: 2px 8px;
+  border: 1px solid rgb(209, 213, 219);
+  border-radius: 4px;
+}
+div > div:nth-child(2) > div:nth-child(2) > pre {
+  color: rgb(55, 65, 81);
+  font-size: 11px;
+  padding: 12px 14px;
+  overflow: auto;
+}
+div > div:nth-child(2) > div:nth-child(3) {
+  color: rgb(156, 163, 175);
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 12px 6px;
+  border-top: 1px solid rgb(209, 213, 219);
+}
+div > div:nth-child(2) > div:nth-child(3) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > span:nth-child(2) {
+  display: block;
+}
+</style>"
 `;
 
 exports[`Component: stories > Base stories > Story Default 1`] = `
@@ -49,7 +143,20 @@ exports[`Component: stories > Base stories > Story Default 1`] = `
     <mark>world</mark>
   </span>
   <span>!</span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+}
+div > span:nth-child(1),
+div > span:nth-child(3) {
+  white-space: pre-wrap;
+}
+div > span:nth-child(2) {
+  white-space: pre-wrap;
+  display: contents;
+}
+</style>"
 `;
 
 exports[`Component: stories > Clipboard stories > Story Drag 1`] = `
@@ -71,7 +178,35 @@ exports[`Component: stories > Clipboard stories > Story Drag 1`] = `
     <span></span>
   </div>
   <div contenteditable="false"></div>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+  padding: 0px 0px 0px 48px;
+}
+div > div:nth-child(1),
+div > div:nth-child(2),
+div > div:nth-child(3) {
+  position: relative;
+  border-radius: 3px;
+}
+div > div:nth-child(1) > span:nth-child(1),
+div > div:nth-child(2) > span:nth-child(1),
+div > div:nth-child(2) > span:nth-child(3),
+div > div:nth-child(3) > span:nth-child(1) {
+  white-space: pre-wrap;
+}
+div > div:nth-child(1) > span:nth-child(2),
+div > div:nth-child(2) > span:nth-child(2),
+div > div:nth-child(2) > span:nth-child(4),
+div > div:nth-child(3) > span:nth-child(2) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > div:nth-child(4) {
+  position: absolute;
+}
+</style>"
 `;
 
 exports[`Component: stories > Clipboard stories > Story Inline 1`] = `
@@ -81,7 +216,20 @@ exports[`Component: stories > Clipboard stories > Story Inline 1`] = `
     <mark>world</mark>
   </span>
   <span> foo</span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+}
+div > span:nth-child(1),
+div > span:nth-child(3) {
+  white-space: pre-wrap;
+}
+div > span:nth-child(2) {
+  white-space: pre-wrap;
+  display: contents;
+}
+</style>"
 `;
 
 exports[`Component: stories > Clipboard stories > Story NestedMarkStory 1`] = `
@@ -94,13 +242,34 @@ exports[`Component: stories > Clipboard stories > Story NestedMarkStory 1`] = `
     </mark>
   </span>
   <span> foo</span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+}
+div > span:nth-child(1),
+div > span:nth-child(3) {
+  white-space: pre-wrap;
+}
+div > span:nth-child(2) {
+  white-space: pre-wrap;
+  display: contents;
+}
+</style>"
 `;
 
 exports[`Component: stories > Clipboard stories > Story PlainText 1`] = `
 "<div contenteditable="true">
   <span>abc</span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+}
+div > span {
+  white-space: pre-wrap;
+}
+</style>"
 `;
 
 exports[`Component: stories > Drag stories > Story Markdown 1`] = `
@@ -246,7 +415,137 @@ exports[`Component: stories > Drag stories > Story Markdown 1`] = `
     <span></span>
   </div>
   <div contenteditable="false"></div>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+  padding: 0px 0px 0px 48px;
+}
+div > div:nth-child(1),
+div > div:nth-child(2),
+div > div:nth-child(3),
+div > div:nth-child(4),
+div > div:nth-child(5),
+div > div:nth-child(6),
+div > div:nth-child(7),
+div > div:nth-child(8),
+div > div:nth-child(9),
+div > div:nth-child(10) {
+  position: relative;
+  border-radius: 3px;
+}
+div > div:nth-child(1) > span:nth-child(1),
+div > div:nth-child(1) > span:nth-child(3),
+div > div:nth-child(2) > span:nth-child(1),
+div > div:nth-child(3) > span:nth-child(1),
+div > div:nth-child(3) > span:nth-child(3),
+div > div:nth-child(4) > span:nth-child(1),
+div > div:nth-child(4) > span:nth-child(3),
+div > div:nth-child(5) > span:nth-child(1),
+div > div:nth-child(5) > span:nth-child(3),
+div > div:nth-child(6) > span:nth-child(1),
+div > div:nth-child(6) > span:nth-child(3),
+div > div:nth-child(7) > span:nth-child(1),
+div > div:nth-child(7) > span:nth-child(3),
+div > div:nth-child(8) > span:nth-child(1),
+div > div:nth-child(8) > span:nth-child(3),
+div > div:nth-child(9) > span:nth-child(1),
+div > div:nth-child(9) > span:nth-child(3),
+div > div:nth-child(10) > span:nth-child(1) {
+  white-space: pre-wrap;
+}
+div > div:nth-child(1) > span:nth-child(2),
+div > div:nth-child(1) > span:nth-child(4),
+div > div:nth-child(2) > span:nth-child(2),
+div > div:nth-child(3) > span:nth-child(2),
+div > div:nth-child(3) > span:nth-child(4),
+div > div:nth-child(4) > span:nth-child(2),
+div > div:nth-child(4) > span:nth-child(4),
+div > div:nth-child(5) > span:nth-child(2),
+div > div:nth-child(5) > span:nth-child(4),
+div > div:nth-child(6) > span:nth-child(2),
+div > div:nth-child(6) > span:nth-child(4),
+div > div:nth-child(7) > span:nth-child(2),
+div > div:nth-child(7) > span:nth-child(4),
+div > div:nth-child(8) > span:nth-child(2),
+div > div:nth-child(8) > span:nth-child(4),
+div > div:nth-child(9) > span:nth-child(2),
+div > div:nth-child(9) > span:nth-child(4),
+div > div:nth-child(10) > span:nth-child(2) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > div:nth-child(1) > span:nth-child(2) > span {
+  font-size: 32px;
+  font-weight: 700;
+  display: block;
+}
+div > div:nth-child(1) > span:nth-child(2) > span > span,
+div > div:nth-child(1) > span:nth-child(2) > span > span > span:nth-child(2),
+div > div:nth-child(1) > span:nth-child(2) > span > span > span:nth-child(2) > span > span,
+div > div:nth-child(3) > span:nth-child(2) > span > span,
+div > div:nth-child(4) > span:nth-child(2) > span > span,
+div > div:nth-child(4) > span:nth-child(2) > span > span > span:nth-child(2),
+div > div:nth-child(4) > span:nth-child(2) > span > span > span:nth-child(2) > span > span,
+div > div:nth-child(4) > span:nth-child(2) > span > span > span:nth-child(4),
+div > div:nth-child(4) > span:nth-child(2) > span > span > span:nth-child(4) > span > span,
+div > div:nth-child(5) > span:nth-child(2) > span > span,
+div > div:nth-child(5) > span:nth-child(2) > span > span > span:nth-child(2),
+div > div:nth-child(5) > span:nth-child(2) > span > span > span:nth-child(4),
+div > div:nth-child(6) > span:nth-child(2) > span > span,
+div > div:nth-child(6) > span:nth-child(2) > span > span > span:nth-child(2),
+div > div:nth-child(7) > span:nth-child(2) > span > span,
+div > div:nth-child(7) > span:nth-child(2) > span > span > span:nth-child(2),
+div > div:nth-child(8) > span:nth-child(2) > span > span {
+  display: contents;
+}
+div > div:nth-child(3) > span:nth-child(2) > span,
+div > div:nth-child(8) > span:nth-child(2) > span {
+  font-size: 24px;
+  font-weight: 700;
+  display: block;
+}
+div > div:nth-child(4) > span:nth-child(2) > span,
+div > div:nth-child(5) > span:nth-child(2) > span,
+div > div:nth-child(6) > span:nth-child(2) > span,
+div > div:nth-child(7) > span:nth-child(2) > span {
+  display: block;
+  padding: 0px 0px 0px 16px;
+}
+div > div:nth-child(4) > span:nth-child(2) > span > span > span:nth-child(2) > span {
+  font-weight: 700;
+}
+div > div:nth-child(4) > span:nth-child(2) > span > span > span:nth-child(4) > span {
+  font-style: italic;
+}
+div > div:nth-child(5) > span:nth-child(2) > span > span > span:nth-child(2) > span,
+div > div:nth-child(5) > span:nth-child(2) > span > span > span:nth-child(4) > span {
+  font-size: 11.7px;
+  background-color: rgb(246, 248, 250);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+div > div:nth-child(6) > span:nth-child(2) > span > span > span:nth-child(2) > span {
+  text-decoration-line: line-through;
+  opacity: 0.7;
+}
+div > div:nth-child(7) > span:nth-child(2) > span > span > span:nth-child(2) > span {
+  color: rgb(9, 105, 218);
+  cursor: pointer;
+  text-decoration-line: underline;
+}
+div > div:nth-child(9) > span:nth-child(2) > span {
+  font-size: 11.7px;
+  display: block;
+  background-color: rgb(246, 248, 250);
+  padding: 12px;
+  border: 1px solid rgb(209, 217, 224);
+  border-radius: 6px;
+}
+div > div:nth-child(11) {
+  position: absolute;
+}
+</style>"
 `;
 
 exports[`Component: stories > Drag stories > Story MarkdownDrag 1`] = `
@@ -300,7 +599,70 @@ exports[`Component: stories > Drag stories > Story MarkdownDrag 1`] = `
     <span></span>
   </div>
   <div contenteditable="false"></div>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+  padding: 0px 0px 0px 48px;
+}
+div > div:nth-child(1),
+div > div:nth-child(2),
+div > div:nth-child(3),
+div > div:nth-child(4),
+div > div:nth-child(5),
+div > div:nth-child(6) {
+  position: relative;
+  border-radius: 3px;
+}
+div > div:nth-child(1) > span:nth-child(1),
+div > div:nth-child(1) > span:nth-child(3),
+div > div:nth-child(2) > span:nth-child(1),
+div > div:nth-child(3) > span:nth-child(1),
+div > div:nth-child(4) > span:nth-child(1),
+div > div:nth-child(4) > span:nth-child(3),
+div > div:nth-child(5) > span:nth-child(1),
+div > div:nth-child(5) > span:nth-child(3) {
+  white-space: pre-wrap;
+}
+div > div:nth-child(1) > span:nth-child(2),
+div > div:nth-child(1) > span:nth-child(4),
+div > div:nth-child(2) > span:nth-child(2),
+div > div:nth-child(3) > span:nth-child(2),
+div > div:nth-child(4) > span:nth-child(2),
+div > div:nth-child(4) > span:nth-child(4),
+div > div:nth-child(5) > span:nth-child(2),
+div > div:nth-child(5) > span:nth-child(4),
+div > div:nth-child(6) > span:nth-child(2) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > div:nth-child(1) > span:nth-child(2) > span {
+  font-size: 32px;
+  font-weight: 700;
+  display: block;
+}
+div > div:nth-child(1) > span:nth-child(2) > span > span,
+div > div:nth-child(4) > span:nth-child(2) > span > span,
+div > div:nth-child(5) > span:nth-child(2) > span > span {
+  display: contents;
+}
+div > div:nth-child(4) > span:nth-child(2) > span {
+  font-size: 24px;
+  font-weight: 700;
+  display: block;
+}
+div > div:nth-child(5) > span:nth-child(2) > span {
+  display: block;
+  padding: 0px 0px 0px 16px;
+}
+div > div:nth-child(6) > span:nth-child(1) {
+  white-space: pre-wrap;
+  display: inline-block;
+}
+div > div:nth-child(7) {
+  position: absolute;
+}
+</style>"
 `;
 
 exports[`Component: stories > Drag stories > Story PlainTextDrag 1`] = `
@@ -330,7 +692,45 @@ exports[`Component: stories > Drag stories > Story PlainTextDrag 1`] = `
     <span></span>
   </div>
   <div contenteditable="false"></div>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+  padding: 0px 0px 0px 48px;
+}
+div > div:nth-child(1),
+div > div:nth-child(2),
+div > div:nth-child(3),
+div > div:nth-child(4),
+div > div:nth-child(5),
+div > div:nth-child(6) {
+  position: relative;
+  border-radius: 3px;
+}
+div > div:nth-child(1) > span:nth-child(1),
+div > div:nth-child(2) > span:nth-child(1),
+div > div:nth-child(3) > span:nth-child(1),
+div > div:nth-child(4) > span:nth-child(1),
+div > div:nth-child(5) > span:nth-child(1) {
+  white-space: pre-wrap;
+}
+div > div:nth-child(1) > span:nth-child(2),
+div > div:nth-child(2) > span:nth-child(2),
+div > div:nth-child(3) > span:nth-child(2),
+div > div:nth-child(4) > span:nth-child(2),
+div > div:nth-child(5) > span:nth-child(2),
+div > div:nth-child(6) > span:nth-child(2) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > div:nth-child(6) > span:nth-child(1) {
+  white-space: pre-wrap;
+  display: inline-block;
+}
+div > div:nth-child(7) {
+  position: absolute;
+}
+</style>"
 `;
 
 exports[`Component: stories > Drag stories > Story ReadOnlyDrag 1`] = `
@@ -352,7 +752,38 @@ exports[`Component: stories > Drag stories > Story ReadOnlyDrag 1`] = `
     <span></span>
   </div>
   <div contenteditable="false"></div>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+}
+div > div:nth-child(1),
+div > div:nth-child(2),
+div > div:nth-child(3),
+div > div:nth-child(4) {
+  position: relative;
+  border-radius: 3px;
+}
+div > div:nth-child(1) > span:nth-child(1),
+div > div:nth-child(2) > span:nth-child(1),
+div > div:nth-child(3) > span:nth-child(1) {
+  white-space: pre-wrap;
+}
+div > div:nth-child(1) > span:nth-child(2),
+div > div:nth-child(2) > span:nth-child(2),
+div > div:nth-child(3) > span:nth-child(2),
+div > div:nth-child(4) > span:nth-child(2) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > div:nth-child(4) > span:nth-child(1) {
+  white-space: pre-wrap;
+  display: inline-block;
+}
+div > div:nth-child(5) {
+  position: absolute;
+}
+</style>"
 `;
 
 exports[`Component: stories > Drag stories > Story TodoList 1`] = `
@@ -607,14 +1038,223 @@ exports[`Component: stories > Drag stories > Story TodoList 1`] = `
   <div>
     <button>Copy</button>
     <div>
-      <pre data-value="&#10;- [ ] Design Phase&#10;	- [ ] Create wireframes&#10;	- [x] Define color palette&#10;	- [ ] Design component library&#10;- [x] Research&#10;	- [x] Analyze competitors&#10;	- [x] User interviews&#10;	- [x] Draft interview questions&#10;	- [x] Schedule 5 sessions&#10;- [ ] Development&#10;	- [ ] Set up CI/CD pipeline&#10;	- [x] Write unit tests&#10;	- [ ] API integration&#10;	- [ ] Auth endpoints&#10;	- [ ] Data sync&#10;- [ ] Launch&#10;	- [ ] Final QA pass&#10;	- [ ] Deploy to production&#10;">- [ ] Design Phase&#10;	- [ ] Create wireframes&#10;	- [x] Define color palette&#10;	- [ ] Design component library&#10;- [x] Research&#10;	- [x] Analyze competitors&#10;	- [x] User interviews&#10;	- [x] Draft interview questions&#10;	- [x] Schedule 5 sessions&#10;- [ ] Development&#10;	- [ ] Set up CI/CD pipeline&#10;	- [x] Write unit tests&#10;	- [ ] API integration&#10;	- [ ] Auth endpoints&#10;	- [ ] Data sync&#10;- [ ] Launch&#10;	- [ ] Final QA pass&#10;	- [ ] Deploy to production&#10;</pre>
+      <pre data-value="&#10;- [ ] Design Phase&#10;	- [ ] Create wireframes&#10;	- [x] Define color palette&#10;	- [ ] Design component library&#10;- [x] Research&#10;	- [x] Analyze competitors&#10;	- [x] User interviews&#10;	- [x] Draft interview questions&#10;	- [x] Schedule 5 sessions&#10;- [ ] Development&#10;	- [ ] Set up CI/CD pipeline&#10;	- [x] Write unit tests&#10;	- [ ] API integration&#10;	- [ ] Auth endpoints&#10;	- [ ] Data sync&#10;- [ ] Launch&#10;	- [ ] Final QA pass&#10;	- [ ] Deploy to production&#10;">&#10;- [ ] Design Phase&#10;	- [ ] Create wireframes&#10;	- [x] Define color palette&#10;	- [ ] Design component library&#10;- [x] Research&#10;	- [x] Analyze competitors&#10;	- [x] User interviews&#10;	- [x] Draft interview questions&#10;	- [x] Schedule 5 sessions&#10;- [ ] Development&#10;	- [ ] Set up CI/CD pipeline&#10;	- [x] Write unit tests&#10;	- [ ] API integration&#10;	- [ ] Auth endpoints&#10;	- [ ] Data sync&#10;- [ ] Launch&#10;	- [ ] Final QA pass&#10;	- [ ] Deploy to production&#10;</pre>
     </div>
     <div>
       <span>Plain text</span>
       <span>89 words · 425 chars · 20 lines</span>
     </div>
   </div>
-</div>"
+</div>
+<style>
+div {
+  display: flex;
+}
+div > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(2) {
+  overflow: auto;
+}
+div > div:nth-child(1) > div {
+  position: relative;
+  padding: 0px 0px 0px 48px;
+}
+div > div:nth-child(1) > div > div:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(3),
+div > div:nth-child(1) > div > div:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(5),
+div > div:nth-child(1) > div > div:nth-child(6),
+div > div:nth-child(1) > div > div:nth-child(7),
+div > div:nth-child(1) > div > div:nth-child(8),
+div > div:nth-child(1) > div > div:nth-child(9),
+div > div:nth-child(1) > div > div:nth-child(10),
+div > div:nth-child(1) > div > div:nth-child(11),
+div > div:nth-child(1) > div > div:nth-child(12),
+div > div:nth-child(1) > div > div:nth-child(13),
+div > div:nth-child(1) > div > div:nth-child(14),
+div > div:nth-child(1) > div > div:nth-child(15),
+div > div:nth-child(1) > div > div:nth-child(16),
+div > div:nth-child(1) > div > div:nth-child(17),
+div > div:nth-child(1) > div > div:nth-child(18),
+div > div:nth-child(1) > div > div:nth-child(19),
+div > div:nth-child(1) > div > div:nth-child(20) {
+  position: relative;
+  border-radius: 3px;
+}
+div > div:nth-child(1) > div > div:nth-child(1) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(20) > span:nth-child(1) {
+  white-space: pre-wrap;
+  display: inline-block;
+}
+div > div:nth-child(1) > div > div:nth-child(1) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(2) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(2) > span:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(3) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(3) > span:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(4) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(4) > span:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(5) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(5) > span:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(6) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(6) > span:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(7) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(7) > span:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(8) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(8) > span:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(9) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(9) > span:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(10) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(10) > span:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(11) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(11) > span:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(12) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(12) > span:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(13) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(13) > span:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(14) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(14) > span:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(15) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(15) > span:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(16) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(16) > span:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(17) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(17) > span:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(18) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(18) > span:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(19) > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(19) > span:nth-child(4),
+div > div:nth-child(1) > div > div:nth-child(20) > span:nth-child(2) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > div:nth-child(1) > div > div:nth-child(2) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(2) > span:nth-child(3),
+div > div:nth-child(1) > div > div:nth-child(3) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(3) > span:nth-child(3),
+div > div:nth-child(1) > div > div:nth-child(4) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(4) > span:nth-child(3),
+div > div:nth-child(1) > div > div:nth-child(5) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(5) > span:nth-child(3),
+div > div:nth-child(1) > div > div:nth-child(6) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(6) > span:nth-child(3),
+div > div:nth-child(1) > div > div:nth-child(7) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(7) > span:nth-child(3),
+div > div:nth-child(1) > div > div:nth-child(8) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(8) > span:nth-child(3),
+div > div:nth-child(1) > div > div:nth-child(9) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(9) > span:nth-child(3),
+div > div:nth-child(1) > div > div:nth-child(10) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(10) > span:nth-child(3),
+div > div:nth-child(1) > div > div:nth-child(11) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(11) > span:nth-child(3),
+div > div:nth-child(1) > div > div:nth-child(12) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(12) > span:nth-child(3),
+div > div:nth-child(1) > div > div:nth-child(13) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(13) > span:nth-child(3),
+div > div:nth-child(1) > div > div:nth-child(14) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(14) > span:nth-child(3),
+div > div:nth-child(1) > div > div:nth-child(15) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(15) > span:nth-child(3),
+div > div:nth-child(1) > div > div:nth-child(16) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(16) > span:nth-child(3),
+div > div:nth-child(1) > div > div:nth-child(17) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(17) > span:nth-child(3),
+div > div:nth-child(1) > div > div:nth-child(18) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(18) > span:nth-child(3),
+div > div:nth-child(1) > div > div:nth-child(19) > span:nth-child(1),
+div > div:nth-child(1) > div > div:nth-child(19) > span:nth-child(3) {
+  white-space: pre-wrap;
+}
+div > div:nth-child(1) > div > div:nth-child(2) > span:nth-child(2) > div > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(3) > span:nth-child(2) > span > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(4) > span:nth-child(2) > span > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(5) > span:nth-child(2) > span > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(6) > span:nth-child(2) > div > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(7) > span:nth-child(2) > span > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(8) > span:nth-child(2) > span > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(9) > span:nth-child(2) > span > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(10) > span:nth-child(2) > span > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(11) > span:nth-child(2) > div > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(12) > span:nth-child(2) > span > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(13) > span:nth-child(2) > span > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(14) > span:nth-child(2) > span > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(15) > span:nth-child(2) > span > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(16) > span:nth-child(2) > span > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(17) > span:nth-child(2) > div > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(18) > span:nth-child(2) > span > span:nth-child(2),
+div > div:nth-child(1) > div > div:nth-child(19) > span:nth-child(2) > span > span:nth-child(2) {
+  display: contents;
+}
+div > div:nth-child(1) > div > div:nth-child(3) > span:nth-child(2) > span,
+div > div:nth-child(1) > div > div:nth-child(5) > span:nth-child(2) > span,
+div > div:nth-child(1) > div > div:nth-child(12) > span:nth-child(2) > span,
+div > div:nth-child(1) > div > div:nth-child(14) > span:nth-child(2) > span,
+div > div:nth-child(1) > div > div:nth-child(15) > span:nth-child(2) > span,
+div > div:nth-child(1) > div > div:nth-child(16) > span:nth-child(2) > span,
+div > div:nth-child(1) > div > div:nth-child(18) > span:nth-child(2) > span,
+div > div:nth-child(1) > div > div:nth-child(19) > span:nth-child(2) > span {
+  display: block;
+  padding: 0px 0px 0px 22px;
+  border-left: 2px solid rgb(208, 215, 222);
+}
+div > div:nth-child(1) > div > div:nth-child(4) > span:nth-child(2) > span,
+div > div:nth-child(1) > div > div:nth-child(7) > span:nth-child(2) > span,
+div > div:nth-child(1) > div > div:nth-child(8) > span:nth-child(2) > span,
+div > div:nth-child(1) > div > div:nth-child(9) > span:nth-child(2) > span,
+div > div:nth-child(1) > div > div:nth-child(10) > span:nth-child(2) > span,
+div > div:nth-child(1) > div > div:nth-child(13) > span:nth-child(2) > span {
+  display: block;
+  padding: 0px 0px 0px 22px;
+  border-left: 2px solid rgb(208, 215, 222);
+  text-decoration-line: line-through;
+  opacity: 0.55;
+}
+div > div:nth-child(1) > div > div:nth-child(6) > span:nth-child(2) > div {
+  text-decoration-line: line-through;
+  opacity: 0.55;
+}
+div > div:nth-child(1) > div > div:nth-child(21) {
+  position: absolute;
+}
+div > div:nth-child(2) {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  border-left: 1px solid rgb(229, 231, 235);
+  overflow: hidden;
+}
+div > div:nth-child(2) > button:nth-child(1) {
+  color: rgb(107, 114, 128);
+  white-space: nowrap;
+  font-size: 10px;
+  cursor: pointer;
+  display: block;
+  position: absolute;
+  background-color: rgb(255, 255, 255);
+  padding: 2px 8px;
+  border: 1px solid rgb(209, 213, 219);
+  border-radius: 4px;
+}
+div > div:nth-child(2) > div:nth-child(2) > pre {
+  color: rgb(55, 65, 81);
+  font-size: 11px;
+  padding: 12px 14px;
+  overflow: auto;
+}
+div > div:nth-child(2) > div:nth-child(3) {
+  color: rgb(156, 163, 175);
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 12px 6px;
+  border-top: 1px solid rgb(209, 213, 219);
+}
+div > div:nth-child(2) > div:nth-child(3) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > span:nth-child(2) {
+  display: block;
+}
+</style>"
 `;
 
 exports[`Component: stories > Dynamic stories > Story Dynamic 1`] = `
@@ -624,7 +1264,20 @@ exports[`Component: stories > Dynamic stories > Story Dynamic 1`] = `
     <mark>world</mark>
   </span>
   <span>!</span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+}
+div > span:nth-child(1),
+div > span:nth-child(3) {
+  white-space: pre-wrap;
+}
+div > span:nth-child(2) {
+  white-space: pre-wrap;
+  display: contents;
+}
+</style>"
 `;
 
 exports[`Component: stories > Dynamic stories > Story Focusable 1`] = `
@@ -652,7 +1305,71 @@ exports[`Component: stories > Dynamic stories > Story Focusable 1`] = `
       <span>7 words · 76 chars · 1 lines</span>
     </div>
   </div>
-</div>"
+</div>
+<style>
+div {
+  display: flex;
+}
+div > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(2) {
+  overflow: auto;
+}
+div > div:nth-child(1) > div {
+  position: relative;
+}
+div > div:nth-child(1) > div > span:nth-child(1),
+div > div:nth-child(1) > div > span:nth-child(3),
+div > div:nth-child(1) > div > span:nth-child(5) {
+  white-space: pre-wrap;
+}
+div > div:nth-child(1) > div > span:nth-child(2),
+div > div:nth-child(1) > div > span:nth-child(4) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > div:nth-child(1) > div > span:nth-child(2) > abbr,
+div > div:nth-child(1) > div > span:nth-child(4) > abbr {
+  text-decoration-line: underline;
+}
+div > div:nth-child(2) {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  border-left: 1px solid rgb(229, 231, 235);
+  overflow: hidden;
+}
+div > div:nth-child(2) > button:nth-child(1) {
+  color: rgb(107, 114, 128);
+  white-space: nowrap;
+  font-size: 10px;
+  cursor: pointer;
+  display: block;
+  position: absolute;
+  background-color: rgb(255, 255, 255);
+  padding: 2px 8px;
+  border: 1px solid rgb(209, 213, 219);
+  border-radius: 4px;
+}
+div > div:nth-child(2) > div:nth-child(2) > pre {
+  color: rgb(55, 65, 81);
+  font-size: 11px;
+  padding: 12px 14px;
+  overflow: auto;
+}
+div > div:nth-child(2) > div:nth-child(3) {
+  color: rgb(156, 163, 175);
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 12px 6px;
+  border-top: 1px solid rgb(209, 213, 219);
+}
+div > div:nth-child(2) > div:nth-child(3) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > span:nth-child(2) {
+  display: block;
+}
+</style>"
 `;
 
 exports[`Component: stories > Dynamic stories > Story Removable 1`] = `
@@ -670,7 +1387,24 @@ exports[`Component: stories > Dynamic stories > Story Removable 1`] = `
     <mark>marks</mark>
   </span>
   <span>!</span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+}
+div > span:nth-child(1),
+div > span:nth-child(3),
+div > span:nth-child(5),
+div > span:nth-child(7) {
+  white-space: pre-wrap;
+}
+div > span:nth-child(2),
+div > span:nth-child(4),
+div > span:nth-child(6) {
+  white-space: pre-wrap;
+  display: contents;
+}
+</style>"
 `;
 
 exports[`Component: stories > Nested stories > Story ComplexHtmlDocument 1`] = `
@@ -1280,7 +2014,264 @@ exports[`Component: stories > Nested stories > Story ComplexHtmlDocument 1`] = `
     </article>
   </span>
   <span></span>
-</div>"
+</div>
+<style>
+div:nth-child(1) {
+  display: flex;
+  border-bottom: 1px solid rgb(224, 224, 224);
+}
+div:nth-child(1) > button:nth-child(1) {
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: block;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 8px 16px;
+  border-top: none;
+  border-right: none;
+  border-bottom: 2px solid rgb(33, 150, 243);
+  border-left: none;
+}
+div:nth-child(1) > button:nth-child(2) {
+  color: rgb(102, 102, 102);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: block;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 8px 16px;
+  border: none;
+}
+div:nth-child(2) {
+  position: relative;
+}
+div:nth-child(2) > span:nth-child(1),
+div:nth-child(2) > span:nth-child(3) {
+  white-space: pre-wrap;
+}
+div:nth-child(2) > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(10) > pre > span {
+  white-space: pre-wrap;
+  display: contents;
+}
+div:nth-child(2) > span:nth-child(2) > article {
+  background-color: rgb(255, 255, 255);
+  padding: 20px;
+  border: 1px solid rgb(221, 221, 221);
+  border-radius: 8px;
+}
+div:nth-child(2) > span:nth-child(2) > article > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(2) > header > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(2) > header > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(2) > header > span > span:nth-child(2) > h1 > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(2) > header > span > span:nth-child(2) > h1 > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(2) > header > span > span:nth-child(2) > h1 > span > span:nth-child(2) > strong > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(2) > header > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(2) > header > span > span:nth-child(4) > p > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(2) > header > span > span:nth-child(4) > p > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(2) > header > span > span:nth-child(4) > p > span > span:nth-child(2) > small > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(2) > header > span > span:nth-child(4) > p > span > span:nth-child(2) > small > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(2) > header > span > span:nth-child(4) > p > span > span:nth-child(2) > small > span > span:nth-child(2) > time > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(2) > h2 > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(4) > p > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(4) > p > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(4) > p > span > span:nth-child(2) > em > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(4) > p > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(4) > p > span > span:nth-child(4) > strong > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(4) > p > span > span:nth-child(6),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(4) > p > span > span:nth-child(6) > code > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(4) > p > span > span:nth-child(8),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(4) > p > span > span:nth-child(8) > mark > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(6),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(6) > blockquote > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(6) > blockquote > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(6) > blockquote > span > span:nth-child(2) > p > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(6) > blockquote > span > span:nth-child(2) > p > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(6) > blockquote > span > span:nth-child(2) > p > span > span:nth-child(2) > strong > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(6) > blockquote > span > span:nth-child(2) > p > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(6) > blockquote > span > span:nth-child(2) > p > span > span:nth-child(4) > em > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(6) > blockquote > span > span:nth-child(2) > p > span > span:nth-child(6),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(6) > blockquote > span > span:nth-child(2) > p > span > span:nth-child(6) > u > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(2) > h2 > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(2) > li > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(2) > li > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(2) > li > span > span:nth-child(2) > strong > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(2) > li > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(2) > li > span > span:nth-child(4) > code > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(2) > li > span > span:nth-child(6),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(2) > li > span > span:nth-child(6) > code > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(4) > li > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(4) > li > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(4) > li > span > span:nth-child(2) > em > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(4) > li > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(4) > li > span > span:nth-child(4) > code > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(4) > li > span > span:nth-child(6),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(4) > li > span > span:nth-child(6) > code > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(6),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(6) > li > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(6) > li > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(6) > li > span > span:nth-child(2) > u > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(8),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(8) > li > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(8) > li > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(8) > li > span > span:nth-child(2) > mark > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(10),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(10) > li > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(10) > li > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(10) > li > span > span:nth-child(2) > del > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(12),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(12) > li > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(12) > li > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(12) > li > span > span:nth-child(2) > code > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(2) > h2 > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(4) > h3 > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(6),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(6) > p > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(6) > p > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(6) > p > span > span:nth-child(2) > sub > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(6) > p > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(6) > p > span > span:nth-child(4) > sup > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(8),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(8) > h3 > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(10),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(10) > pre > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(10) > pre > span > span:nth-child(2) > code > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(12),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(12) > h3 > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(14),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(14) > ol > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(14) > ol > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(14) > ol > span > span:nth-child(2) > li > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(14) > ol > span > span:nth-child(2) > li > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(14) > ol > span > span:nth-child(2) > li > span > span:nth-child(2) > ul > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(14) > ol > span > span:nth-child(2) > li > span > span:nth-child(2) > ul > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(14) > ol > span > span:nth-child(2) > li > span > span:nth-child(2) > ul > span > span:nth-child(2) > li > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(14) > ol > span > span:nth-child(2) > li > span > span:nth-child(2) > ul > span > span:nth-child(2) > li > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(14) > ol > span > span:nth-child(2) > li > span > span:nth-child(2) > ul > span > span:nth-child(2) > li > span > span:nth-child(2) > strong > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(14) > ol > span > span:nth-child(2) > li > span > span:nth-child(2) > ul > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(14) > ol > span > span:nth-child(2) > li > span > span:nth-child(2) > ul > span > span:nth-child(4) > li > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(14) > ol > span > span:nth-child(2) > li > span > span:nth-child(2) > ul > span > span:nth-child(4) > li > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(14) > ol > span > span:nth-child(2) > li > span > span:nth-child(2) > ul > span > span:nth-child(4) > li > span > span:nth-child(2) > em > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(14) > ol > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(14) > ol > span > span:nth-child(4) > li > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(2) > h2 > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(2) > p > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(2) > p > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(2) > p > span > span:nth-child(2) > strong > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(2) > p > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(2) > p > span > span:nth-child(4) > em > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(2) > p > span > span:nth-child(4) > em > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(2) > p > span > span:nth-child(4) > em > span > span:nth-child(2) > u > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(2) > p > span > span:nth-child(4) > em > span > span:nth-child(2) > u > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(2) > p > span > span:nth-child(4) > em > span > span:nth-child(2) > u > span > span:nth-child(2) > mark > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(4) > p > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(4) > p > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(4) > p > span > span:nth-child(2) > code > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(4) > p > span > span:nth-child(2) > code > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(4) > p > span > span:nth-child(2) > code > span > span:nth-child(2) > strong > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(4) > p > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(4) > p > span > span:nth-child(4) > mark > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(4) > p > span > span:nth-child(4) > mark > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(4) > p > span > span:nth-child(4) > mark > span > span:nth-child(2) > em > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(4) > p > span > span:nth-child(4) > mark > span > span:nth-child(2) > em > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(4) > p > span > span:nth-child(4) > mark > span > span:nth-child(2) > em > span > span:nth-child(2) > u > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(12),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(12) > footer > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(12) > footer > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(12) > footer > span > span:nth-child(2) > p > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(12) > footer > span > span:nth-child(2) > p > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(12) > footer > span > span:nth-child(2) > p > span > span:nth-child(2) > small > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(12) > footer > span > span:nth-child(2) > p > span > span:nth-child(2) > small > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(12) > footer > span > span:nth-child(2) > p > span > span:nth-child(2) > small > span > span:nth-child(2) > strong > span,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(12) > footer > span > span:nth-child(2) > p > span > span:nth-child(2) > small > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(12) > footer > span > span:nth-child(2) > p > span > span:nth-child(2) > small > span > span:nth-child(4) > em > span {
+  display: contents;
+}
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(2) > header {
+  background-color: rgb(240, 240, 240);
+  padding: 10px;
+  border-bottom: 2px solid rgb(221, 221, 221);
+}
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(2) > header > span > span:nth-child(4) > p > span > span:nth-child(2) > small,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(6) > p > span > span:nth-child(2) > sub,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(6) > p > span > span:nth-child(4) > sup {
+  font-size: 12.8px;
+}
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(4) > p > span > span:nth-child(6) > code,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(2) > li > span > span:nth-child(4) > code,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(2) > li > span > span:nth-child(6) > code,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(4) > li > span > span:nth-child(4) > code,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(4) > li > span > span:nth-child(6) > code,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(12) > li > span > span:nth-child(2) > code,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(10) > pre > span > span:nth-child(2) > code,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(4) > p > span > span:nth-child(2) > code {
+  font-size: 11.7px;
+  background-color: rgb(245, 245, 245);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(4) > p > span > span:nth-child(8) > mark,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(8) > li > span > span:nth-child(2) > mark,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(2) > p > span > span:nth-child(4) > em > span > span:nth-child(2) > u > span > span:nth-child(2) > mark,
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div > span > span:nth-child(4) > p > span > span:nth-child(4) > mark {
+  background-color: rgb(255, 235, 59);
+  padding: 2px 4px;
+}
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(4) > section > span > span:nth-child(6) > blockquote {
+  color: rgb(102, 102, 102);
+  font-style: italic;
+  padding: 0px 0px 0px 16px;
+  border-left: 4px solid rgb(204, 204, 204);
+}
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(6) > section > span > span:nth-child(4) > ul > span > span:nth-child(10) > li > span > span:nth-child(2) > del {
+  opacity: 0.7;
+}
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(8) > section > span > span:nth-child(10) > pre {
+  background-color: rgb(245, 245, 245);
+  padding: 12px;
+  border-radius: 4px;
+  overflow: auto;
+}
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(10) > section > span > span:nth-child(4) > div {
+  background-color: rgb(250, 250, 250);
+  padding: 10px;
+  border: 1px solid rgb(224, 224, 224);
+  border-radius: 4px;
+}
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(12) > footer {
+  color: rgb(102, 102, 102);
+  font-size: 14.4px;
+  background-color: rgb(240, 240, 240);
+  padding: 10px;
+  border-top: 2px solid rgb(221, 221, 221);
+}
+div:nth-child(2) > span:nth-child(2) > article > span > span:nth-child(12) > footer > span > span:nth-child(2) > p > span > span:nth-child(2) > small {
+  font-size: 11.52px;
+}
+</style>"
 `;
 
 exports[`Component: stories > Nested stories > Story ComplexMarkdown 1`] = `
@@ -1438,7 +2429,153 @@ exports[`Component: stories > Nested stories > Story ComplexMarkdown 1`] = `
     <span>This feature is deprecated</span>
   </span>
   <span> and will be removed in v3.0.</span>
-</div>"
+</div>
+<style>
+div:nth-child(1) {
+  display: flex;
+  border-bottom: 1px solid rgb(224, 224, 224);
+}
+div:nth-child(1) > button:nth-child(1) {
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: block;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 8px 16px;
+  border-top: none;
+  border-right: none;
+  border-bottom: 2px solid rgb(33, 150, 243);
+  border-left: none;
+}
+div:nth-child(1) > button:nth-child(2) {
+  color: rgb(102, 102, 102);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: block;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 8px 16px;
+  border: none;
+}
+div:nth-child(2) {
+  position: relative;
+}
+div:nth-child(2) > span:nth-child(1),
+div:nth-child(2) > span:nth-child(3),
+div:nth-child(2) > span:nth-child(5),
+div:nth-child(2) > span:nth-child(7),
+div:nth-child(2) > span:nth-child(9),
+div:nth-child(2) > span:nth-child(11),
+div:nth-child(2) > span:nth-child(13),
+div:nth-child(2) > span:nth-child(15),
+div:nth-child(2) > span:nth-child(17),
+div:nth-child(2) > span:nth-child(19),
+div:nth-child(2) > span:nth-child(21),
+div:nth-child(2) > span:nth-child(23),
+div:nth-child(2) > span:nth-child(25),
+div:nth-child(2) > span:nth-child(27),
+div:nth-child(2) > span:nth-child(29) {
+  white-space: pre-wrap;
+}
+div:nth-child(2) > span:nth-child(2),
+div:nth-child(2) > span:nth-child(4),
+div:nth-child(2) > span:nth-child(6),
+div:nth-child(2) > span:nth-child(8),
+div:nth-child(2) > span:nth-child(10),
+div:nth-child(2) > span:nth-child(12),
+div:nth-child(2) > span:nth-child(14),
+div:nth-child(2) > span:nth-child(16),
+div:nth-child(2) > span:nth-child(18),
+div:nth-child(2) > span:nth-child(20),
+div:nth-child(2) > span:nth-child(22),
+div:nth-child(2) > span:nth-child(24),
+div:nth-child(2) > span:nth-child(26),
+div:nth-child(2) > span:nth-child(28) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div:nth-child(2) > span:nth-child(2) > span {
+  font-size: 32px;
+  font-weight: 700;
+  display: block;
+}
+div:nth-child(2) > span:nth-child(2) > span > span,
+div:nth-child(2) > span:nth-child(2) > span > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(2) > span > span > span:nth-child(2) > span > span,
+div:nth-child(2) > span:nth-child(4) > span > span,
+div:nth-child(2) > span:nth-child(6) > span > span,
+div:nth-child(2) > span:nth-child(8) > span > span,
+div:nth-child(2) > span:nth-child(14) > span > span,
+div:nth-child(2) > span:nth-child(16) > span > span,
+div:nth-child(2) > span:nth-child(18) > span > span,
+div:nth-child(2) > span:nth-child(20) > span > span,
+div:nth-child(2) > span:nth-child(22) > span > span,
+div:nth-child(2) > span:nth-child(24) > span > span,
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(6),
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(6) > span > span,
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(6) > span > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(6) > span > span > span:nth-child(4),
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(6) > span > span > span:nth-child(4) > span > span,
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(6) > span > span > span:nth-child(4) > span > span > span:nth-child(2),
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(6) > span > span > span:nth-child(6),
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(6) > span > span > span:nth-child(6) > span > span,
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(8) {
+  display: contents;
+}
+div:nth-child(2) > span:nth-child(4) > span,
+div:nth-child(2) > span:nth-child(8) > span,
+div:nth-child(2) > span:nth-child(20) > span,
+div:nth-child(2) > span:nth-child(22) > span {
+  font-style: italic;
+}
+div:nth-child(2) > span:nth-child(6) > span,
+div:nth-child(2) > span:nth-child(16) > span,
+div:nth-child(2) > span:nth-child(18) > span {
+  font-weight: 700;
+}
+div:nth-child(2) > span:nth-child(10) > span,
+div:nth-child(2) > span:nth-child(12) > span,
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(2) > span,
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(4) > span {
+  font-size: 11.7px;
+  background-color: rgb(246, 248, 250);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+div:nth-child(2) > span:nth-child(14) > span,
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(6) > span > span > span:nth-child(6) > span {
+  font-size: 24px;
+  font-weight: 700;
+  display: block;
+}
+div:nth-child(2) > span:nth-child(24) > span,
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(6) > span,
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(6) > span > span > span:nth-child(4) > span {
+  display: block;
+  padding: 0px 0px 0px 16px;
+}
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(6) > span > span > span:nth-child(2) > span,
+div:nth-child(2) > span:nth-child(28) > span {
+  text-decoration-line: line-through;
+  opacity: 0.7;
+}
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(6) > span > span > span:nth-child(4) > span > span > span:nth-child(2) > span,
+div:nth-child(2) > span:nth-child(26) > span {
+  color: rgb(9, 105, 218);
+  cursor: pointer;
+  text-decoration-line: underline;
+}
+div:nth-child(2) > span:nth-child(24) > span > span > span:nth-child(8) > span {
+  font-size: 11.7px;
+  display: block;
+  background-color: rgb(246, 248, 250);
+  padding: 12px;
+  border: 1px solid rgb(209, 217, 224);
+  border-radius: 6px;
+}
+</style>"
 `;
 
 exports[`Component: stories > Nested stories > Story HtmlLikeTags 1`] = `
@@ -1490,7 +2627,74 @@ exports[`Component: stories > Nested stories > Story HtmlLikeTags 1`] = `
       <span>14 words · 104 chars · 1 lines</span>
     </div>
   </div>
-</div>"
+</div>
+<style>
+div {
+  display: flex;
+}
+div > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(2) {
+  overflow: auto;
+}
+div > div:nth-child(1) > div {
+  position: relative;
+}
+div > div:nth-child(1) > div > span:nth-child(1),
+div > div:nth-child(1) > div > span:nth-child(3) {
+  white-space: pre-wrap;
+}
+div > div:nth-child(1) > div > span:nth-child(2) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > div:nth-child(1) > div > span:nth-child(2) > div > span,
+div > div:nth-child(1) > div > span:nth-child(2) > div > span > span:nth-child(2),
+div > div:nth-child(1) > div > span:nth-child(2) > div > span > span:nth-child(2) > mark > span,
+div > div:nth-child(1) > div > span:nth-child(2) > div > span > span:nth-child(4),
+div > div:nth-child(1) > div > span:nth-child(2) > div > span > span:nth-child(4) > b > span,
+div > div:nth-child(1) > div > span:nth-child(2) > div > span > span:nth-child(4) > b > span > span:nth-child(2),
+div > div:nth-child(1) > div > span:nth-child(2) > div > span > span:nth-child(4) > b > span > span:nth-child(2) > del > span {
+  display: contents;
+}
+div > div:nth-child(2) {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  border-left: 1px solid rgb(229, 231, 235);
+  overflow: hidden;
+}
+div > div:nth-child(2) > button:nth-child(1) {
+  color: rgb(107, 114, 128);
+  white-space: nowrap;
+  font-size: 10px;
+  cursor: pointer;
+  display: block;
+  position: absolute;
+  background-color: rgb(255, 255, 255);
+  padding: 2px 8px;
+  border: 1px solid rgb(209, 213, 219);
+  border-radius: 4px;
+}
+div > div:nth-child(2) > div:nth-child(2) > pre {
+  color: rgb(55, 65, 81);
+  font-size: 11px;
+  padding: 12px 14px;
+  overflow: auto;
+}
+div > div:nth-child(2) > div:nth-child(3) {
+  color: rgb(156, 163, 175);
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 12px 6px;
+  border-top: 1px solid rgb(209, 213, 219);
+}
+div > div:nth-child(2) > div:nth-child(3) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > span:nth-child(2) {
+  display: block;
+}
+</style>"
 `;
 
 exports[`Component: stories > Nested stories > Story InteractiveNested 1`] = `
@@ -1520,7 +2724,43 @@ exports[`Component: stories > Nested stories > Story InteractiveNested 1`] = `
     </span>
   </span>
   <span></span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+}
+div > span:nth-child(1),
+div > span:nth-child(3) {
+  white-space: pre-wrap;
+}
+div > span:nth-child(2) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > span:nth-child(2) > span {
+  cursor: pointer;
+  display: inline-block;
+  background-color: rgb(245, 245, 245);
+  padding: 4px 8px;
+  border: 1px solid rgb(204, 204, 204);
+  border-radius: 4px;
+}
+div > span:nth-child(2) > span > span,
+div > span:nth-child(2) > span > span > span:nth-child(2),
+div > span:nth-child(2) > span > span > span:nth-child(2) > span > span,
+div > span:nth-child(2) > span > span > span:nth-child(2) > span > span > span:nth-child(2),
+div > span:nth-child(2) > span > span > span:nth-child(2) > span > span > span:nth-child(2) > span > span {
+  display: contents;
+}
+div > span:nth-child(2) > span > span > span:nth-child(2) > span,
+div > span:nth-child(2) > span > span > span:nth-child(2) > span > span > span:nth-child(2) > span {
+  display: inline-block;
+  background-color: rgb(245, 245, 245);
+  padding: 4px 8px;
+  border: 1px solid rgb(204, 204, 204);
+  border-radius: 4px;
+}
+</style>"
 `;
 
 exports[`Component: stories > Nested stories > Story MultipleLevels 1`] = `
@@ -1580,7 +2820,105 @@ exports[`Component: stories > Nested stories > Story MultipleLevels 1`] = `
       <span>13 words · 88 chars · 1 lines</span>
     </div>
   </div>
-</div>"
+</div>
+<style>
+div {
+  display: flex;
+}
+div > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(2) {
+  overflow: auto;
+}
+div > div:nth-child(1) > div {
+  position: relative;
+}
+div > div:nth-child(1) > div > span:nth-child(1),
+div > div:nth-child(1) > div > span:nth-child(3),
+div > div:nth-child(1) > div > span:nth-child(5) {
+  white-space: pre-wrap;
+}
+div > div:nth-child(1) > div > span:nth-child(2),
+div > div:nth-child(1) > div > span:nth-child(4) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > div:nth-child(1) > div > span:nth-child(2) > span,
+div > div:nth-child(1) > div > span:nth-child(4) > span {
+  color: rgb(25, 118, 210);
+  background-color: rgb(231, 243, 255);
+  padding: 2px 6px;
+  border: 1px solid rgb(33, 150, 243);
+  border-radius: 4px;
+}
+div > div:nth-child(1) > div > span:nth-child(2) > span > span,
+div > div:nth-child(1) > div > span:nth-child(2) > span > span > span:nth-child(2),
+div > div:nth-child(1) > div > span:nth-child(2) > span > span > span:nth-child(2) > span > span,
+div > div:nth-child(1) > div > span:nth-child(2) > span > span > span:nth-child(2) > span > span > span:nth-child(2),
+div > div:nth-child(1) > div > span:nth-child(2) > span > span > span:nth-child(2) > span > span > span:nth-child(2) > span > span,
+div > div:nth-child(1) > div > span:nth-child(4) > span > span,
+div > div:nth-child(1) > div > span:nth-child(4) > span > span > span:nth-child(2),
+div > div:nth-child(1) > div > span:nth-child(4) > span > span > span:nth-child(2) > span > span {
+  display: contents;
+}
+div > div:nth-child(1) > div > span:nth-child(2) > span > span > span:nth-child(2) > span {
+  color: rgb(245, 124, 0);
+  background-color: rgb(255, 243, 224);
+  padding: 2px 6px;
+  border: 1px solid rgb(255, 152, 0);
+  border-radius: 4px;
+}
+div > div:nth-child(1) > div > span:nth-child(2) > span > span > span:nth-child(2) > span > span > span:nth-child(2) > span {
+  color: rgb(123, 31, 162);
+  background-color: rgb(243, 229, 245);
+  padding: 2px 6px;
+  border: 1px solid rgb(156, 39, 176);
+  border-radius: 4px;
+}
+div > div:nth-child(1) > div > span:nth-child(4) > span > span > span:nth-child(2) > span {
+  background-color: rgb(231, 243, 255);
+  padding: 2px 6px;
+  border: 1px solid rgb(33, 150, 243);
+  border-radius: 4px;
+}
+div > div:nth-child(2) {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  border-left: 1px solid rgb(229, 231, 235);
+  overflow: hidden;
+}
+div > div:nth-child(2) > button:nth-child(1) {
+  color: rgb(107, 114, 128);
+  white-space: nowrap;
+  font-size: 10px;
+  cursor: pointer;
+  display: block;
+  position: absolute;
+  background-color: rgb(255, 255, 255);
+  padding: 2px 8px;
+  border: 1px solid rgb(209, 213, 219);
+  border-radius: 4px;
+}
+div > div:nth-child(2) > div:nth-child(2) > pre {
+  color: rgb(55, 65, 81);
+  font-size: 11px;
+  padding: 12px 14px;
+  overflow: auto;
+}
+div > div:nth-child(2) > div:nth-child(3) {
+  color: rgb(156, 163, 175);
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 12px 6px;
+  border-top: 1px solid rgb(209, 213, 219);
+}
+div > div:nth-child(2) > div:nth-child(3) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > span:nth-child(2) {
+  display: block;
+}
+</style>"
 `;
 
 exports[`Component: stories > Nested stories > Story SimpleNesting 1`] = `
@@ -1616,7 +2954,76 @@ exports[`Component: stories > Nested stories > Story SimpleNesting 1`] = `
       <span>10 words · 57 chars · 1 lines</span>
     </div>
   </div>
-</div>"
+</div>
+<style>
+div {
+  display: flex;
+}
+div > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(2) {
+  overflow: auto;
+}
+div > div:nth-child(1) > div {
+  position: relative;
+}
+div > div:nth-child(1) > div > span:nth-child(1),
+div > div:nth-child(1) > div > span:nth-child(3) {
+  white-space: pre-wrap;
+}
+div > div:nth-child(1) > div > span:nth-child(2) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > div:nth-child(1) > div > span:nth-child(2) > span {
+  font-style: italic;
+}
+div > div:nth-child(1) > div > span:nth-child(2) > span > span,
+div > div:nth-child(1) > div > span:nth-child(2) > span > span > span:nth-child(2),
+div > div:nth-child(1) > div > span:nth-child(2) > span > span > span:nth-child(2) > span > span {
+  display: contents;
+}
+div > div:nth-child(1) > div > span:nth-child(2) > span > span > span:nth-child(2) > span {
+  font-weight: 700;
+}
+div > div:nth-child(2) {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  border-left: 1px solid rgb(229, 231, 235);
+  overflow: hidden;
+}
+div > div:nth-child(2) > button:nth-child(1) {
+  color: rgb(107, 114, 128);
+  white-space: nowrap;
+  font-size: 10px;
+  cursor: pointer;
+  display: block;
+  position: absolute;
+  background-color: rgb(255, 255, 255);
+  padding: 2px 8px;
+  border: 1px solid rgb(209, 213, 219);
+  border-radius: 4px;
+}
+div > div:nth-child(2) > div:nth-child(2) > pre {
+  color: rgb(55, 65, 81);
+  font-size: 11px;
+  padding: 12px 14px;
+  overflow: auto;
+}
+div > div:nth-child(2) > div:nth-child(3) {
+  color: rgb(156, 163, 175);
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 12px 6px;
+  border-top: 1px solid rgb(209, 213, 219);
+}
+div > div:nth-child(2) > div:nth-child(3) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > span:nth-child(2) {
+  display: block;
+}
+</style>"
 `;
 
 exports[`Component: stories > Notion stories > Story Empty 1`] = `
@@ -1644,7 +3051,77 @@ exports[`Component: stories > Notion stories > Story Empty 1`] = `
       <div contenteditable="false"></div>
     </div>
   </div>
-</div>"
+</div>
+<style>
+div {
+  color: rgba(255, 255, 255, 0.82);
+  white-space: pre-wrap;
+  background-color: rgb(25, 25, 25);
+  padding: 0px 0px 48px;
+}
+div > div:nth-child(1) {
+  color: rgba(255, 255, 255, 0.6);
+  white-space: normal;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  padding: 0px 12px;
+}
+div > div:nth-child(1) > span:nth-child(1),
+div > div:nth-child(1) > span:nth-child(3),
+div > div:nth-child(1) > span:nth-child(5) {
+  display: block;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+div > div:nth-child(1) > span:nth-child(2),
+div > div:nth-child(1) > span:nth-child(4) {
+  color: rgba(255, 255, 255, 0.4);
+  display: block;
+}
+div > div:nth-child(1) > div:nth-child(6) {
+  display: flex;
+  align-items: center;
+}
+div > div:nth-child(1) > div:nth-child(6) > span:nth-child(1) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  display: block;
+}
+div > div:nth-child(1) > div:nth-child(6) > button:nth-child(2),
+div > div:nth-child(1) > div:nth-child(6) > button:nth-child(3) {
+  cursor: pointer;
+  display: block;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 2px 8px;
+  border: none;
+  border-radius: 3px;
+}
+div > div:nth-child(2) {
+  padding: 0px 24px 0px 48px;
+}
+div > div:nth-child(2) > div:nth-child(2) {
+  font-size: 64px;
+}
+div > div:nth-child(2) > div:nth-child(3) {
+  position: relative;
+  padding: 0px 0px 0px 48px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(1) {
+  position: relative;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(1) > span:nth-child(1) {
+  display: inline-block;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(1) > span:nth-child(2) {
+  display: contents;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) {
+  position: absolute;
+}
+</style>"
 `;
 
 exports[`Component: stories > Notion stories > Story Showcase 1`] = `
@@ -2215,31 +3692,935 @@ exports[`Component: stories > Notion stories > Story Showcase 1`] = `
       <div contenteditable="false"></div>
     </div>
   </div>
-</div>"
+</div>
+<style>
+div {
+  color: rgba(255, 255, 255, 0.82);
+  white-space: pre-wrap;
+  background-color: rgb(25, 25, 25);
+  padding: 0px 0px 48px;
+}
+div > div:nth-child(1) {
+  color: rgba(255, 255, 255, 0.6);
+  white-space: normal;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  padding: 0px 12px;
+}
+div > div:nth-child(1) > span:nth-child(1),
+div > div:nth-child(1) > span:nth-child(3),
+div > div:nth-child(1) > span:nth-child(5) {
+  display: block;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+div > div:nth-child(1) > span:nth-child(2),
+div > div:nth-child(1) > span:nth-child(4),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(6) > span > span > span:nth-child(4) {
+  color: rgba(255, 255, 255, 0.4);
+  display: block;
+}
+div > div:nth-child(1) > div:nth-child(6),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(8) > div > div > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(8) > div > div > div:nth-child(2) {
+  display: flex;
+  align-items: center;
+}
+div > div:nth-child(1) > div:nth-child(6) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(34) > div > div > span:nth-child(1) > span:nth-child(2) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  display: block;
+}
+div > div:nth-child(1) > div:nth-child(6) > button:nth-child(2),
+div > div:nth-child(1) > div:nth-child(6) > button:nth-child(3) {
+  cursor: pointer;
+  display: block;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 2px 8px;
+  border: none;
+  border-radius: 3px;
+}
+div > div:nth-child(2) {
+  padding: 0px 24px 0px 48px;
+}
+div > div:nth-child(2) > div:nth-child(2) {
+  font-size: 64px;
+}
+div > div:nth-child(2) > div:nth-child(3) {
+  position: relative;
+  padding: 0px 0px 0px 48px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(1) {
+  font-size: 40px;
+  font-weight: 700;
+  position: relative;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(8),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(19),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(20),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(34),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(35) {
+  position: relative;
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div {
+  white-space: normal;
+  display: grid;
+  align-items: center;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(5),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(7),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(9),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(11),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(13) {
+  color: rgba(255, 255, 255, 0.4);
+  white-space: pre-wrap;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  padding: 2px 4px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(4),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(6),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(8),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(10),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(12),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(14) {
+  white-space: pre-wrap;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(2) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(4) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(6) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(8) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(10) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(10) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(10) > span:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(12) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(14) > span {
+  display: block;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(2) > span > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(11) > span > div:nth-child(2) > span:nth-child(2) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(14) > span > div:nth-child(2) > span:nth-child(2) > span {
+  color: rgb(255, 163, 68);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  background-color: rgb(92, 59, 35);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(4) > span > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(10) > span > div:nth-child(3) > span:nth-child(2) > span {
+  color: rgb(82, 156, 202);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(20, 58, 78);
+  border-radius: 50%;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(6) > span > span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0px 0px 0px 4px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(6) > span > span > span:nth-child(1) {
+  color: rgb(82, 156, 202);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(20, 58, 78);
+  border: 2px solid rgb(25, 25, 25);
+  border-radius: 50%;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(6) > span > span > span:nth-child(2) {
+  color: rgb(255, 115, 105);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(82, 46, 42);
+  border: 2px solid rgb(25, 25, 25);
+  border-radius: 50%;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(6) > span > span > span:nth-child(3) {
+  color: rgb(255, 163, 68);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(92, 59, 35);
+  border: 2px solid rgb(25, 25, 25);
+  border-radius: 50%;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(10) > span:nth-child(1) > span {
+  color: rgb(82, 156, 202);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  background-color: rgb(20, 58, 78);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(10) > span:nth-child(2) > span {
+  color: rgb(154, 109, 215);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  background-color: rgb(60, 45, 73);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > span:nth-child(12) > span > span {
+  color: rgb(82, 156, 202);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div > button:nth-child(15) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  cursor: pointer;
+  display: block;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 4px;
+  border: none;
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(4),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(5),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(28) > div:nth-child(3) > span > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(29) > div:nth-child(3) > span > div,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(30) > div:nth-child(3) > span > div,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(36) {
+  position: relative;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(3) > span:nth-child(1) {
+  display: block;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(4) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(4) > span:nth-child(4),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(4) > span:nth-child(4) > span > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(4) > span:nth-child(6),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(10) > span > div:nth-child(2) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(10) > span > div:nth-child(3) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(10) > span > div:nth-child(4) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(10) > span > div:nth-child(5) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(11) > span > div:nth-child(2) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(11) > span > div:nth-child(3) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(11) > span > div:nth-child(4) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(11) > span > div:nth-child(5) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(12) > span > div:nth-child(2) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(12) > span > div:nth-child(3) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(12) > span > div:nth-child(4) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(12) > span > div:nth-child(5) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(13) > span > div:nth-child(2) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(13) > span > div:nth-child(3) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(13) > span > div:nth-child(4) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(13) > span > div:nth-child(5) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(14) > span > div:nth-child(2) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(14) > span > div:nth-child(3) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(14) > span > div:nth-child(4) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(14) > span > div:nth-child(5) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(20) > div > div:nth-child(2) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(22) > span:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(23) > span:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(23) > span:nth-child(3) > div > span:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(24) > span:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(25) > span:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(26) > span:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(28) > div:nth-child(3) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(28) > div:nth-child(3) > span > div:nth-child(1) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(28) > div:nth-child(3) > span > div:nth-child(2) > span:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(28) > div:nth-child(3) > span > div:nth-child(3) > span:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(29) > div:nth-child(3) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(29) > div:nth-child(3) > span > div > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(30) > div:nth-child(3) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(30) > div:nth-child(3) > span > div > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(33) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(36) > span:nth-child(2) {
+  display: contents;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(4) > span:nth-child(2) > span {
+  color: rgb(82, 156, 202);
+  background-color: rgba(35, 131, 226, 0.2);
+  padding: 0px 2px;
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(4) > span:nth-child(4) > span {
+  color: rgba(255, 255, 255, 0.88);
+  background-color: rgba(255, 163, 68, 0.24);
+  padding: 0px 2px;
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(5) > div {
+  white-space: normal;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(32, 32, 32);
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(5) > div > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(5) > div > span:nth-child(4) {
+  color: rgba(255, 255, 255, 0.6);
+  white-space: pre-wrap;
+  display: block;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(5) > div > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(5) > div > span:nth-child(3) {
+  color: rgba(255, 255, 255, 0.6);
+  white-space: pre-wrap;
+  display: block;
+  padding: 0px 0px 0px 24px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(6),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(16),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(18),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(27),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(31) {
+  font-size: 24px;
+  font-weight: 600;
+  position: relative;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(7) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  position: relative;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(8) > div > div {
+  white-space: normal;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(8) > div > div > div:nth-child(1) > button:nth-child(1) {
+  font-size: 14px;
+  cursor: pointer;
+  display: block;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 4px 8px;
+  border-top: none;
+  border-right: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.82);
+  border-left: none;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(8) > div > div > div:nth-child(1) > button:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(8) > div > div > div:nth-child(1) > button:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(8) > div > div > div:nth-child(1) > button:nth-child(4) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  cursor: pointer;
+  display: block;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 4px 8px;
+  border-top: none;
+  border-right: none;
+  border-bottom: 2px solid rgba(0, 0, 0, 0);
+  border-left: none;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(8) > div > div > div:nth-child(2) > button:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(8) > div > div > div:nth-child(2) > button:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(8) > div > div > div:nth-child(2) > button:nth-child(3) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  cursor: pointer;
+  display: block;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 4px 8px;
+  border: none;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(9) {
+  white-space: normal;
+  font-size: 14px;
+  display: grid;
+  position: relative;
+  background-color: rgb(31, 31, 31);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(9) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(10) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(11) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(12) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(13) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(14) > span {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(9) > span > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(9) > span > div:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(9) > span > div:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(9) > span > div:nth-child(4),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(9) > span > div:nth-child(5) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  font-weight: 500;
+  position: relative;
+  padding: 8px 12px;
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(10),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(11),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(12),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(13),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(14) {
+  white-space: normal;
+  font-size: 14px;
+  display: grid;
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(10) > span > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(10) > span > div:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(10) > span > div:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(10) > span > div:nth-child(4),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(10) > span > div:nth-child(5),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(11) > span > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(11) > span > div:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(11) > span > div:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(11) > span > div:nth-child(4),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(11) > span > div:nth-child(5),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(12) > span > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(12) > span > div:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(12) > span > div:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(12) > span > div:nth-child(4),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(12) > span > div:nth-child(5),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(13) > span > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(13) > span > div:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(13) > span > div:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(13) > span > div:nth-child(4),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(13) > span > div:nth-child(5),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(14) > span > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(14) > span > div:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(14) > span > div:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(14) > span > div:nth-child(4),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(14) > span > div:nth-child(5) {
+  position: relative;
+  padding: 8px 12px;
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(10) > span > div:nth-child(2) > span:nth-child(2) > span {
+  color: rgb(255, 115, 105);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  background-color: rgb(82, 46, 42);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(10) > span > div:nth-child(4) > span:nth-child(2) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(11) > span > div:nth-child(4) > span:nth-child(2) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(14) > span > div:nth-child(4) > span:nth-child(2) > span {
+  color: rgb(255, 115, 105);
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(10) > span > div:nth-child(5) > span:nth-child(2) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(11) > span > div:nth-child(5) > span:nth-child(2) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(12) > span > div:nth-child(5) > span:nth-child(2) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(13) > span > div:nth-child(5) > span:nth-child(2) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(14) > span > div:nth-child(5) > span:nth-child(2) > span {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(10) > span > div:nth-child(5) > span:nth-child(2) > span > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(11) > span > div:nth-child(5) > span:nth-child(2) > span > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(12) > span > div:nth-child(5) > span:nth-child(2) > span > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(13) > span > div:nth-child(5) > span:nth-child(2) > span > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(14) > span > div:nth-child(5) > span:nth-child(2) > span > span {
+  display: block;
+  background-color: rgb(82, 156, 202);
+  border-radius: 999px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(11) > span > div:nth-child(3) > span:nth-child(2) > span {
+  color: rgb(255, 163, 68);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(92, 59, 35);
+  border-radius: 50%;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(12) > span > div:nth-child(2) > span:nth-child(2) > span {
+  color: rgb(77, 171, 154);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  background-color: rgb(36, 61, 53);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(12) > span > div:nth-child(3) > span:nth-child(2) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(13) > span > div:nth-child(3) > span:nth-child(2) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(14) > span > div:nth-child(3) > span:nth-child(2) > span {
+  color: rgb(255, 115, 105);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(82, 46, 42);
+  border-radius: 50%;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(12) > span > div:nth-child(4) > span:nth-child(2) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(13) > span > div:nth-child(4) > span:nth-child(2) > span {
+  color: rgba(255, 255, 255, 0.4);
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(13) > span > div:nth-child(2) > span:nth-child(2) > span {
+  color: rgb(185, 185, 183);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  background-color: rgb(55, 55, 55);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(15) {
+  color: rgba(255, 255, 255, 0.4);
+  white-space: normal;
+  font-size: 14px;
+  display: flex;
+  position: relative;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(15) > button:nth-child(1) {
+  cursor: pointer;
+  display: block;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 2px 4px;
+  border: none;
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(15) > span:nth-child(2) {
+  white-space: pre-wrap;
+  font-size: 12px;
+  display: block;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div {
+  white-space: normal;
+  display: grid;
+  overflow: auto;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(3) {
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(32, 32, 32);
+  padding: 8px;
+  border-radius: 6px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(1) > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(2) > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(3) > div:nth-child(1) {
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  padding: 0px 2px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(1) > div:nth-child(1) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(2) > div:nth-child(1) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(3) > div:nth-child(1) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(34) > div > div > span:nth-child(2) {
+  white-space: pre-wrap;
+  display: block;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(1) > div:nth-child(1) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(2) > div:nth-child(1) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(3) > div:nth-child(1) > span:nth-child(2) {
+  color: rgba(255, 255, 255, 0.4);
+  white-space: pre-wrap;
+  font-size: 12px;
+  font-weight: 400;
+  display: block;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(1) > div:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(1) > div:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(1) > div:nth-child(4),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(2) > div:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(2) > div:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(3) > div:nth-child(2) {
+  cursor: grab;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background-color: rgb(25, 25, 25);
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(1) > div:nth-child(2) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(1) > div:nth-child(3) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(1) > div:nth-child(4) > span,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(2) > div:nth-child(2) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(2) > div:nth-child(3) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(3) > div:nth-child(2) > span:nth-child(1) {
+  white-space: pre-wrap;
+  font-size: 14px;
+  display: block;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(1) > div:nth-child(2) > span:nth-child(2) {
+  color: rgb(255, 115, 105);
+  white-space: pre-wrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(82, 46, 42);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(1) > div:nth-child(3) > span:nth-child(2) {
+  color: rgb(82, 156, 202);
+  white-space: pre-wrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(20, 58, 78);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(2) > div:nth-child(2) > span:nth-child(2) {
+  color: rgb(154, 109, 215);
+  white-space: pre-wrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(60, 45, 73);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(2) > div:nth-child(3) > span:nth-child(2) {
+  color: rgb(255, 163, 68);
+  white-space: pre-wrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(92, 59, 35);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(17) > div > div > div:nth-child(3) > div:nth-child(2) > span:nth-child(2) {
+  color: rgb(77, 171, 154);
+  white-space: pre-wrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(36, 61, 53);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(19) > div > div {
+  white-space: normal;
+  display: grid;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(19) > div > div > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(19) > div > div > div:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(19) > div > div > div:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(19) > div > div > div:nth-child(4) {
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(32, 32, 32);
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(19) > div > div > div:nth-child(1) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(19) > div > div > div:nth-child(2) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(19) > div > div > div:nth-child(3) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(19) > div > div > div:nth-child(4) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(35) > div > div > div:nth-child(1) > div:nth-child(2) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(35) > div > div > div:nth-child(2) > div:nth-child(2) > span:nth-child(2) {
+  color: rgba(255, 255, 255, 0.4);
+  white-space: pre-wrap;
+  font-size: 12px;
+  display: block;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(19) > div > div > div:nth-child(1) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(19) > div > div > div:nth-child(2) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(19) > div > div > div:nth-child(3) > span:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(19) > div > div > div:nth-child(4) > span:nth-child(2) {
+  white-space: pre-wrap;
+  font-size: 24px;
+  font-weight: 600;
+  display: block;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(20) > div {
+  display: flex;
+  align-items: flex-start;
+  background-color: rgb(58, 32, 29);
+  padding: 12px;
+  border-radius: 6px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(20) > div > span:nth-child(1) {
+  font-size: 20px;
+  display: block;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(20) > div > span:nth-child(1) > button {
+  color: rgb(0, 0, 0);
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(20) > div > div:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(35) > div > div > div:nth-child(1) > div:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(35) > div > div > div:nth-child(2) > div:nth-child(3) {
+  font-size: 14px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(21) {
+  font-size: 20px;
+  font-weight: 600;
+  position: relative;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(22),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(23),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(23) > span:nth-child(3) > div,
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(24),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(25),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(26),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(28),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(28) > div:nth-child(3) > span > div:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(28) > div:nth-child(3) > span > div:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(29),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(30) {
+  position: relative;
+  padding: 2px 4px 2px 24px;
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(22) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(23) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(24) > span:nth-child(1) {
+  user-select: none;
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.82);
+  border-radius: 50%;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(23) > span:nth-child(3) > div > span:nth-child(1) {
+  user-select: none;
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 50%;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(25) > input:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(26) > input:nth-child(1) {
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(26) > span:nth-child(2) {
+  color: rgba(255, 255, 255, 0.4);
+  text-decoration-line: line-through;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(28) > button:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(29) > button:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(30) > button:nth-child(1) {
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+  user-select: none;
+  background-color: rgba(255, 255, 255, 0.6);
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(28) > div:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(29) > div:nth-child(3),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(30) > div:nth-child(3) {
+  padding: 0px 0px 0px 24px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(28) > div:nth-child(3) > span > div:nth-child(2) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(28) > div:nth-child(3) > span > div:nth-child(3) > span:nth-child(1) {
+  color: rgba(255, 255, 255, 0.6);
+  user-select: none;
+  display: inline-block;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(32) {
+  font-size: 14px;
+  position: relative;
+  background-color: rgb(35, 35, 35);
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(32) > select:nth-child(1) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  cursor: pointer;
+  display: block;
+  background-color: rgba(0, 0, 0, 0);
+  border: none;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(33) {
+  font-size: 20px;
+  position: relative;
+  padding: 2px 4px;
+  border-left: 3px solid rgba(255, 255, 255, 0.24);
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(34) > div > div {
+  white-space: normal;
+  display: flex;
+  align-items: stretch;
+  background-color: rgb(32, 32, 32);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  overflow: hidden;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(34) > div > div > span:nth-child(1) {
+  white-space: pre-wrap;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(34) > div > div > span:nth-child(1) > span:nth-child(1) {
+  font-size: 14px;
+  font-weight: 500;
+  display: block;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(34) > div > div > span:nth-child(1) > span:nth-child(3) {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  display: block;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(35) > div > div {
+  white-space: normal;
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(32, 32, 32);
+  padding: 12px;
+  border-radius: 6px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(35) > div > div > div:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(35) > div > div > div:nth-child(2) {
+  display: grid;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(35) > div > div > div:nth-child(1) > span:nth-child(1) {
+  color: rgb(82, 156, 202);
+  white-space: pre-wrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(20, 58, 78);
+  border-radius: 50%;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(35) > div > div > div:nth-child(1) > div:nth-child(2),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(35) > div > div > div:nth-child(2) > div:nth-child(2) {
+  display: flex;
+  align-items: baseline;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(35) > div > div > div:nth-child(1) > div:nth-child(2) > span:nth-child(1),
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(35) > div > div > div:nth-child(2) > div:nth-child(2) > span:nth-child(1) {
+  white-space: pre-wrap;
+  font-size: 14px;
+  font-weight: 500;
+  display: block;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(35) > div > div > div:nth-child(2) > span:nth-child(1) {
+  color: rgb(255, 163, 68);
+  white-space: pre-wrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(92, 59, 35);
+  border-radius: 50%;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(35) > div > div > button:nth-child(3) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  cursor: text;
+  display: block;
+  background-color: rgba(255, 255, 255, 0.04);
+  padding: 4px 8px;
+  border: none;
+  border-radius: 3px;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(36) > span:nth-child(1) {
+  display: inline-block;
+}
+div > div:nth-child(2) > div:nth-child(3) > div:nth-child(37) {
+  position: absolute;
+}
+</style>"
 `;
 
 exports[`Component: stories > Overlay stories > Story CustomOverlay 1`] = `
 "<div contenteditable="true">
   <span>Hello, custom overlay by trigger @!</span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+}
+div > span {
+  white-space: pre-wrap;
+}
+</style>"
 `;
 
 exports[`Component: stories > Overlay stories > Story CustomTrigger 1`] = `
 "<div contenteditable="true">
   <span>Hello, custom overlay by trigger /!</span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+}
+div > span {
+  white-space: pre-wrap;
+}
+</style>"
 `;
 
 exports[`Component: stories > Overlay stories > Story DefaultOverlay 1`] = `
 "<div contenteditable="true">
   <span>Hello, default - suggestion overlay by trigger @!</span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+}
+div > span {
+  white-space: pre-wrap;
+}
+</style>"
 `;
 
 exports[`Component: stories > Overlay stories > Story PositionedOverlay 1`] = `
 "<div contenteditable="true">
   <span>Hello, positioned overlay by trigger @!</span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+}
+div > span {
+  white-space: pre-wrap;
+}
+</style>"
 `;
 
 exports[`Component: stories > Overlay stories > Story RowMenu 1`] = `
@@ -2257,31 +4638,102 @@ exports[`Component: stories > Overlay stories > Story RowMenu 1`] = `
     <span></span>
   </div>
   <div contenteditable="false"></div>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+}
+div > div:nth-child(1),
+div > div:nth-child(2),
+div > div:nth-child(3) {
+  position: relative;
+  border-radius: 3px;
+}
+div > div:nth-child(1) > span:nth-child(1),
+div > div:nth-child(3) > span:nth-child(1) {
+  white-space: pre-wrap;
+}
+div > div:nth-child(1) > span:nth-child(2),
+div > div:nth-child(2) > span:nth-child(2),
+div > div:nth-child(3) > span:nth-child(2) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > div:nth-child(2) > span:nth-child(1) {
+  white-space: pre-wrap;
+  display: inline-block;
+}
+div > div:nth-child(4) {
+  position: absolute;
+}
+</style>"
 `;
 
 exports[`Component: stories > Overlay stories > Story SelectableOverlay 1`] = `
 "<div contenteditable="true">
   <span>Hello, suggest overlay by trigger @!</span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+}
+div > span {
+  white-space: pre-wrap;
+}
+</style>"
 `;
 
 exports[`Component: stories > Slots stories > Story CustomComponents 1`] = `
 "<div contenteditable="true">
   <span>Both @[container] and @[span] are @[customized]</span>
-</div>"
+</div>
+<style>
+div {
+  color: rgb(255, 255, 255);
+  position: relative;
+  padding: 20px;
+  border-radius: 16px;
+}
+div > span {
+  white-space: pre-wrap;
+}
+</style>"
 `;
 
 exports[`Component: stories > Slots stories > Story DataAttributes 1`] = `
 "<div data-test-id="marked-input-demo" data-module="slots-api" data-user-id="user-123" contenteditable="true">
   <span>Use @[data] attributes for testing and tracking</span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+  background-color: rgb(249, 249, 249);
+  padding: 12px;
+  border: 1px solid rgb(153, 153, 153);
+  border-radius: 4px;
+}
+div > span {
+  white-space: pre-wrap;
+}
+</style>"
 `;
 
 exports[`Component: stories > Slots stories > Story StyleMerging 1`] = `
 "<div contenteditable="true">
   <span>Container has @[merged] styles from multiple sources</span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+  background-color: rgb(227, 242, 253);
+  padding: 16px;
+  border: 2px solid rgb(25, 118, 210);
+  border-radius: 8px;
+}
+div > span {
+  white-space: pre-wrap;
+}
+</style>"
 `;
 
 exports[`Component: stories > Slots stories > Story WithSlotProps 1`] = `
@@ -2293,5 +4745,25 @@ exports[`Component: stories > Slots stories > Story WithSlotProps 1`] = `
 <div>
   <strong>Recent events:</strong>
   <p>No events yet</p>
-</div>"
+</div>
+<style>
+div:nth-child(3) {
+  position: relative;
+  background-color: rgb(245, 245, 245);
+  padding: 12px;
+  border: 2px solid rgb(76, 175, 80);
+  border-radius: 8px;
+}
+div:nth-child(3) > span {
+  white-space: pre-wrap;
+}
+div:nth-child(4) {
+  background-color: rgb(240, 240, 240);
+  padding: 12px;
+  border-radius: 4px;
+}
+div:nth-child(4) > p:nth-child(2) {
+  color: rgb(102, 102, 102);
+}
+</style>"
 `;

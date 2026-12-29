@@ -23,7 +23,83 @@ exports[`Component: stories > Ant stories > Story Tagged 1`] = `
     <span>warning</span>
   </span>
   <span> to show specific status.</span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+}
+div > span:nth-child(1),
+div > span:nth-child(3),
+div > span:nth-child(5),
+div > span:nth-child(7),
+div > span:nth-child(9),
+div > span:nth-child(11) {
+  white-space: pre-wrap;
+}
+div > span:nth-child(2),
+div > span:nth-child(4),
+div > span:nth-child(6),
+div > span:nth-child(8),
+div > span:nth-child(10) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > span:nth-child(2) > span {
+  color: rgb(82, 196, 26);
+  font-size: 12px;
+  display: inline-block;
+  position: relative;
+  background-color: rgb(246, 255, 237);
+  padding: 0px 7px;
+  border: 1px solid rgba(0, 0, 0, 0);
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+div > span:nth-child(4) > span {
+  color: rgb(22, 119, 255);
+  font-size: 12px;
+  display: inline-block;
+  position: relative;
+  background-color: rgb(230, 244, 255);
+  padding: 0px 7px;
+  border: 1px solid rgba(0, 0, 0, 0);
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+div > span:nth-child(6) > span {
+  color: rgb(255, 77, 79);
+  font-size: 12px;
+  display: inline-block;
+  position: relative;
+  background-color: rgb(255, 242, 240);
+  padding: 0px 7px;
+  border: 1px solid rgba(0, 0, 0, 0);
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+div > span:nth-child(8) > span {
+  color: rgba(0, 0, 0, 0.88);
+  font-size: 12px;
+  display: inline-block;
+  position: relative;
+  background-color: rgb(245, 245, 245);
+  padding: 0px 7px;
+  border: 1px solid rgba(0, 0, 0, 0);
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+div > span:nth-child(10) > span {
+  color: rgb(250, 173, 20);
+  font-size: 12px;
+  display: inline-block;
+  position: relative;
+  background-color: rgb(255, 251, 230);
+  padding: 0px 7px;
+  border: 1px solid rgba(0, 0, 0, 0);
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+</style>"
 `;
 
 exports[`Component: stories > Material stories > Story Chipped 1`] = `
@@ -41,7 +117,56 @@ exports[`Component: stories > Material stories > Story Chipped 1`] = `
     </div>
   </span>
   <span> </span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+}
+div > span:nth-child(1),
+div > span:nth-child(3),
+div > span:nth-child(5) {
+  white-space: pre-wrap;
+}
+div > span:nth-child(2),
+div > span:nth-child(4) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > span:nth-child(2) > div {
+  color: rgba(0, 0, 0, 0.87);
+  white-space: nowrap;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(189, 189, 189);
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+div > span:nth-child(2) > div > span {
+  white-space: pre-wrap;
+  display: block;
+  padding: 0px 7px;
+  overflow: hidden;
+}
+div > span:nth-child(4) > div {
+  color: rgba(0, 0, 0, 0.87);
+  white-space: nowrap;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+div > span:nth-child(4) > div > span {
+  white-space: pre-wrap;
+  display: block;
+  padding: 0px 8px;
+  overflow: hidden;
+}
+</style>"
 `;
 
 exports[`Component: stories > Material stories > Story Mentions 1`] = `
@@ -54,7 +179,49 @@ exports[`Component: stories > Material stories > Story Mentions 1`] = `
     </div>
   </span>
   <span>!</span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+}
+div > span:nth-child(1),
+div > span:nth-child(3) {
+  white-space: pre-wrap;
+}
+div > span:nth-child(2) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > span:nth-child(2) > div {
+  color: rgba(0, 0, 0, 0.87);
+  white-space: nowrap;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(189, 189, 189);
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+div > span:nth-child(2) > div > div:nth-child(1) {
+  color: rgb(0, 0, 0);
+  font-size: 10px;
+  user-select: none;
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(189, 189, 189);
+  border-radius: 50%;
+  overflow: hidden;
+}
+div > span:nth-child(2) > div > span:nth-child(2) {
+  white-space: pre-wrap;
+  display: block;
+  padding: 0px 7px;
+  overflow: hidden;
+}
+</style>"
 `;
 
 exports[`Component: stories > Material stories > Story Overridden 1`] = `
@@ -74,7 +241,63 @@ exports[`Component: stories > Material stories > Story Overridden 1`] = `
     </span>
     <span> </span>
   </div>
-</div>"
+</div>
+<style>
+div {
+  color: rgba(0, 0, 0, 0.87);
+  cursor: text;
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  box-sizing: border-box;
+}
+div > div {
+  position: relative;
+  padding: 4px 0px 5px;
+}
+div > div > span:nth-child(1),
+div > div > span:nth-child(3),
+div > div > span:nth-child(5) {
+  white-space: pre-wrap;
+}
+div > div > span:nth-child(2),
+div > div > span:nth-child(4) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > div > span:nth-child(2) > div {
+  white-space: nowrap;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(189, 189, 189);
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+div > div > span:nth-child(2) > div > span {
+  white-space: pre-wrap;
+  display: block;
+  padding: 0px 7px;
+  overflow: hidden;
+}
+div > div > span:nth-child(4) > div {
+  white-space: nowrap;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+div > div > span:nth-child(4) > div > span {
+  white-space: pre-wrap;
+  display: block;
+  padding: 0px 8px;
+  overflow: hidden;
+}
+</style>"
 `;
 
 exports[`Component: stories > Notion stories > Story Avatars 1`] = `
@@ -104,7 +327,109 @@ exports[`Component: stories > Notion stories > Story Avatars 1`] = `
       </div>
     </section>
   </div>
-</div>"
+</div>
+<style>
+div {
+  color: rgba(255, 255, 255, 0.82);
+  white-space: pre-wrap;
+  background-color: rgb(25, 25, 25);
+  padding: 0px 0px 48px;
+}
+div > div {
+  padding: 24px 24px 0px 48px;
+}
+div > div > section > div:nth-child(1) {
+  font-size: 20px;
+  font-weight: 600;
+}
+div > div > section > div:nth-child(2),
+div > div > section > div:nth-child(3) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+div > div > section > div:nth-child(2) > span:nth-child(1) {
+  color: rgb(82, 156, 202);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(20, 58, 78);
+  border-radius: 50%;
+}
+div > div > section > div:nth-child(2) > span:nth-child(2),
+div > div > section > div:nth-child(2) > span:nth-child(4),
+div > div > section > div:nth-child(2) > span:nth-child(5) {
+  color: rgb(255, 115, 105);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(82, 46, 42);
+  border-radius: 50%;
+}
+div > div > section > div:nth-child(2) > span:nth-child(3) {
+  color: rgb(255, 163, 68);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(92, 59, 35);
+  border-radius: 50%;
+}
+div > div > section > div:nth-child(2) > span:nth-child(6) {
+  color: rgb(185, 185, 183);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(55, 55, 55);
+  border-radius: 50%;
+}
+div > div > section > div:nth-child(3) > span:nth-child(1),
+div > div > section > div:nth-child(3) > span:nth-child(2) {
+  display: flex;
+  align-items: center;
+  padding: 0px 0px 0px 4px;
+}
+div > div > section > div:nth-child(3) > span:nth-child(1) > span:nth-child(1),
+div > div > section > div:nth-child(3) > span:nth-child(2) > span:nth-child(1) {
+  color: rgb(82, 156, 202);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(20, 58, 78);
+  border: 2px solid rgb(25, 25, 25);
+  border-radius: 50%;
+}
+div > div > section > div:nth-child(3) > span:nth-child(1) > span:nth-child(2),
+div > div > section > div:nth-child(3) > span:nth-child(2) > span:nth-child(2) {
+  color: rgb(255, 115, 105);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(82, 46, 42);
+  border: 2px solid rgb(25, 25, 25);
+  border-radius: 50%;
+}
+div > div > section > div:nth-child(3) > span:nth-child(1) > span:nth-child(3) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  display: block;
+}
+div > div > section > div:nth-child(3) > span:nth-child(2) > span:nth-child(3) {
+  color: rgb(255, 163, 68);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(92, 59, 35);
+  border: 2px solid rgb(25, 25, 25);
+  border-radius: 50%;
+}
+</style>"
 `;
 
 exports[`Component: stories > Notion stories > Story Bookmark 1`] = `
@@ -122,7 +447,54 @@ exports[`Component: stories > Notion stories > Story Bookmark 1`] = `
       </div>
     </section>
   </div>
-</div>"
+</div>
+<style>
+div {
+  color: rgba(255, 255, 255, 0.82);
+  white-space: pre-wrap;
+  background-color: rgb(25, 25, 25);
+  padding: 0px 0px 48px;
+}
+div > div {
+  padding: 24px 24px 0px 48px;
+}
+div > div > section > div:nth-child(1) {
+  font-size: 20px;
+  font-weight: 600;
+}
+div > div > section > div:nth-child(2) {
+  white-space: normal;
+  display: flex;
+  align-items: stretch;
+  background-color: rgb(32, 32, 32);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  overflow: hidden;
+}
+div > div > section > div:nth-child(2) > span:nth-child(1) {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+}
+div > div > section > div:nth-child(2) > span:nth-child(1) > span:nth-child(1) {
+  font-size: 14px;
+  font-weight: 500;
+  display: block;
+}
+div > div > section > div:nth-child(2) > span:nth-child(1) > span:nth-child(2) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  display: block;
+}
+div > div > section > div:nth-child(2) > span:nth-child(1) > span:nth-child(3) {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  display: block;
+}
+div > div > section > div:nth-child(2) > span:nth-child(2) {
+  display: block;
+}
+</style>"
 `;
 
 exports[`Component: stories > Notion stories > Story Callouts 1`] = `
@@ -152,7 +524,72 @@ exports[`Component: stories > Notion stories > Story Callouts 1`] = `
       </div>
     </section>
   </div>
-</div>"
+</div>
+<style>
+div {
+  color: rgba(255, 255, 255, 0.82);
+  white-space: pre-wrap;
+  background-color: rgb(25, 25, 25);
+  padding: 0px 0px 48px;
+}
+div > div {
+  padding: 24px 24px 0px 48px;
+}
+div > div > section > div:nth-child(1) {
+  font-size: 20px;
+  font-weight: 600;
+}
+div > div > section > div:nth-child(2) {
+  display: flex;
+  align-items: flex-start;
+  background-color: rgb(43, 43, 43);
+  padding: 12px;
+  border-radius: 6px;
+}
+div > div > section > div:nth-child(2) > span:nth-child(1),
+div > div > section > div:nth-child(3) > span:nth-child(1),
+div > div > section > div:nth-child(4) > span:nth-child(1),
+div > div > section > div:nth-child(5) > span:nth-child(1),
+div > div > section > div:nth-child(6) > span:nth-child(1) {
+  font-size: 20px;
+  display: block;
+}
+div > div > section > div:nth-child(2) > div:nth-child(2),
+div > div > section > div:nth-child(3) > div:nth-child(2),
+div > div > section > div:nth-child(4) > div:nth-child(2),
+div > div > section > div:nth-child(5) > div:nth-child(2),
+div > div > section > div:nth-child(6) > div:nth-child(2) {
+  font-size: 14px;
+}
+div > div > section > div:nth-child(3) {
+  display: flex;
+  align-items: flex-start;
+  background-color: rgb(22, 48, 61);
+  padding: 12px;
+  border-radius: 6px;
+}
+div > div > section > div:nth-child(4) {
+  display: flex;
+  align-items: flex-start;
+  background-color: rgb(27, 47, 40);
+  padding: 12px;
+  border-radius: 6px;
+}
+div > div > section > div:nth-child(5) {
+  display: flex;
+  align-items: flex-start;
+  background-color: rgb(58, 44, 23);
+  padding: 12px;
+  border-radius: 6px;
+}
+div > div > section > div:nth-child(6) {
+  display: flex;
+  align-items: flex-start;
+  background-color: rgb(58, 32, 29);
+  padding: 12px;
+  border-radius: 6px;
+}
+</style>"
 `;
 
 exports[`Component: stories > Notion stories > Story Chips 1`] = `
@@ -171,7 +608,88 @@ exports[`Component: stories > Notion stories > Story Chips 1`] = `
       </div>
     </section>
   </div>
-</div>"
+</div>
+<style>
+div {
+  color: rgba(255, 255, 255, 0.82);
+  white-space: pre-wrap;
+  background-color: rgb(25, 25, 25);
+  padding: 0px 0px 48px;
+}
+div > div {
+  padding: 24px 24px 0px 48px;
+}
+div > div > section > div:nth-child(1) {
+  font-size: 20px;
+  font-weight: 600;
+}
+div > div > section > div:nth-child(2) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+div > div > section > div:nth-child(2) > span:nth-child(1),
+div > div > section > div:nth-child(2) > span:nth-child(2) {
+  color: rgb(185, 185, 183);
+  white-space: nowrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(55, 55, 55);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div > section > div:nth-child(2) > span:nth-child(3) {
+  color: rgb(255, 115, 105);
+  white-space: nowrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(82, 46, 42);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div > section > div:nth-child(2) > span:nth-child(4) {
+  color: rgb(255, 163, 68);
+  white-space: nowrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(92, 59, 35);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div > section > div:nth-child(2) > span:nth-child(5) {
+  color: rgb(77, 171, 154);
+  white-space: nowrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(36, 61, 53);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div > section > div:nth-child(2) > span:nth-child(6) {
+  color: rgb(82, 156, 202);
+  white-space: nowrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(20, 58, 78);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div > section > div:nth-child(2) > span:nth-child(7) {
+  color: rgb(154, 109, 215);
+  white-space: nowrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(60, 45, 73);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+</style>"
 `;
 
 exports[`Component: stories > Notion stories > Story Chrome 1`] = `
@@ -196,7 +714,67 @@ exports[`Component: stories > Notion stories > Story Chrome 1`] = `
       <div>Apollo — Q2 launch plan</div>
     </section>
   </div>
-</div>"
+</div>
+<style>
+div {
+  color: rgba(255, 255, 255, 0.82);
+  white-space: pre-wrap;
+  background-color: rgb(25, 25, 25);
+  padding: 0px 0px 48px;
+}
+div > div {
+  padding: 24px 24px 0px 48px;
+}
+div > div > section > div:nth-child(1) {
+  font-size: 20px;
+  font-weight: 600;
+}
+div > div > section > div:nth-child(2) {
+  color: rgba(255, 255, 255, 0.6);
+  white-space: normal;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  padding: 0px 12px;
+}
+div > div > section > div:nth-child(2) > span:nth-child(1),
+div > div > section > div:nth-child(2) > span:nth-child(3),
+div > div > section > div:nth-child(2) > span:nth-child(5) {
+  display: block;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+div > div > section > div:nth-child(2) > span:nth-child(2),
+div > div > section > div:nth-child(2) > span:nth-child(4) {
+  color: rgba(255, 255, 255, 0.4);
+  display: block;
+}
+div > div > section > div:nth-child(2) > div:nth-child(6) {
+  display: flex;
+  align-items: center;
+}
+div > div > section > div:nth-child(2) > div:nth-child(6) > span:nth-child(1) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  display: block;
+}
+div > div > section > div:nth-child(2) > div:nth-child(6) > button:nth-child(2),
+div > div > section > div:nth-child(2) > div:nth-child(6) > button:nth-child(3) {
+  cursor: pointer;
+  display: block;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 2px 8px;
+  border: none;
+  border-radius: 3px;
+}
+div > div > section > div:nth-child(4) {
+  font-size: 64px;
+}
+div > div > section > div:nth-child(5) {
+  font-size: 40px;
+  font-weight: 700;
+}
+</style>"
 `;
 
 exports[`Component: stories > Notion stories > Story Comments 1`] = `
@@ -225,7 +803,83 @@ exports[`Component: stories > Notion stories > Story Comments 1`] = `
       </div>
     </section>
   </div>
-</div>"
+</div>
+<style>
+div {
+  color: rgba(255, 255, 255, 0.82);
+  white-space: pre-wrap;
+  background-color: rgb(25, 25, 25);
+  padding: 0px 0px 48px;
+}
+div > div {
+  padding: 24px 24px 0px 48px;
+}
+div > div > section > div:nth-child(1) {
+  font-size: 20px;
+  font-weight: 600;
+}
+div > div > section > div:nth-child(2) {
+  white-space: normal;
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(32, 32, 32);
+  padding: 12px;
+  border-radius: 6px;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1),
+div > div > section > div:nth-child(2) > div:nth-child(2) {
+  display: grid;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1) > span:nth-child(1) {
+  color: rgb(82, 156, 202);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(20, 58, 78);
+  border-radius: 50%;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1) > div:nth-child(2),
+div > div > section > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) {
+  display: flex;
+  align-items: baseline;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > span:nth-child(1),
+div > div > section > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > span:nth-child(1) {
+  font-size: 14px;
+  font-weight: 500;
+  display: block;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > span:nth-child(2),
+div > div > section > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > span:nth-child(2) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  display: block;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1) > div:nth-child(3),
+div > div > section > div:nth-child(2) > div:nth-child(2) > div:nth-child(3) {
+  font-size: 14px;
+}
+div > div > section > div:nth-child(2) > div:nth-child(2) > span:nth-child(1) {
+  color: rgb(255, 163, 68);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(92, 59, 35);
+  border-radius: 50%;
+}
+div > div > section > div:nth-child(2) > button:nth-child(3) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  cursor: text;
+  display: block;
+  background-color: rgba(255, 255, 255, 0.04);
+  padding: 4px 8px;
+  border: none;
+  border-radius: 3px;
+}
+</style>"
 `;
 
 exports[`Component: stories > Notion stories > Story Effort 1`] = `
@@ -252,7 +906,46 @@ exports[`Component: stories > Notion stories > Story Effort 1`] = `
       </div>
     </section>
   </div>
-</div>"
+</div>
+<style>
+div {
+  color: rgba(255, 255, 255, 0.82);
+  white-space: pre-wrap;
+  background-color: rgb(25, 25, 25);
+  padding: 0px 0px 48px;
+}
+div > div {
+  padding: 24px 24px 0px 48px;
+}
+div > div > section > div:nth-child(1) {
+  font-size: 20px;
+  font-weight: 600;
+}
+div > div > section > div:nth-child(2) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+div > div > section > div:nth-child(2) > span:nth-child(1),
+div > div > section > div:nth-child(2) > span:nth-child(2),
+div > div > section > div:nth-child(2) > span:nth-child(3),
+div > div > section > div:nth-child(2) > span:nth-child(4),
+div > div > section > div:nth-child(2) > span:nth-child(5) {
+  display: block;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+div > div > section > div:nth-child(2) > span:nth-child(1) > span,
+div > div > section > div:nth-child(2) > span:nth-child(2) > span,
+div > div > section > div:nth-child(2) > span:nth-child(3) > span,
+div > div > section > div:nth-child(2) > span:nth-child(4) > span,
+div > div > section > div:nth-child(2) > span:nth-child(5) > span {
+  display: block;
+  background-color: rgb(82, 156, 202);
+  border-radius: 999px;
+}
+</style>"
 `;
 
 exports[`Component: stories > Notion stories > Story Metrics 1`] = `
@@ -280,7 +973,53 @@ exports[`Component: stories > Notion stories > Story Metrics 1`] = `
       </div>
     </section>
   </div>
-</div>"
+</div>
+<style>
+div {
+  color: rgba(255, 255, 255, 0.82);
+  white-space: pre-wrap;
+  background-color: rgb(25, 25, 25);
+  padding: 0px 0px 48px;
+}
+div > div {
+  padding: 24px 24px 0px 48px;
+}
+div > div > section > div:nth-child(1) {
+  font-size: 20px;
+  font-weight: 600;
+}
+div > div > section > div:nth-child(2) {
+  white-space: normal;
+  display: grid;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1),
+div > div > section > div:nth-child(2) > div:nth-child(2),
+div > div > section > div:nth-child(2) > div:nth-child(3),
+div > div > section > div:nth-child(2) > div:nth-child(4) {
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(32, 32, 32);
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1) > span:nth-child(1),
+div > div > section > div:nth-child(2) > div:nth-child(2) > span:nth-child(1),
+div > div > section > div:nth-child(2) > div:nth-child(3) > span:nth-child(1),
+div > div > section > div:nth-child(2) > div:nth-child(4) > span:nth-child(1) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  display: block;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1) > span:nth-child(2),
+div > div > section > div:nth-child(2) > div:nth-child(2) > span:nth-child(2),
+div > div > section > div:nth-child(2) > div:nth-child(3) > span:nth-child(2),
+div > div > section > div:nth-child(2) > div:nth-child(4) > span:nth-child(2) {
+  font-size: 24px;
+  font-weight: 600;
+  display: block;
+}
+</style>"
 `;
 
 exports[`Component: stories > Notion stories > Story Properties 1`] = `
@@ -324,7 +1063,147 @@ exports[`Component: stories > Notion stories > Story Properties 1`] = `
       </div>
     </section>
   </div>
-</div>"
+</div>
+<style>
+div {
+  color: rgba(255, 255, 255, 0.82);
+  white-space: pre-wrap;
+  background-color: rgb(25, 25, 25);
+  padding: 0px 0px 48px;
+}
+div > div {
+  padding: 24px 24px 0px 48px;
+}
+div > div > section > div:nth-child(1) {
+  font-size: 20px;
+  font-weight: 600;
+}
+div > div > section > div:nth-child(2) {
+  white-space: normal;
+  display: grid;
+  align-items: center;
+}
+div > div > section > div:nth-child(2) > span:nth-child(1),
+div > div > section > div:nth-child(2) > span:nth-child(3),
+div > div > section > div:nth-child(2) > span:nth-child(5),
+div > div > section > div:nth-child(2) > span:nth-child(7),
+div > div > section > div:nth-child(2) > span:nth-child(9),
+div > div > section > div:nth-child(2) > span:nth-child(11),
+div > div > section > div:nth-child(2) > span:nth-child(13) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  padding: 2px 4px;
+}
+div > div > section > div:nth-child(2) > span:nth-child(2),
+div > div > section > div:nth-child(2) > span:nth-child(4),
+div > div > section > div:nth-child(2) > span:nth-child(6),
+div > div > section > div:nth-child(2) > span:nth-child(8),
+div > div > section > div:nth-child(2) > span:nth-child(10),
+div > div > section > div:nth-child(2) > span:nth-child(12),
+div > div > section > div:nth-child(2) > span:nth-child(14) {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+div > div > section > div:nth-child(2) > span:nth-child(2) > span {
+  color: rgb(255, 163, 68);
+  white-space: nowrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(92, 59, 35);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div > section > div:nth-child(2) > span:nth-child(4) > span {
+  color: rgb(82, 156, 202);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(20, 58, 78);
+  border-radius: 50%;
+}
+div > div > section > div:nth-child(2) > span:nth-child(6) > span {
+  display: flex;
+  align-items: center;
+  padding: 0px 0px 0px 4px;
+}
+div > div > section > div:nth-child(2) > span:nth-child(6) > span > span:nth-child(1) {
+  color: rgb(82, 156, 202);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(20, 58, 78);
+  border: 2px solid rgb(25, 25, 25);
+  border-radius: 50%;
+}
+div > div > section > div:nth-child(2) > span:nth-child(6) > span > span:nth-child(2) {
+  color: rgb(255, 115, 105);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(82, 46, 42);
+  border: 2px solid rgb(25, 25, 25);
+  border-radius: 50%;
+}
+div > div > section > div:nth-child(2) > span:nth-child(6) > span > span:nth-child(3) {
+  color: rgba(255, 255, 255, 0.4);
+  display: block;
+}
+div > div > section > div:nth-child(2) > span:nth-child(10) > span:nth-child(1) {
+  color: rgb(82, 156, 202);
+  white-space: nowrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(20, 58, 78);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div > section > div:nth-child(2) > span:nth-child(10) > span:nth-child(2) {
+  color: rgb(154, 109, 215);
+  white-space: nowrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(60, 45, 73);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div > section > div:nth-child(2) > span:nth-child(10) > span:nth-child(3) {
+  color: rgb(185, 185, 183);
+  white-space: nowrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(55, 55, 55);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div > section > div:nth-child(2) > span:nth-child(12) > a {
+  color: rgb(82, 156, 202);
+  cursor: pointer;
+  display: block;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+}
+div > div > section > div:nth-child(2) > button:nth-child(15) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  cursor: pointer;
+  display: block;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 4px;
+  border: none;
+  border-radius: 3px;
+}
+</style>"
 `;
 
 exports[`Component: stories > Notion stories > Story SprintBoard 1`] = `
@@ -377,7 +1256,133 @@ exports[`Component: stories > Notion stories > Story SprintBoard 1`] = `
       </div>
     </section>
   </div>
-</div>"
+</div>
+<style>
+div {
+  color: rgba(255, 255, 255, 0.82);
+  white-space: pre-wrap;
+  background-color: rgb(25, 25, 25);
+  padding: 0px 0px 48px;
+}
+div > div {
+  padding: 24px 24px 0px 48px;
+}
+div > div > section > div:nth-child(1) {
+  font-size: 20px;
+  font-weight: 600;
+}
+div > div > section > div:nth-child(2) {
+  white-space: normal;
+  display: grid;
+  overflow: auto;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1),
+div > div > section > div:nth-child(2) > div:nth-child(2),
+div > div > section > div:nth-child(2) > div:nth-child(3) {
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(32, 32, 32);
+  padding: 8px;
+  border-radius: 6px;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1) > div:nth-child(1),
+div > div > section > div:nth-child(2) > div:nth-child(2) > div:nth-child(1),
+div > div > section > div:nth-child(2) > div:nth-child(3) > div:nth-child(1) {
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  padding: 0px 2px;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > span:nth-child(1),
+div > div > section > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > span:nth-child(1),
+div > div > section > div:nth-child(2) > div:nth-child(3) > div:nth-child(1) > span:nth-child(1) {
+  display: block;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > span:nth-child(2),
+div > div > section > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > span:nth-child(2),
+div > div > section > div:nth-child(2) > div:nth-child(3) > div:nth-child(1) > span:nth-child(2) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  font-weight: 400;
+  display: block;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1) > div:nth-child(2),
+div > div > section > div:nth-child(2) > div:nth-child(1) > div:nth-child(3),
+div > div > section > div:nth-child(2) > div:nth-child(1) > div:nth-child(4),
+div > div > section > div:nth-child(2) > div:nth-child(2) > div:nth-child(2),
+div > div > section > div:nth-child(2) > div:nth-child(2) > div:nth-child(3),
+div > div > section > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) {
+  cursor: grab;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background-color: rgb(25, 25, 25);
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > span:nth-child(1),
+div > div > section > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > span:nth-child(1),
+div > div > section > div:nth-child(2) > div:nth-child(1) > div:nth-child(4) > span,
+div > div > section > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > span:nth-child(1),
+div > div > section > div:nth-child(2) > div:nth-child(2) > div:nth-child(3) > span:nth-child(1),
+div > div > section > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > span:nth-child(1) {
+  font-size: 14px;
+  display: block;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > span:nth-child(2) {
+  color: rgb(255, 115, 105);
+  white-space: nowrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(82, 46, 42);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > span:nth-child(2) {
+  color: rgb(82, 156, 202);
+  white-space: nowrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(20, 58, 78);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div > section > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > span:nth-child(2) {
+  color: rgb(154, 109, 215);
+  white-space: nowrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(60, 45, 73);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div > section > div:nth-child(2) > div:nth-child(2) > div:nth-child(3) > span:nth-child(2) {
+  color: rgb(255, 163, 68);
+  white-space: nowrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(92, 59, 35);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+div > div > section > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > span:nth-child(2) {
+  color: rgb(77, 171, 154);
+  white-space: nowrap;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(36, 61, 53);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+</style>"
 `;
 
 exports[`Component: stories > Notion stories > Story Tabs 1`] = `
@@ -400,11 +1405,73 @@ exports[`Component: stories > Notion stories > Story Tabs 1`] = `
       </div>
     </section>
   </div>
-</div>"
+</div>
+<style>
+div {
+  color: rgba(255, 255, 255, 0.82);
+  white-space: pre-wrap;
+  background-color: rgb(25, 25, 25);
+  padding: 0px 0px 48px;
+}
+div > div {
+  padding: 24px 24px 0px 48px;
+}
+div > div > section > div:nth-child(1) {
+  font-size: 20px;
+  font-weight: 600;
+}
+div > div > section > div:nth-child(2) {
+  white-space: normal;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+div > div > section > div:nth-child(2) > div:nth-child(1),
+div > div > section > div:nth-child(2) > div:nth-child(2) {
+  display: flex;
+  align-items: center;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1) > button:nth-child(1) {
+  font-size: 14px;
+  cursor: pointer;
+  display: block;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 4px 8px;
+  border-top: none;
+  border-right: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.82);
+  border-left: none;
+}
+div > div > section > div:nth-child(2) > div:nth-child(1) > button:nth-child(2),
+div > div > section > div:nth-child(2) > div:nth-child(1) > button:nth-child(3),
+div > div > section > div:nth-child(2) > div:nth-child(1) > button:nth-child(4) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  cursor: pointer;
+  display: block;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 4px 8px;
+  border-top: none;
+  border-right: none;
+  border-bottom: 2px solid rgba(0, 0, 0, 0);
+  border-left: none;
+}
+div > div > section > div:nth-child(2) > div:nth-child(2) > button:nth-child(1),
+div > div > section > div:nth-child(2) > div:nth-child(2) > button:nth-child(2),
+div > div > section > div:nth-child(2) > div:nth-child(2) > button:nth-child(3) {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  cursor: pointer;
+  display: block;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 4px 8px;
+  border: none;
+}
+</style>"
 `;
 
 exports[`Component: stories > Rsuite stories > Story Overridden 1`] = `
-"<div contenteditable="true">
+"<div data-size="md" contenteditable="true">
   <span>Type the '@' to begin creating a </span>
   <span contenteditable="false">
     <div data-size="md">
@@ -418,11 +1485,46 @@ exports[`Component: stories > Rsuite stories > Story Overridden 1`] = `
     </div>
   </span>
   <span> to finish. For example: @hello</span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+  background-color: rgb(255, 255, 255);
+  padding: 7px 9px;
+  border: 1px solid rgb(229, 229, 234);
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+div > span:nth-child(1),
+div > span:nth-child(3),
+div > span:nth-child(5) {
+  white-space: pre-wrap;
+}
+div > span:nth-child(2),
+div > span:nth-child(4) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > span:nth-child(2) > div,
+div > span:nth-child(4) > div {
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  background-color: rgb(247, 247, 250);
+  padding: 2px 8px;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+div > span:nth-child(2) > div > span,
+div > span:nth-child(4) > div > span {
+  display: block;
+  box-sizing: border-box;
+}
+</style>"
 `;
 
 exports[`Component: stories > Rsuite stories > Story TaggedInput 1`] = `
-"<div contenteditable="true">
+"<div data-size="md" contenteditable="true">
   <span>Type the '@' to begin creating a </span>
   <span contenteditable="false">
     <div data-size="md">
@@ -436,5 +1538,40 @@ exports[`Component: stories > Rsuite stories > Story TaggedInput 1`] = `
     </div>
   </span>
   <span> to finish. For example: @hello</span>
-</div>"
+</div>
+<style>
+div {
+  position: relative;
+  background-color: rgb(255, 255, 255);
+  padding: 7px 9px;
+  border: 1px solid rgb(229, 229, 234);
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+div > span:nth-child(1),
+div > span:nth-child(3),
+div > span:nth-child(5) {
+  white-space: pre-wrap;
+}
+div > span:nth-child(2),
+div > span:nth-child(4) {
+  white-space: pre-wrap;
+  display: contents;
+}
+div > span:nth-child(2) > div,
+div > span:nth-child(4) > div {
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  background-color: rgb(247, 247, 250);
+  padding: 2px 8px;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+div > span:nth-child(2) > div > span,
+div > span:nth-child(4) > div > span {
+  display: block;
+  box-sizing: border-box;
+}
+</style>"
 `;

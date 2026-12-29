@@ -123,10 +123,13 @@ behavior change under "internal cleanup".
   `it('returns undefined when token missing')`.
 - Parser tests use `toMatchInlineSnapshot()` with `tokensToDebugTree()`.
 - Use `@faker-js/faker` for generated test data.
-- Storybook files live in `packages/storybook/src/pages/`. A framework segment
-  always goes LAST, before the extension: `*.stories.react.tsx`,
-  `*.stories.vue.ts`, `*.react.spec.tsx`, `*.vue.spec.ts`. The old order
-  (`*.react.stories.tsx`) is matched by no glob and will not be indexed.
+- Storybook files live in `packages/storybook/src/pages/`. Framework-only story
+  files put the framework BEFORE `.stories` (`*.react.stories.tsx`,
+  `*.vue.stories.ts`) so Storybook 11's `STORY_FILE_TEST_REGEXP` and default CSF
+  indexer match them without custom `experimental_indexers`. Fixtures and
+  framework-only specs keep the framework segment LAST, before the extension
+  (`*.fixtures.react.tsx`, `*.fixtures.vue.ts`, `*.react.spec.tsx`,
+  `*.vue.spec.ts`).
 - A page that has been migrated to the shared-spec harness is framework-free:
   `<Page>.stories.ts` + `<Page>.spec.ts` (both run by both projects) plus
   `<Page>.fixtures.react.tsx` / `<Page>.fixtures.vue.ts`. The design spec was

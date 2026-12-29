@@ -10,7 +10,7 @@ const ROWS_VALUE = 'hello\n@[world](1)\nfoo'
  * nothing else — page constants stay module-private.
  */
 export default {
-	title: 'Clipboard',
+	title: 'Markput/Clipboard',
 	component,
 } satisfies PageMeta
 

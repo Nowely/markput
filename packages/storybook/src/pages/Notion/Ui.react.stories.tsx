@@ -85,6 +85,7 @@ const TEAM = ['Kara Vance', 'Ines Duarte', 'Milo Freeman', 'Priya Raman', 'Tomas
 
 export default {
 	title: 'Notion/UI kit',
+	tags: ['react-only'],
 	parameters: {
 		docs: {
 			description: {

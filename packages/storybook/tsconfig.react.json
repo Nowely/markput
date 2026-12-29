@@ -1,8 +1,20 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
     "moduleSuffixes": [".react", ""]
   },
-  "include": ["**/*.ts", "**/*.tsx", ".storybook/**/*.ts"],
-  "exclude": ["node_modules", "dist-react", "dist-vue", "**/*.vue", "**/*.vue.ts", "**/*.vue.spec.ts"]
+  "include": ["**/*.ts", "**/*.tsx", ".storybook-react/**/*.ts", ".storybook-shared/**/*.ts"],
+  "exclude": [
+    "node_modules",
+    "dist-react",
+    "dist-vue",
+    ".storybook-vue",
+    "**/*.vue",
+    "**/*.vue.ts",
+    "**/*.vue.tsx",
+    "**/*.vue.stories.ts",
+    "**/*.vue.spec.ts"
+  ]
 }

@@ -8,6 +8,7 @@ import {MarkedInput} from '@markput/react'
 
 export default {
 	title: 'Styled/Ant',
+	tags: ['react-only'],
 	component: MarkedInput,
 	/** A plain annotated field: this page never splits its value into rows (ADR-0011). */
 	args: {separator: null},

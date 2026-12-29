@@ -1,6 +1,5 @@
 import {describe, expect, it} from 'vite-plus/test'
 
-import {snapshotHtml} from '../shared/lib/htmlSnapshot'
 import type {StoryComponent} from '../shared/lib/page'
 import {composePage, renderStoryHtml} from '../shared/lib/page'
 
@@ -15,7 +14,9 @@ import {composePage, renderStoryHtml} from '../shared/lib/page'
  * Updating with `-u` writes from whichever project runs first; run one project at a time when
  * a snapshot legitimately moves.
  */
-const storiesModules = import.meta.glob('./**/*.stories.ts', {eager: true})
+const storiesModules = import.meta.glob(['./**/*.stories.ts', '!./**/*.vue.stories.ts', '!./**/*.react.stories.ts'], {
+	eager: true,
+})
 
 const storiesByCategory = new Map<string, Record<string, StoryComponent>>()
 
@@ -36,7 +37,7 @@ describe('Component: stories', () => {
 		describe(`${category} stories`, () => {
 			for (const [name, Story] of Object.entries(stories)) {
 				it(`Story ${name}`, async () => {
-					expect(snapshotHtml(await renderStoryHtml(Story))).toMatchSnapshot()
+					expect(await renderStoryHtml(Story)).toMatchSnapshot()
 				})
 			}
 		})

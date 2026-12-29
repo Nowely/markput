@@ -223,14 +223,9 @@ describe('the showcase page', () => {
 	})
 
 	/**
-	 * WHAT THE SNAPSHOTS CANNOT SEE. `snapshotHtml` strips `class` and `style`, which is right for a
-	 * structural snapshot and leaves every mark that carries its meaning IN a class invisible: a
-	 * chip and a bare span print identically, and so do a red status and a green one. So the marks
-	 * whose whole job is a class swap are read as elements here.
-	 *
-	 * A mention and a highlight are the two that were only ever text in a snapshot — proof the
-	 * markup parsed, and nothing more. The highlight is the one mark with a SLOT, so its interior is
-	 * still the document's own text and the element has to WRAP it rather than replace it.
+	 * Story snapshots pin full-page allowlisted computed styles via `snapshotDom`, while this test
+	 * pins the exact element and class contract on a minimal controlled document: a mention and a
+	 * highlight have to wrap their text in their own elements rather than leaving bare text.
 	 */
 	it('paints a mention and a highlight as their own elements, not as bare text', async () => {
 		const {host} = await mountControlled(Showcase, 'Owner @[Platform](team-platform), and ==gating== holds.')

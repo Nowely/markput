@@ -116,3 +116,55 @@ parseRows('@[x]\n\nplain', '\n\n')
   A slot whose content starts with a mark parses too: `#[@[x] tail]` nests as `mark[0,12]{text ""[2,2], mark "@[x]"[2,6], text " tail"[6,11]}`.
 
   **The trailing note is permanently false, not pending.** It said `tree/anchors.spec.ts`'s nested-first test could stop assembling its tree by hand "once this is fixed". Every legal markup now begins with a literal segment, so a nested mark can never be flush with its parent's start and that shape is unparseable by design. The test's own comment already says exactly that.
+
+## Closed 2026-12-29
+
+- **Issue 36 — "Storybook's Vue docgen engine is deprecated."** DONE. Switched
+  `packages/storybook/.storybook-vue/main.ts` to
+  `docgen: {plugin: 'vue-component-meta', tsconfig: 'packages/storybook/tsconfig.vue.json'}`
+  (relative to the monorepo root because `createVueComponentMetaChecker` joins it with
+  `getProjectRoot()`).
+
+  Added `scopeVueComponentMeta` to narrow `transform` to `.vue` files and `handleHotUpdate` to
+  `.vue` plus `@markput/{vue,core}` `src/` and `index.ts` (excluding `*.spec.ts`, `*.bench.ts`,
+  and `__testing__/` — preventing `vue-component-meta` from forcing full iframe reloads on
+  Storybook `.ts`/`.vue.ts` or test-helper edits or emitting `__docgenInfo` for non-component
+  exports).
+  Measured drops: `281 → 14` transforms, `build:vue` `22.96s → 17.48s` (`17.18s → 11.09s` Vite
+  preview), `stories.vue-*.js` `3.46 MB → 439 kB` (`146 → 13` `__docgenInfo` entries),
+  `Notion.stories-*.js` `515 kB → 36.4 kB`. Verified `MarkedInput.__docgenInfo` remains intact.
+
+  The `vue-docgen-api is deprecated` warning is gone; only the expected Storybook 12
+  builder-docgen deprecation warning from `features.docgenServer: false` remains. Enabling
+  `features.docgenServer: true` waits on upstream Storybook bumping `oxc-resolver >= 11.25.0`
+  (for `moduleSuffixes`), forwarding `typescript.docgenTsconfig` into `createModuleResolver`
+  (and passing `customConditions` in Vue's `resolve-component.ts` / `story-docs`), and adding
+  `extensionAlias` in `interpret-files.ts`.
+
+- **Issue 30 — "The Material 'Overridden' story throws on every keystroke."** DONE. Updated
+  `Material.react.stories.tsx` `Overridden` `onChange` to narrow `next: unknown` to `string`
+  (MUI's `InputBase` forwards `MarkedInput`'s string value directly instead of a `ChangeEvent`),
+  and replaced the unsafe cast in `Rsuite.react.stories.tsx` `Overridden` `onChange` with a
+  matching `typeof next === 'string'` check. Pinned both with Chromium typing tests in
+  `Material.react.spec.tsx` and `Rsuite.react.spec.tsx`.
+
+- **Issue 21 — "Storybook page grouping."** DONE (sidebar taxonomy). The bare `Api` root was
+  already gone. Renamed `Base` (`Markput` → `Markput/Overview`) and `Clipboard` (`Clipboard` →
+  `Markput/Clipboard`), leaving four roots (`Markput`, `Notion`, `Styled`, `API`). Updated
+  `storySorts.order` in both `.storybook-{react,vue}/main.ts` to
+  `['Markput', ['Overview', '*'], 'Notion', 'Styled', 'API']`. Story IDs/URLs for those two pages
+  changed (`markput--*` → `markput-overview--*`, `clipboard--*` → `markput-clipboard--*`); HTML
+  snapshots are unaffected. The Ant-card page-presentation reading is deferred/declined for this
+  change.
+
+- **Issue 22 — "Computed style in the HTML snapshots."** DONE. Kept `snapshotHtml(html)` intact
+  and added `waitForStylesheets()`, `captureStorySnapshot()` (clearing lingering `:hover` state
+  via a temporary 1×1 fixed shield before waiting for stylesheets), and `snapshotDom(container)`
+  in `shared/lib/htmlSnapshot.ts`, freezing CSS transitions/animations during capture, filtering
+  per-tag UA defaults via an isolated Standards Mode `<iframe>`, and recording allowlisted
+  computed styles in a deduplicated `<style>` block keyed by structural `:nth-child()` selectors.
+  Pinned `deviceScaleFactor: 1` in `vite.config.ts`. Updated `page.{react,vue}` `renderStoryHtml`,
+  `stories.spec.ts`, `stories.react.spec.tsx`, `Notion.spec.ts`, and `Tabs.vue.ts` comment.
+  Generated shared snapshots from React and verified all 33/33 shared stories pass identically on
+  Vue without `-u`; confirmed `Ant`, `Material`, and `Rsuite` snapshots capture real library styles
+  (including `rsuite.min.css`).
