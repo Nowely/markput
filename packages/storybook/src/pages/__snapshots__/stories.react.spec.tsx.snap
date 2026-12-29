@@ -147,8 +147,7 @@ div > span:nth-child(2) > div > span {
   white-space: pre-wrap;
   display: block;
   padding: 0px 7px;
-  overflow-x: hidden;
-  overflow-y: hidden;
+  overflow: hidden;
 }
 div > span:nth-child(4) > div {
   color: rgba(0, 0, 0, 0.87);
@@ -165,8 +164,7 @@ div > span:nth-child(4) > div > span {
   white-space: pre-wrap;
   display: block;
   padding: 0px 8px;
-  overflow-x: hidden;
-  overflow-y: hidden;
+  overflow: hidden;
 }
 </style>"
 `;
@@ -215,15 +213,13 @@ div > span:nth-child(2) > div > div:nth-child(1) {
   justify-content: center;
   background-color: rgb(189, 189, 189);
   border-radius: 50%;
-  overflow-x: hidden;
-  overflow-y: hidden;
+  overflow: hidden;
 }
 div > span:nth-child(2) > div > span:nth-child(2) {
   white-space: pre-wrap;
   display: block;
   padding: 0px 7px;
-  overflow-x: hidden;
-  overflow-y: hidden;
+  overflow: hidden;
 }
 </style>"
 `;
@@ -283,8 +279,7 @@ div > div > span:nth-child(2) > div > span {
   white-space: pre-wrap;
   display: block;
   padding: 0px 7px;
-  overflow-x: hidden;
-  overflow-y: hidden;
+  overflow: hidden;
 }
 div > div > span:nth-child(4) > div {
   white-space: nowrap;
@@ -300,8 +295,7 @@ div > div > span:nth-child(4) > div > span {
   white-space: pre-wrap;
   display: block;
   padding: 0px 8px;
-  overflow-x: hidden;
-  overflow-y: hidden;
+  overflow: hidden;
 }
 </style>"
 `;
@@ -475,8 +469,7 @@ div > div > section > div:nth-child(2) {
   background-color: rgb(32, 32, 32);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 6px;
-  overflow-x: hidden;
-  overflow-y: hidden;
+  overflow: hidden;
 }
 div > div > section > div:nth-child(2) > span:nth-child(1) {
   display: flex;
@@ -548,7 +541,7 @@ div > div > section > div:nth-child(1) {
 }
 div > div > section > div:nth-child(2) {
   display: flex;
-  align-items: flow-start;
+  align-items: flex-start;
   background-color: rgb(43, 43, 43);
   padding: 12px;
   border-radius: 6px;
@@ -570,28 +563,28 @@ div > div > section > div:nth-child(6) > div:nth-child(2) {
 }
 div > div > section > div:nth-child(3) {
   display: flex;
-  align-items: flow-start;
+  align-items: flex-start;
   background-color: rgb(22, 48, 61);
   padding: 12px;
   border-radius: 6px;
 }
 div > div > section > div:nth-child(4) {
   display: flex;
-  align-items: flow-start;
+  align-items: flex-start;
   background-color: rgb(27, 47, 40);
   padding: 12px;
   border-radius: 6px;
 }
 div > div > section > div:nth-child(5) {
   display: flex;
-  align-items: flow-start;
+  align-items: flex-start;
   background-color: rgb(58, 44, 23);
   padding: 12px;
   border-radius: 6px;
 }
 div > div > section > div:nth-child(6) {
   display: flex;
-  align-items: flow-start;
+  align-items: flex-start;
   background-color: rgb(58, 32, 29);
   padding: 12px;
   border-radius: 6px;
@@ -769,9 +762,10 @@ div > div > section > div:nth-child(2) > div:nth-child(6) > button:nth-child(2),
 div > div > section > div:nth-child(2) > div:nth-child(6) > button:nth-child(3) {
   cursor: pointer;
   display: block;
+  background-color: rgba(0, 0, 0, 0);
   padding: 2px 8px;
+  border: none;
   border-radius: 3px;
-  box-sizing: border-box;
 }
 div > div > section > div:nth-child(4) {
   font-size: 64px;
@@ -882,8 +876,8 @@ div > div > section > div:nth-child(2) > button:nth-child(3) {
   display: block;
   background-color: rgba(255, 255, 255, 0.04);
   padding: 4px 8px;
+  border: none;
   border-radius: 3px;
-  box-sizing: border-box;
 }
 </style>"
 `;
@@ -940,8 +934,7 @@ div > div > section > div:nth-child(2) > span:nth-child(5) {
   display: block;
   background-color: rgba(255, 255, 255, 0.1);
   border-radius: 999px;
-  overflow-x: hidden;
-  overflow-y: hidden;
+  overflow: hidden;
 }
 div > div > section > div:nth-child(2) > span:nth-child(1) > span,
 div > div > section > div:nth-child(2) > span:nth-child(2) > span,
@@ -1088,6 +1081,7 @@ div > div > section > div:nth-child(1) {
 div > div > section > div:nth-child(2) {
   white-space: normal;
   display: grid;
+  align-items: center;
 }
 div > div > section > div:nth-child(2) > span:nth-child(1),
 div > div > section > div:nth-child(2) > span:nth-child(3),
@@ -1204,9 +1198,10 @@ div > div > section > div:nth-child(2) > button:nth-child(15) {
   font-size: 14px;
   cursor: pointer;
   display: block;
+  background-color: rgba(0, 0, 0, 0);
   padding: 4px;
+  border: none;
   border-radius: 3px;
-  box-sizing: border-box;
 }
 </style>"
 `;
@@ -1279,8 +1274,7 @@ div > div > section > div:nth-child(1) {
 div > div > section > div:nth-child(2) {
   white-space: normal;
   display: grid;
-  overflow-x: auto;
-  overflow-y: auto;
+  overflow: auto;
 }
 div > div > section > div:nth-child(2) > div:nth-child(1),
 div > div > section > div:nth-child(2) > div:nth-child(2),
@@ -1323,7 +1317,7 @@ div > div > section > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) {
   user-select: none;
   display: flex;
   flex-direction: column;
-  align-items: flow-start;
+  align-items: flex-start;
   background-color: rgb(25, 25, 25);
   padding: 8px;
   border: 1px solid rgba(255, 255, 255, 0.07);
@@ -1441,9 +1435,12 @@ div > div > section > div:nth-child(2) > div:nth-child(1) > button:nth-child(1) 
   font-size: 14px;
   cursor: pointer;
   display: block;
+  background-color: rgba(0, 0, 0, 0);
   padding: 4px 8px;
+  border-top: none;
+  border-right: none;
   border-bottom: 2px solid rgba(255, 255, 255, 0.82);
-  box-sizing: border-box;
+  border-left: none;
 }
 div > div > section > div:nth-child(2) > div:nth-child(1) > button:nth-child(2),
 div > div > section > div:nth-child(2) > div:nth-child(1) > button:nth-child(3),
@@ -1452,9 +1449,12 @@ div > div > section > div:nth-child(2) > div:nth-child(1) > button:nth-child(4) 
   font-size: 14px;
   cursor: pointer;
   display: block;
+  background-color: rgba(0, 0, 0, 0);
   padding: 4px 8px;
+  border-top: none;
+  border-right: none;
   border-bottom: 2px solid rgba(0, 0, 0, 0);
-  box-sizing: border-box;
+  border-left: none;
 }
 div > div > section > div:nth-child(2) > div:nth-child(2) > button:nth-child(1),
 div > div > section > div:nth-child(2) > div:nth-child(2) > button:nth-child(2),
@@ -1463,8 +1463,9 @@ div > div > section > div:nth-child(2) > div:nth-child(2) > button:nth-child(3) 
   font-size: 12px;
   cursor: pointer;
   display: block;
+  background-color: rgba(0, 0, 0, 0);
   padding: 4px 8px;
-  box-sizing: border-box;
+  border: none;
 }
 </style>"
 `;
@@ -1489,7 +1490,7 @@ exports[`Component: stories > Rsuite stories > Story Overridden 1`] = `
 div {
   position: relative;
   background-color: rgb(255, 255, 255);
-  border: 1px solid rgb(52, 52, 52);
+  border: 1px solid rgb(229, 229, 234);
   border-radius: 6px;
   box-sizing: border-box;
 }

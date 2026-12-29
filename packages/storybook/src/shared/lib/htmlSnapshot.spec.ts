@@ -1,6 +1,7 @@
 import {afterEach, describe, expect, it} from 'vite-plus/test'
+import {userEvent} from 'vite-plus/test/browser'
 
-import {snapshotDom, snapshotHtml} from './htmlSnapshot'
+import {captureStorySnapshot, snapshotDom, snapshotHtml, waitForStylesheets} from './htmlSnapshot'
 
 describe('snapshotHtml', () => {
 	it('formats nested html, strips unstable attributes and drops framework comments', () => {
@@ -44,6 +45,38 @@ describe('snapshotHtml', () => {
 		const html = '<div data-value="a &amp; b &quot;c&quot;">Tom &amp; Jerry &lt;3</div>'
 
 		expect(snapshotHtml(html)).toBe('<div data-value="a &amp; b &quot;c&quot;">Tom &amp; Jerry &lt;3</div>')
+	})
+})
+
+describe('waitForStylesheets', () => {
+	const added: HTMLElement[] = []
+
+	afterEach(() => {
+		for (const el of added.splice(0)) el.remove()
+	})
+
+	it('resolves immediately for a link without href and does not hang on a failed link', async () => {
+		const emptyLink = document.createElement('link')
+		emptyLink.rel = 'stylesheet'
+		document.head.append(emptyLink)
+		added.push(emptyLink)
+
+		await expect(waitForStylesheets(200)).resolves.toBeUndefined()
+
+		const brokenLink = document.createElement('link')
+		brokenLink.rel = 'stylesheet'
+		brokenLink.href = 'data:text/css,/invalid-not-loaded'
+		// Force an already-errored state (`sheet === null` after error event fired).
+		const errored = new Promise<void>(resolve => {
+			brokenLink.addEventListener('error', () => resolve(), {once: true})
+			brokenLink.addEventListener('load', () => resolve(), {once: true})
+		})
+		document.head.append(brokenLink)
+		added.push(brokenLink)
+		await errored
+
+		await expect(waitForStylesheets(200)).resolves.toBeUndefined()
+		await expect(waitForStylesheets(200)).resolves.toBeUndefined()
 	})
 })
 
@@ -94,7 +127,7 @@ describe('snapshotDom', () => {
 		`)
 	})
 
-	it('groups identical declaration blocks and ignores comment nodes in nth-child selectors', () => {
+	it('groups identical declaration blocks and ignores comment nodes and UA mark background', () => {
 		const root = mountHtml(
 			'<div><!--v-if--><span style="color: rgb(0, 128, 0);">a</span><mark>b</mark><span style="color: rgb(0, 128, 0);">c</span></div>'
 		)
@@ -109,9 +142,6 @@ describe('snapshotDom', () => {
 			div > span:nth-child(1),
 			div > span:nth-child(3) {
 			  color: rgb(0, 128, 0);
-			}
-			div > mark:nth-child(2) {
-			  background-color: rgb(255, 255, 0);
 			}
 			</style>"
 		`)
@@ -132,5 +162,96 @@ describe('snapshotDom', () => {
 			}
 			</style>"
 		`)
+	})
+
+	it('filters UA defaults on li, checkbox input, and button elements', () => {
+		const root = mountHtml('<ul><li>item</li></ul><input type="checkbox"><button type="button">ok</button>')
+
+		expect(snapshotDom(root)).toBe(
+			'<ul>\n  <li>item</li>\n</ul>\n<input type="checkbox">\n<button type="button">ok</button>'
+		)
+	})
+
+	it('collapses equal overflow axes and formats elliptical border-radius', () => {
+		const root = mountHtml('<div style="overflow: hidden; border-radius: 10px 20px / 30px 40px;">box</div>')
+
+		expect(snapshotDom(root)).toMatchInlineSnapshot(`
+			"<div>box</div>
+			<style>
+			div {
+			  border-radius: 10px 20px / 30px 40px;
+			  overflow: hidden;
+			}
+			</style>"
+		`)
+	})
+
+	it('keeps selectors aligned with markup when a table has direct tr children', () => {
+		const root = document.createElement('div')
+		const table = document.createElement('table')
+		const tr = document.createElement('tr')
+		const td = document.createElement('td')
+		td.textContent = 'cell'
+		td.style.color = 'rgb(10, 20, 30)'
+		tr.append(td)
+		table.append(tr)
+		root.append(table)
+		document.body.append(root)
+		mounted.push(root)
+
+		expect(snapshotDom(root)).toMatchInlineSnapshot(`
+			"<table>
+			  <tr>
+			    <td>cell</td>
+			  </tr>
+			</table>
+			<style>
+			table > tr > td {
+			  color: rgb(10, 20, 30);
+			}
+			</style>"
+		`)
+	})
+
+	it('handles detached elements without emitting empty shorthand declarations', () => {
+		const root = document.createElement('div')
+		root.innerHTML = '<div>detached</div>'
+
+		const out = snapshotDom(root)
+		expect(out).not.toContain('padding: ;')
+		expect(out).not.toContain('border-radius: ;')
+	})
+
+	it('snaps an active CSS transition to its target value', () => {
+		const style = document.createElement('style')
+		style.textContent =
+			'.tr-box { background-color: rgb(0, 0, 0); transition: background-color 1s linear; } .tr-box.active { background-color: rgb(255, 0, 0); }'
+		document.head.append(style)
+		mounted.push(style)
+
+		const root = mountHtml('<div class="tr-box">box</div>')
+		const box = root.firstElementChild
+		expect(box).toBeInstanceOf(HTMLElement)
+		if (!(box instanceof HTMLElement)) return
+		expect(getComputedStyle(box).backgroundColor).toBe('rgb(0, 0, 0)')
+		box.classList.add('active')
+
+		expect(snapshotDom(root)).toContain('background-color: rgb(255, 0, 0);')
+	})
+
+	it('clears active hover state in captureStorySnapshot', async () => {
+		const style = document.createElement('style')
+		style.textContent = '.hv-box { width: 80px; height: 40px; } .hv-box:hover { background-color: rgb(255, 0, 0); }'
+		document.head.append(style)
+		mounted.push(style)
+
+		const root = mountHtml('<div class="hv-box">hover</div>')
+		const box = root.firstElementChild
+		expect(box).toBeInstanceOf(HTMLElement)
+		if (!(box instanceof HTMLElement)) return
+		await userEvent.hover(box)
+
+		expect(getComputedStyle(box).backgroundColor).toBe('rgb(255, 0, 0)')
+		expect(await captureStorySnapshot(root)).not.toContain('rgb(255, 0, 0)')
 	})
 })

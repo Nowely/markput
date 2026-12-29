@@ -1,8 +1,7 @@
 import {composeStories} from '@storybook/react-vite'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vite-plus/test'
-import {render} from 'vitest-browser-react'
 
-import {snapshotDom, waitForStylesheets} from '../shared/lib/htmlSnapshot'
+import {renderStoryHtml} from '../shared/lib/page.react'
 
 const originalFetch = globalThis.fetch.bind(globalThis)
 
@@ -60,9 +59,7 @@ const getTests =
 	() =>
 	([name, Story]: [string, any]) =>
 		it(`Story ${name}`, async () => {
-			const {container} = await render(<Story />)
-			await waitForStylesheets()
-			expect(snapshotDom(container)).toMatchSnapshot()
+			expect(await renderStoryHtml(Story)).toMatchSnapshot()
 		})
 
 describe('Component: stories', () => {

@@ -7,7 +7,7 @@ import {render} from 'vitest-browser-react'
 import type {MarkputHandle} from '@markput/core'
 
 import {findEditingHost} from './dom'
-import {snapshotDom, waitForStylesheets} from './htmlSnapshot'
+import {captureStorySnapshot} from './htmlSnapshot'
 import type {Echoed, EchoOptions, Mounted, MountedHandle, Remountable, StoryAnnotations} from './page.shared'
 import {assertEchoable} from './page.shared'
 // The exact sibling, not the seam name: oxlint does not honour `moduleSuffixes`.
@@ -69,8 +69,7 @@ export async function mountEcho(
  */
 export async function renderStoryHtml(Story: StoryComponent): Promise<string> {
 	const {container} = await render(<Story />)
-	await waitForStylesheets()
-	return snapshotDom(container)
+	return captureStorySnapshot(container)
 }
 
 /** Mounts the component itself, for the pages whose specs never go through a story. */

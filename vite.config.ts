@@ -8,7 +8,7 @@ const BOUNDARY_SPEC = 'packages/storybook/src/pages/Notion/boundary.spec.ts'
 
 const browserBase = {
 	enabled: true,
-	provider: playwright(),
+	provider: playwright({contextOptions: {deviceScaleFactor: 1}}),
 	viewport: {width: 1280, height: 720},
 	headless: true,
 	screenshotFailures: false,
