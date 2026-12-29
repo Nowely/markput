@@ -5,7 +5,8 @@ import {defineComponent} from 'vue'
  * The vue twin of `Tabs.tsx`. The element structure is identical on purpose — one `<div>` of
  * one `<button>` per tab — because both frameworks render the same stories and their HTML
  * snapshots have to be comparable. The inline styles only have to look the same, not read the
- * same: `snapshotHtml` strips `style` and `class` before comparing.
+ * same: `snapshotDom` strips raw `style` and `class` attributes and compares resolved allowlisted
+ * computed styles instead.
  *
  * A `template:` string rather than an SFC, like every other shared vue component here:
  * `vue-tsc` with `strictTemplates` refuses attributes it cannot type on a native element, and

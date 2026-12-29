@@ -1,6 +1,5 @@
 import {describe, expect, it} from 'vite-plus/test'
 
-import {snapshotHtml} from '../shared/lib/htmlSnapshot'
 import type {StoryComponent} from '../shared/lib/page'
 import {composePage, renderStoryHtml} from '../shared/lib/page'
 
@@ -36,7 +35,7 @@ describe('Component: stories', () => {
 		describe(`${category} stories`, () => {
 			for (const [name, Story] of Object.entries(stories)) {
 				it(`Story ${name}`, async () => {
-					expect(snapshotHtml(await renderStoryHtml(Story))).toMatchSnapshot()
+					expect(await renderStoryHtml(Story)).toMatchSnapshot()
 				})
 			}
 		})

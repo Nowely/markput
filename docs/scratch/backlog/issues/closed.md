@@ -154,3 +154,11 @@ parseRows('@[x]\n\nplain', '\n\n')
   changed (`markput--*` → `markput-overview--*`, `clipboard--*` → `markput-clipboard--*`); HTML
   snapshots are unaffected.
 
+- **Issue 22 — "Computed style in the HTML snapshots."** DONE. Kept `snapshotHtml(html)` intact
+  and added `waitForStylesheets()` + `snapshotDom(container)` in `shared/lib/htmlSnapshot.ts`,
+  recording allowlisted computed styles in a deduplicated `<style>` block keyed by structural
+  `:nth-child()` selectors. Updated `page.{react,vue}` `renderStoryHtml`, `stories.spec.ts`,
+  `stories.react.spec.tsx`, and `Tabs.vue.ts` comment. Generated shared snapshots from React and
+  verified all 33/33 shared stories pass identically on Vue without `-u`; confirmed `Ant`,
+  `Material`, and `Rsuite` snapshots capture real library styles (including `rsuite.min.css`).
+
