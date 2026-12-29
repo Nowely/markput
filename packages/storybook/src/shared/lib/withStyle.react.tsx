@@ -32,6 +32,8 @@ function StyleHost({href, Story}: {href: string; Story: ComponentType}) {
 			if (next <= 0) {
 				activeCounts.delete(href)
 				link.disabled = true
+				const current = styleLinks.get(href)
+				if (current) current.disabled = true
 			} else {
 				activeCounts.set(href, next)
 			}

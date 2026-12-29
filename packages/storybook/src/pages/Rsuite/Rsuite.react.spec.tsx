@@ -5,27 +5,33 @@ import {render} from 'vitest-browser-react'
 
 import {findEditingHost} from '../../shared/lib/dom'
 import {focusAtEnd} from '../../shared/lib/focus'
+import {expectNoWindowErrors} from '../../shared/lib/windowErrors'
 import * as stories from './Rsuite.react.stories'
 
 const {Overridden} = composeStories(stories)
 
 describe('Rsuite Overridden story', () => {
 	it('accepts typed text without throwing on onChange', async () => {
-		const errors: string[] = []
-		const onError = (event: ErrorEvent) => errors.push(event.message)
-		window.addEventListener('error', onError)
+		await expectNoWindowErrors(async () => {
+			const {container, unmount} = await render(<Overridden />)
 
-		try {
-			const {container} = await render(<Overridden />)
-			const host = findEditingHost(container)
+			try {
+				const host = findEditingHost(container)
+				const tagTexts = () => [...container.querySelectorAll('.rs-tag')].map(el => el.textContent)
 
-			await focusAtEnd(host)
-			await userEvent.keyboard('typed')
+				await focusAtEnd(host)
+				await userEvent.keyboard('typed')
 
-			await expect.poll(() => host.textContent).toContain('typed')
-			expect(errors).toEqual([])
-		} finally {
-			window.removeEventListener('error', onError)
-		}
+				await expect.poll(() => host.textContent).toContain('typed')
+				expect(tagTexts()).toEqual(['tag', 'Enter'])
+
+				await userEvent.keyboard('{Enter}')
+
+				await expect.poll(tagTexts).toEqual(['tag', 'Enter', 'hellotyped'])
+				expect(host.textContent).not.toContain('@hello')
+			} finally {
+				await unmount()
+			}
+		})
 	})
 })

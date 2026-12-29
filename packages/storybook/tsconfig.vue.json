@@ -15,7 +15,7 @@
     "src/pages/**/*.stories.ts",
     ".storybook-vue/**/*.ts",
     ".storybook-shared/**/*.ts",
-    "src/shared/lib/*.ts",
+    "src/shared/lib/**/*.ts",
     "src/env.d.ts"
   ],
   "exclude": [

@@ -152,7 +152,8 @@ parseRows('@[x]\n\nplain', '\n\n')
   `storySorts.order` in both `.storybook-{react,vue}/main.ts` to
   `['Markput', ['Overview', '*'], 'Notion', 'Styled', 'API']`. Story IDs/URLs for those two pages
   changed (`markput--*` → `markput-overview--*`, `clipboard--*` → `markput-clipboard--*`); HTML
-  snapshots are unaffected.
+  snapshots are unaffected. The Ant-card page-presentation reading is deferred/declined for this
+  change.
 
 - **Issue 22 — "Computed style in the HTML snapshots."** DONE. Kept `snapshotHtml(html)` intact
   and added `waitForStylesheets()` + `snapshotDom(container)` in `shared/lib/htmlSnapshot.ts`,
@@ -161,4 +162,3 @@ parseRows('@[x]\n\nplain', '\n\n')
   `stories.react.spec.tsx`, and `Tabs.vue.ts` comment. Generated shared snapshots from React and
   verified all 33/33 shared stories pass identically on Vue without `-u`; confirmed `Ant`,
   `Material`, and `Rsuite` snapshots capture real library styles (including `rsuite.min.css`).
-

@@ -59,7 +59,7 @@ function PanelContainer({Story, args, value: valueProp, position: positionProp, 
 	const storyArgs = {...args, value, onChange: handleChange}
 
 	// Panel opted in but globally hidden — keep PanelContainer mounted so local state and onChange stay in sync.
-	if (positionProp === 'hide') {
+	if (isHidden) {
 		return <Story args={storyArgs} />
 	}
 

@@ -3,12 +3,14 @@ import {addons, ensureChannel} from 'storybook/preview-api'
 import {afterEach, describe, expect, it} from 'vite-plus/test'
 import {defineComponent, h, nextTick} from 'vue'
 
+import {expectNoWindowErrors} from './windowErrors'
+
 const UPDATE_STORY_ARGS = 'updateStoryArgs'
 
 type RenderContext = Parameters<NonNullable<typeof vueProjectAnnotations.renderToCanvas>>[0]
 
-let cleanup: (() => void | Promise<void>) | undefined
-let canvas: HTMLDivElement | undefined
+const cleanups: (() => void | Promise<void>)[] = []
+const canvases: HTMLDivElement[] = []
 
 const getFirstChildDisplay = (root: Element): string | undefined =>
 	root.firstElementChild instanceof HTMLElement ? root.firstElementChild.style.display : undefined
@@ -16,9 +18,23 @@ const getFirstChildDisplay = (root: Element): string | undefined =>
 const createHarness = (parameters: Record<string, unknown>, initialGlobals: Record<string, unknown>) => {
 	const element = document.createElement('div')
 	document.body.append(element)
-	canvas = element
+	canvases.push(element)
 
 	let capturedRenderContext: RenderContext | undefined
+	let latestUnmount: (() => void | Promise<void>) | undefined
+	let hooksCleaned = false
+
+	cleanups.push(async () => {
+		await latestUnmount?.()
+		latestUnmount = undefined
+		if (!hooksCleaned && capturedRenderContext) {
+			hooksCleaned = true
+			const hooks: unknown = Reflect.get(capturedRenderContext.storyContext, 'hooks')
+			if (typeof hooks === 'object' && hooks !== null && 'clean' in hooks && typeof hooks.clean === 'function') {
+				Reflect.apply(hooks.clean, hooks, [])
+			}
+		}
+	})
 
 	const Story = composeStory(
 		{
@@ -50,8 +66,8 @@ const createHarness = (parameters: Record<string, unknown>, initialGlobals: Reco
 			renderToCanvas: async (renderContext, canvasElement) => {
 				capturedRenderContext = renderContext
 				const unmount = await vueProjectAnnotations.renderToCanvas!(renderContext, canvasElement)
-				cleanup = unmount || undefined
-				return unmount
+				latestUnmount = unmount || undefined
+				// Intentionally return nothing so Story.run() does not register a second unmount call.
 			},
 		}
 	)
@@ -74,7 +90,7 @@ const createHarness = (parameters: Record<string, unknown>, initialGlobals: Reco
 			},
 			element
 		)
-		cleanup = unmount || undefined
+		latestUnmount = unmount || undefined
 		await nextTick()
 	}
 
@@ -83,10 +99,12 @@ const createHarness = (parameters: Record<string, unknown>, initialGlobals: Reco
 
 describe('withPlainValue (Vue)', () => {
 	afterEach(async () => {
-		await cleanup?.()
-		cleanup = undefined
-		canvas?.remove()
-		canvas = undefined
+		for (const cleanup of cleanups.splice(0)) {
+			await cleanup()
+		}
+		for (const canvas of canvases.splice(0)) {
+			canvas.remove()
+		}
 	})
 
 	it('respects parameters.plainValue when showPlainValue global is unset', async () => {
@@ -104,27 +122,33 @@ describe('withPlainValue (Vue)', () => {
 
 		await mount()
 
+		const app: unknown = Reflect.get(canvas, '__vue_app__')
+		expect(app).toBeDefined()
 		expect(getFirstChildDisplay(canvas)).toBe('flex')
 		expect(canvas.querySelector('.pvp-divider')).toBeNull()
 		expect(canvas.querySelector('.pvp-container')?.classList.contains('pvp-right')).toBe(true)
 
 		await updateGlobals({showPlainValue: 'bottom'})
 
+		expect(Reflect.get(canvas, '__vue_app__')).toBe(app)
 		expect(canvas.querySelector('.pvp-divider')).not.toBeNull()
 		expect(canvas.querySelector('.pvp-container')?.classList.contains('pvp-bottom')).toBe(true)
 
 		await updateGlobals({showPlainValue: 'hide'})
 
+		expect(Reflect.get(canvas, '__vue_app__')).toBe(app)
 		expect(canvas.querySelector('.pvp-container')).toBeNull()
 		expect(canvas.querySelector('output')?.textContent).toBe('initial')
 
 		await updateGlobals({showPlainValue: 'right'})
 
+		expect(Reflect.get(canvas, '__vue_app__')).toBe(app)
 		expect(getFirstChildDisplay(canvas)).toBe('flex')
 		expect(canvas.querySelector('.pvp-container')?.classList.contains('pvp-right')).toBe(true)
 
 		await updateGlobals({})
 
+		expect(Reflect.get(canvas, '__vue_app__')).toBe(app)
 		expect(canvas.querySelector('.pvp-divider')).not.toBeNull()
 		expect(canvas.querySelector('.pvp-container')?.classList.contains('pvp-bottom')).toBe(true)
 	})
@@ -160,11 +184,7 @@ describe('withPlainValue (Vue)', () => {
 	})
 
 	it('collapses right layout to bottom when narrower than 600px and recovers after hide', async () => {
-		const errors: string[] = []
-		const onError = (event: ErrorEvent) => errors.push(event.message)
-		window.addEventListener('error', onError)
-
-		try {
+		await expectNoWindowErrors(async () => {
 			const {canvas, mount, updateGlobals} = createHarness({plainValue: 'right'}, {showPlainValue: 'right'})
 			canvas.style.width = '400px'
 
@@ -185,9 +205,6 @@ describe('withPlainValue (Vue)', () => {
 			canvas.style.width = '400px'
 			await expect.poll(() => canvas.querySelector('.pvp-divider')).not.toBeNull()
 			expect(canvas.querySelector('.pvp-container')?.classList.contains('pvp-bottom')).toBe(true)
-			expect(errors).toEqual([])
-		} finally {
-			window.removeEventListener('error', onError)
-		}
+		})
 	})
 })

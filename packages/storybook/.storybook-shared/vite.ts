@@ -26,8 +26,13 @@ export const withFrameworkVite =
 	(framework: 'react' | 'vue', plugin: PluginOption) =>
 	(config: InlineConfig): InlineConfig => {
 		const extensions = framework === 'react' ? ['.react.tsx', '.react.ts'] : ['.vue.ts', '.vue.tsx']
-		return mergeConfig<InlineConfig, InlineConfig>(config, {
-			plugins: [plugin],
-			resolve: {extensions: [...extensions, ...baseExtensions]},
-		})
+		const merged = mergeConfig<InlineConfig, InlineConfig>(config, {plugins: [plugin]})
+		const existing = config.resolve?.extensions ?? baseExtensions
+		return {
+			...merged,
+			resolve: {
+				...merged.resolve,
+				extensions: [...new Set([...extensions, ...existing])],
+			},
+		}
 	}

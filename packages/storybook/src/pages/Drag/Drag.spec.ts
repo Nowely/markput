@@ -9,6 +9,7 @@ import {focusAtEnd, focusAtStart, settle, verifyCaretPosition} from '../../share
 import {dispatchInsertText, dispatchPaste} from '../../shared/lib/inputEvents'
 import {defineMark, Mark} from '../../shared/lib/marks'
 import {composePage, mount, mountComponent, mountEcho} from '../../shared/lib/page'
+import {expectNoWindowErrors} from '../../shared/lib/windowErrors'
 import * as DragStories from './Drag.stories'
 
 const {Markdown, PlainTextDrag, MarkdownDrag, ReadOnlyDrag, TodoList} = composePage(DragStories)
@@ -969,11 +970,7 @@ describe('Feature: drag rows', () => {
 		 * simplification down to one observation fails exactly one of them.
 		 */
 		const restingGrip = async (containerStyle: Record<string, string>) => {
-			const errors: string[] = []
-			const onError = (event: ErrorEvent) => errors.push(event.message)
-			window.addEventListener('error', onError)
-
-			try {
+			await expectNoWindowErrors(async () => {
 				const {host} = await mountComponent({
 					options: [],
 					defaultValue: 'alpha\n\nbeta\n\ngamma\n\n',
@@ -994,10 +991,7 @@ describe('Feature: drag rows', () => {
 				// The reflow really moved the row; without this the drift assertion passes vacuously.
 				await expect.poll(() => row.getBoundingClientRect().top - topBefore).toBeGreaterThan(55)
 				await expect.poll(() => Math.abs(centerY(grip) - centerY(row))).toBeLessThan(2)
-				expect(errors).toEqual([])
-			} finally {
-				window.removeEventListener('error', onError)
-			}
+			})
 		}
 
 		it('keep the RESTING grip on its row when padding grows the container', async () => {

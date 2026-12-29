@@ -8,13 +8,21 @@ import {devPublicStaticDirs, resolveCacheDir, withFrameworkVite} from '../.story
 
 resolveCacheDir()
 
-const vuePackageDir = resolve(import.meta.dirname, '../../vue/markput') + sep
-const corePackageDir = resolve(import.meta.dirname, '../../core') + sep
+const vueSrcDir = resolve(import.meta.dirname, '../../vue/markput/src') + sep
+const vueIndex = resolve(import.meta.dirname, '../../vue/markput/index.ts')
+const coreSrcDir = resolve(import.meta.dirname, '../../core/src') + sep
+const coreIndex = resolve(import.meta.dirname, '../../core/index.ts')
 
 const shouldTrackDocgenHotUpdate = (file: string): boolean => {
 	if (file.endsWith('.vue')) return true
 	const resolved = resolve(file)
-	return resolved.startsWith(vuePackageDir) || resolved.startsWith(corePackageDir)
+	if (/\.(spec|bench)\.ts$/.test(resolved)) return false
+	return (
+		resolved === vueIndex ||
+		resolved === coreIndex ||
+		resolved.startsWith(vueSrcDir) ||
+		resolved.startsWith(coreSrcDir)
+	)
 }
 
 function scopeVueComponentMeta(option: PluginOption): PluginOption {
@@ -78,7 +86,7 @@ const vueViteFinal = (config: InlineConfig) => {
 }
 
 export default defineMain({
-	stories: ['../src/pages/**/*.stories.ts'],
+	stories: ['../src/pages/**/!(*.react).stories.ts'],
 	addons: ['@storybook/addon-docs'],
 	framework: {
 		name: '@storybook/vue3-vite',

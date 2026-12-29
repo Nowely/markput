@@ -14,7 +14,9 @@ import {composePage, renderStoryHtml} from '../shared/lib/page'
  * Updating with `-u` writes from whichever project runs first; run one project at a time when
  * a snapshot legitimately moves.
  */
-const storiesModules = import.meta.glob(['./**/*.stories.ts', '!./**/*.vue.stories.ts'], {eager: true})
+const storiesModules = import.meta.glob(['./**/*.stories.ts', '!./**/*.vue.stories.ts', '!./**/*.react.stories.ts'], {
+	eager: true,
+})
 
 const storiesByCategory = new Map<string, Record<string, StoryComponent>>()
 

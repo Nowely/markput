@@ -3,6 +3,8 @@ import {addons, ensureChannel} from 'storybook/preview-api'
 import {describe, expect, it} from 'vite-plus/test'
 import {render} from 'vitest-browser-react'
 
+import {expectNoWindowErrors} from './windowErrors'
+
 const UPDATE_STORY_ARGS = 'updateStoryArgs'
 
 const getFirstChildDisplay = (root: Element): string | undefined =>
@@ -29,6 +31,7 @@ const createStory = (parameters: Record<string, unknown>, initialGlobals: Record
 		{initialGlobals}
 	)
 
+// Mutates Storybook's shared Story.globals reference read by initializeContext on rerender.
 const setShowPlainValue = (story: {globals: Record<string, unknown>}, value?: string) => {
 	if (value === undefined) {
 		delete story.globals.showPlainValue
@@ -57,29 +60,39 @@ describe('withPlainValue (React)', () => {
 		expect(container.querySelector('.pvp-divider')).toBeNull()
 		expect(container.querySelector('.pvp-container')?.classList.contains('pvp-right')).toBe(true)
 
+		container.querySelector('button')?.click()
+		await expect.poll(() => container.querySelector('output')?.textContent).toBe('updated')
+		expect(container.querySelector('.pvp-pre')?.textContent).toBe('updated')
+
 		setShowPlainValue(Story, 'bottom')
 		await rerender(<Story />)
 
 		expect(container.querySelector('.pvp-divider')).not.toBeNull()
 		expect(container.querySelector('.pvp-container')?.classList.contains('pvp-bottom')).toBe(true)
+		expect(container.querySelector('output')?.textContent).toBe('updated')
+		expect(container.querySelector('.pvp-pre')?.textContent).toBe('updated')
 
 		setShowPlainValue(Story, 'hide')
 		await rerender(<Story />)
 
 		expect(container.querySelector('.pvp-container')).toBeNull()
-		expect(container.querySelector('output')?.textContent).toBe('initial')
+		expect(container.querySelector('output')?.textContent).toBe('updated')
 
 		setShowPlainValue(Story, 'right')
 		await rerender(<Story />)
 
 		expect(getFirstChildDisplay(container)).toBe('flex')
 		expect(container.querySelector('.pvp-container')?.classList.contains('pvp-right')).toBe(true)
+		expect(container.querySelector('output')?.textContent).toBe('updated')
+		expect(container.querySelector('.pvp-pre')?.textContent).toBe('updated')
 
 		setShowPlainValue(Story, undefined)
 		await rerender(<Story />)
 
 		expect(container.querySelector('.pvp-divider')).not.toBeNull()
 		expect(container.querySelector('.pvp-container')?.classList.contains('pvp-bottom')).toBe(true)
+		expect(container.querySelector('output')?.textContent).toBe('updated')
+		expect(container.querySelector('.pvp-pre')?.textContent).toBe('updated')
 	})
 
 	it('updates value synchronously when editing while hidden', async () => {
@@ -110,11 +123,7 @@ describe('withPlainValue (React)', () => {
 	})
 
 	it('collapses right layout to bottom when narrower than 600px and re-attaches ResizeObserver after hide', async () => {
-		const errors: string[] = []
-		const onError = (event: ErrorEvent) => errors.push(event.message)
-		window.addEventListener('error', onError)
-
-		try {
+		await expectNoWindowErrors(async () => {
 			const Story = createStory({plainValue: 'right'}, {showPlainValue: 'right'})
 			const {container, rerender} = await render(<Story />)
 			container.style.width = '400px'
@@ -136,9 +145,6 @@ describe('withPlainValue (React)', () => {
 			container.style.width = '400px'
 			await expect.poll(() => container.querySelector('.pvp-divider')).not.toBeNull()
 			expect(container.querySelector('.pvp-container')?.classList.contains('pvp-bottom')).toBe(true)
-			expect(errors).toEqual([])
-		} finally {
-			window.removeEventListener('error', onError)
-		}
+		})
 	})
 })

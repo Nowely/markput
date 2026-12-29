@@ -1,6 +1,6 @@
 import {composeStory} from '@storybook/react-vite'
 import {afterEach, describe, expect, it} from 'vite-plus/test'
-import {render} from 'vitest-browser-react'
+import {cleanup, render} from 'vitest-browser-react'
 
 import {withStyle} from './withStyle.react'
 
@@ -25,7 +25,8 @@ const createStyledStory = (href: string) =>
 	)
 
 describe('withStyle (React)', () => {
-	afterEach(() => {
+	afterEach(async () => {
+		await cleanup()
 		for (const href of createdHrefs.splice(0)) {
 			for (const el of document.head.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')) {
 				if (el.href === href) el.remove()
@@ -88,5 +89,29 @@ describe('withStyle (React)', () => {
 		expect(recreatedLink?.disabled).toBe(false)
 
 		await second.unmount()
+	})
+
+	it('disables the recreated stylesheet link when the earlier mount unmounts last', async () => {
+		const href = uniqueHref('detached-active')
+		const Story = createStyledStory(href)
+
+		const first = await render(<Story />)
+		const initialLink = findLink(href)
+		expect(initialLink?.isConnected).toBe(true)
+
+		initialLink?.remove()
+		expect(findLink(href)).toBeUndefined()
+
+		const second = await render(<Story />)
+		const recreatedLink = findLink(href)
+		expect(recreatedLink).toBeDefined()
+		expect(recreatedLink).not.toBe(initialLink)
+		expect(recreatedLink?.disabled).toBe(false)
+
+		await second.unmount()
+		expect(recreatedLink?.disabled).toBe(false)
+
+		await first.unmount()
+		expect(recreatedLink?.disabled).toBe(true)
 	})
 })
