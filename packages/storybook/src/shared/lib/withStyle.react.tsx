@@ -1,34 +1,46 @@
+import type {Decorator} from '@storybook/react-vite'
 import {useInsertionEffect} from 'react'
 import type {ComponentType} from 'react'
 
-const ensureStyleLink = (id: string) => {
-	let el = document.getElementById(id)
-	let link = el instanceof HTMLLinkElement ? el : null
+const styleLinks = new Map<string, HTMLLinkElement>()
+const activeCounts = new Map<string, number>()
 
-	if (!link) {
+const ensureStyleLink = (href: string) => {
+	let link = styleLinks.get(href)
+
+	if (!link?.isConnected) {
 		link = document.createElement('link')
-		link.id = id
 		link.rel = 'stylesheet'
-		// Load from Vite public root so it works in Storybook and Vitest browser runs.
-		link.href = new URL(`/${id}`, window.location.origin).href
+		link.href = href
 		link.disabled = true
 		document.head.append(link)
+		styleLinks.set(href, link)
 	}
 
 	return link
 }
 
-export const withStyle = (id: string) => (Story: ComponentType) => {
-	useStyleInsertion(id)
+function StyleHost({href, Story}: {href: string; Story: ComponentType}) {
+	useInsertionEffect((): (() => void) => {
+		const link = ensureStyleLink(href)
+		const count = (activeCounts.get(href) ?? 0) + 1
+		activeCounts.set(href, count)
+		link.disabled = false
+
+		return () => {
+			const next = (activeCounts.get(href) ?? 1) - 1
+			if (next <= 0) {
+				activeCounts.delete(href)
+				link.disabled = true
+			} else {
+				activeCounts.set(href, next)
+			}
+		}
+	}, [href])
+
 	return <Story />
 }
 
-const useStyleInsertion = (id: string) =>
-	useInsertionEffect((): (() => void) => {
-		const link = ensureStyleLink(id)
-
-		link.disabled = false
-		return () => {
-			link.disabled = true
-		}
-	}, [id])
+export const withStyle =
+	(href: string): Decorator =>
+	Story => <StyleHost href={href} Story={Story} />

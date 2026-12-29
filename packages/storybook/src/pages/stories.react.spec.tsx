@@ -1,8 +1,34 @@
 import {composeStories} from '@storybook/react-vite'
-import {describe, expect, it} from 'vite-plus/test'
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vite-plus/test'
 import {render} from 'vitest-browser-react'
 
 import {snapshotHtml} from '../shared/lib/htmlSnapshot'
+
+const originalFetch = globalThis.fetch.bind(globalThis)
+
+beforeEach(() => {
+	vi.stubGlobal('fetch', (input: RequestInfo | URL, init?: RequestInit) => {
+		const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+		if (url.startsWith('https://api.github.com/')) {
+			const signal = init?.signal ?? (input instanceof Request ? input.signal : undefined)
+			if (signal?.aborted) {
+				return Promise.reject(
+					signal.reason instanceof Error
+						? signal.reason
+						: new DOMException('The operation was aborted.', 'AbortError')
+				)
+			}
+			return Promise.resolve(
+				new Response(JSON.stringify({}), {status: 200, headers: {'Content-Type': 'application/json'}})
+			)
+		}
+		return originalFetch(input, init)
+	})
+})
+
+afterEach(() => {
+	vi.unstubAllGlobals()
+})
 
 /** The React-only pages. Everything both frameworks have is swept by the shared `stories.spec.ts`. */
 

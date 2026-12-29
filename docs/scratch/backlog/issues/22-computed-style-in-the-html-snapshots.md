@@ -23,12 +23,11 @@ Four constraints, all verified:
   (`pages/stories.spec.ts:8-10`); raw `getComputedStyle` is hundreds of properties with
   px-rounding and UA differences, and each one becomes a cross-framework failure over something
   no user can see.
-- **The string signature is pinned.** `pages/htmlSnapshot.spec.ts` asserts `snapshotHtml` over
+- **The string signature is pinned.** `shared/lib/htmlSnapshot.spec.ts` asserts `snapshotHtml` over
   four string inputs. They move, or the function splits into capture and format.
 
-Step 0, before any baseline is written: check that `packages/storybook/public/rsuite.min.css` is
-served during browser tests at all. The vitest projects are declared in the repo-root
-`vite.config.ts` with no `root` or `publicDir`, so it may not be — and a baseline captured
-without it would pin unstyled values on the very pages this change is for.
+Step 0, before any baseline is written: `public/rsuite.min.css` was replaced by
+`rsuite/dist/rsuite.min.css?url` in `Rsuite.react.stories.tsx`, so Vite now bundles/serves it in
+browser tests too — still double-check that the stylesheet has loaded when capturing baselines.
 
 Snapshots move here, so the diff gets explained, not regenerated.

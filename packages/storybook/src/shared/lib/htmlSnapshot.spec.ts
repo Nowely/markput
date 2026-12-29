@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vite-plus/test'
 
-import {snapshotHtml} from '../shared/lib/htmlSnapshot'
+import {snapshotHtml} from './htmlSnapshot'
 
 describe('snapshotHtml', () => {
 	it('formats nested html, strips unstable attributes and drops framework comments', () => {

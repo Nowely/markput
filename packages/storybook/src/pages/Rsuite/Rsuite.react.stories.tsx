@@ -10,11 +10,13 @@ import {MarkedInput, useOverlay} from '@markput/react'
 import {MarkedInputStory} from '../../shared/lib/markedInput.react'
 import {withStyle} from '../../shared/lib/withStyle.react'
 
+import rsuiteCssUrl from 'rsuite/dist/rsuite.min.css?url'
+
 export default {
 	title: 'Styled/Rsuite',
 	tags: ['react-only'],
 	component: MarkedInput,
-	decorators: [withStyle('rsuite.min.css')],
+	decorators: [withStyle(rsuiteCssUrl)],
 	/** A plain annotated field: this page never splits its value into rows (ADR-0011). */
 	args: {separator: null},
 } as Meta<typeof MarkedInput>

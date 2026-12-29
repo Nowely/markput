@@ -81,6 +81,7 @@ export default defineConfig({
 					include: [
 						'packages/storybook/src/pages/**/*.react.spec.tsx',
 						'packages/storybook/src/pages/**/*.spec.ts',
+						'packages/storybook/src/shared/lib/**/*.spec.ts',
 						'packages/storybook/src/shared/lib/**/*.react.spec.tsx',
 					],
 					exclude: ['**/node_modules/**', 'packages/storybook/src/**/*.vue.spec.*', BOUNDARY_SPEC],
