@@ -1,18 +1,9 @@
 import React from 'react'
 import {Select} from 'storybook/internal/components'
-import type {API_LeafEntry} from 'storybook/internal/types'
 import {addons, types, useStorybookApi} from 'storybook/manager-api'
 import {create} from 'storybook/theming'
 
-type FrameworkId = 'react' | 'vue'
-type FrameworkConfig = {id: FrameworkId; label: string; devPort: number}
-
-const FRAMEWORKS: readonly FrameworkConfig[] = [
-	{id: 'react', label: 'React', devPort: 6006},
-	{id: 'vue', label: 'Vue', devPort: 6007},
-]
-
-const FRAMEWORK_OPTIONS = FRAMEWORKS.map(f => ({value: f.id, title: f.label}))
+import {buildFrameworkUrl, FRAMEWORK_OPTIONS, FRAMEWORKS, type FrameworkId} from './frameworkUrl'
 
 const ADDON_ID = 'framework-switcher'
 const TOOL_ID = `${ADDON_ID}/tool`
@@ -36,21 +27,6 @@ export function registerManager(currentFrameworkId: FrameworkId): void {
 		theme: brandTheme(darkMedia.matches ? 'dark' : 'light'),
 	})
 
-	const getUrlForFramework = (target: FrameworkConfig, storyData?: API_LeafEntry): string => {
-		const skipStory = target.id === 'vue' && storyData?.tags.includes('react-only')
-		const path =
-			storyData && !skipStory ? `?path=/${storyData.type === 'docs' ? 'docs' : 'story'}/${storyData.id}` : ''
-
-		if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-			return `${window.location.protocol}//${window.location.hostname}:${target.devPort}/${path}`
-		}
-
-		// Replace the explicit currentFrameworkId (first match, i.e. the `markput-<fw>` prefix)
-		// instead of sniffing with `hostname.includes()` so Vercel branch names are not misread.
-		const hostname = window.location.hostname.replace(currentFrameworkId, target.id)
-		return `${window.location.protocol}//${hostname}/${path}`
-	}
-
 	function FrameworkSwitcherTool() {
 		const api = useStorybookApi()
 
@@ -61,7 +37,12 @@ export function registerManager(currentFrameworkId: FrameworkId): void {
 			onSelect: value => {
 				const target = FRAMEWORKS.find(f => f.id === value)
 				if (!target || target.id === currentFrameworkId) return
-				window.location.href = getUrlForFramework(target, api.getCurrentStoryData())
+				window.location.href = buildFrameworkUrl(
+					currentFrameworkId,
+					target,
+					window.location,
+					api.getCurrentStoryData()
+				)
 			},
 		})
 	}
