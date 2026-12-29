@@ -1,4 +1,4 @@
-import type {StoryContext} from '@storybook/react-vite'
+import {composeStory} from '@storybook/react-vite'
 import {afterEach, describe, expect, it} from 'vite-plus/test'
 import {render} from 'vitest-browser-react'
 
@@ -15,25 +15,29 @@ const uniqueHref = (id: string) => {
 const findLink = (href: string) =>
 	[...document.head.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].find(el => el.href === href)
 
-// `withStyle` ignores StoryContext.
-// oxlint-disable-next-line no-unsafe-type-assertion
-const dummyContext = {} as StoryContext
-
-afterEach(() => {
-	for (const href of createdHrefs.splice(0)) {
-		for (const el of document.head.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')) {
-			if (el.href === href) el.remove()
-		}
-	}
-})
+const createStyledStory = (href: string) =>
+	composeStory(
+		{
+			render: () => <div>Story</div>,
+			decorators: [withStyle(href)],
+		},
+		{}
+	)
 
 describe('withStyle (React)', () => {
+	afterEach(() => {
+		for (const href of createdHrefs.splice(0)) {
+			for (const el of document.head.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')) {
+				if (el.href === href) el.remove()
+			}
+		}
+	})
+
 	it('enables stylesheet on mount and disables it on unmount', async () => {
 		const href = uniqueHref('single')
-		const decorator = withStyle(href)
-		const Story = () => <div>Story</div>
+		const Story = createStyledStory(href)
 
-		const {unmount} = await render(decorator(Story, dummyContext))
+		const {unmount} = await render(<Story />)
 
 		const link = findLink(href)
 		expect(link).toBeDefined()
@@ -46,11 +50,10 @@ describe('withStyle (React)', () => {
 
 	it('keeps shared stylesheet enabled until the last mounted story unmounts', async () => {
 		const href = uniqueHref('shared')
-		const decorator = withStyle(href)
-		const Story = () => <div>Story</div>
+		const Story = createStyledStory(href)
 
-		const first = await render(decorator(Story, dummyContext))
-		const second = await render(decorator(Story, dummyContext))
+		const first = await render(<Story />)
+		const second = await render(<Story />)
 
 		const link = findLink(href)
 		expect(link?.disabled).toBe(false)
@@ -66,10 +69,9 @@ describe('withStyle (React)', () => {
 
 	it('recreates stylesheet link when the cached element was detached from head', async () => {
 		const href = uniqueHref('detached')
-		const decorator = withStyle(href)
-		const Story = () => <div>Story</div>
+		const Story = createStyledStory(href)
 
-		const first = await render(decorator(Story, dummyContext))
+		const first = await render(<Story />)
 		const initialLink = findLink(href)
 		expect(initialLink?.isConnected).toBe(true)
 
@@ -77,7 +79,7 @@ describe('withStyle (React)', () => {
 		initialLink?.remove()
 		expect(findLink(href)).toBeUndefined()
 
-		const second = await render(decorator(Story, dummyContext))
+		const second = await render(<Story />)
 		const recreatedLink = findLink(href)
 
 		expect(recreatedLink).toBeDefined()
