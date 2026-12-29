@@ -24,6 +24,7 @@ describe('Rsuite Overridden story', () => {
 
 				await expect.poll(() => host.textContent).toContain('typed')
 				expect(tagTexts()).toEqual(['tag', 'Enter'])
+				await expect.poll(() => document.querySelector('.rs-popover')?.textContent).toContain('hellotyped')
 
 				await userEvent.keyboard('{Enter}')
 

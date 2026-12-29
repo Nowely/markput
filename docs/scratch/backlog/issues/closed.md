@@ -126,8 +126,10 @@ parseRows('@[x]\n\nplain', '\n\n')
   `getProjectRoot()`).
 
   Added `scopeVueComponentMeta` to narrow `transform` to `.vue` files and `handleHotUpdate` to
-  `.vue` plus `@markput/{vue,core}` files (preventing `vue-component-meta` from forcing full iframe
-  reloads on Storybook `.ts`/`.vue.ts` edits or emitting `__docgenInfo` for non-component exports).
+  `.vue` plus `@markput/{vue,core}` `src/` and `index.ts` (excluding `*.spec.ts`, `*.bench.ts`,
+  and `__testing__/` — preventing `vue-component-meta` from forcing full iframe reloads on
+  Storybook `.ts`/`.vue.ts` or test-helper edits or emitting `__docgenInfo` for non-component
+  exports).
   Measured drops: `281 → 14` transforms, `build:vue` `22.96s → 17.48s` (`17.18s → 11.09s` Vite
   preview), `stories.vue-*.js` `3.46 MB → 439 kB` (`146 → 13` `__docgenInfo` entries),
   `Notion.stories-*.js` `515 kB → 36.4 kB`. Verified `MarkedInput.__docgenInfo` remains intact.
@@ -156,9 +158,13 @@ parseRows('@[x]\n\nplain', '\n\n')
   change.
 
 - **Issue 22 — "Computed style in the HTML snapshots."** DONE. Kept `snapshotHtml(html)` intact
-  and added `waitForStylesheets()` + `snapshotDom(container)` in `shared/lib/htmlSnapshot.ts`,
-  recording allowlisted computed styles in a deduplicated `<style>` block keyed by structural
-  `:nth-child()` selectors. Updated `page.{react,vue}` `renderStoryHtml`, `stories.spec.ts`,
-  `stories.react.spec.tsx`, and `Tabs.vue.ts` comment. Generated shared snapshots from React and
-  verified all 33/33 shared stories pass identically on Vue without `-u`; confirmed `Ant`,
-  `Material`, and `Rsuite` snapshots capture real library styles (including `rsuite.min.css`).
+  and added `waitForStylesheets()`, `captureStorySnapshot()` (clearing lingering `:hover` state
+  via a temporary 1×1 fixed shield before waiting for stylesheets), and `snapshotDom(container)`
+  in `shared/lib/htmlSnapshot.ts`, freezing CSS transitions/animations during capture, filtering
+  per-tag UA defaults via an isolated Standards Mode `<iframe>`, and recording allowlisted
+  computed styles in a deduplicated `<style>` block keyed by structural `:nth-child()` selectors.
+  Pinned `deviceScaleFactor: 1` in `vite.config.ts`. Updated `page.{react,vue}` `renderStoryHtml`,
+  `stories.spec.ts`, `stories.react.spec.tsx`, `Notion.spec.ts`, and `Tabs.vue.ts` comment.
+  Generated shared snapshots from React and verified all 33/33 shared stories pass identically on
+  Vue without `-u`; confirmed `Ant`, `Material`, and `Rsuite` snapshots capture real library styles
+  (including `rsuite.min.css`).

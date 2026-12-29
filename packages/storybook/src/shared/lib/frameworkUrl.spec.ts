@@ -22,6 +22,9 @@ describe('buildFrameworkUrl', () => {
 			)
 		).toBe('http://[::1]:6007/?path=/story/a--b')
 		expect(
+			buildFrameworkUrl('react', vue, {protocol: 'http:', hostname: '[::1]'}, {id: 'a--b', type: 'story'})
+		).toBe('http://[::1]:6007/?path=/story/a--b')
+		expect(
 			buildFrameworkUrl(
 				'react',
 				vue,
@@ -29,9 +32,17 @@ describe('buildFrameworkUrl', () => {
 				{id: 'a--b', type: 'story'}
 			)
 		).toBe('http://192.168.1.50:6007/?path=/story/a--b')
+		expect(
+			buildFrameworkUrl(
+				'react',
+				vue,
+				{protocol: 'http:', hostname: '192.168.1.50', port: '8080'},
+				{id: 'a--b', type: 'story'}
+			)
+		).toBe('https://markput-vue.vercel.app/?path=/story/a--b')
 	})
 
-	it('preserves docs vs story viewMode and ignores non-leaf or empty ids', () => {
+	it('preserves docs vs story viewMode, encodes ids, and ignores non-leaf or empty ids', () => {
 		expect(
 			buildFrameworkUrl(
 				'react',
@@ -48,11 +59,20 @@ describe('buildFrameworkUrl', () => {
 				{id: 'markput-drag--markdown', type: 'story', tags: undefined}
 			)
 		).toBe('https://markput-vue.vercel.app/?path=/story/markput-drag--markdown')
+		expect(
+			buildFrameworkUrl(
+				'react',
+				vue,
+				{protocol: 'https:', hostname: 'markput-react.vercel.app'},
+				{id: 'a&b?c', type: 'story'}
+			)
+		).toBe('https://markput-vue.vercel.app/?path=/story/a%26b%3Fc')
 		for (const invalid of [
 			{id: 'markput', type: 'root'},
 			{id: 'markput-drag', type: 'component'},
 			{id: 'markput-group', type: 'group'},
 			{id: '', type: 'story'},
+			{id: '   ', type: 'story'},
 		]) {
 			expect(
 				buildFrameworkUrl('react', vue, {protocol: 'https:', hostname: 'markput-react.vercel.app'}, invalid)
@@ -109,29 +129,17 @@ describe('buildFrameworkUrl', () => {
 				hostname: 'markput-vue-git-fix-react-nowely.vercel.app',
 			})
 		).toBe('https://markput-react-git-fix-react-nowely.vercel.app/')
-		expect(
-			buildFrameworkUrl(
-				'react',
-				vue,
-				{protocol: 'https:', hostname: 'reactive.example.com'},
-				{id: 'a--b', type: 'story'}
+		for (const hostname of [
+			'reactive.example.com',
+			'storybook.markput.dev',
+			'markput-react-abc123def-nowely.vercel.app',
+			'markput-react-git-foo.example.com',
+			'markput-react-git-foo.vercel.app.evil.com',
+			'markput-react-git-.vercel.app',
+		]) {
+			expect(buildFrameworkUrl('react', vue, {protocol: 'https:', hostname}, {id: 'a--b', type: 'story'})).toBe(
+				'https://markput-vue.vercel.app/?path=/story/a--b'
 			)
-		).toBe('https://markput-vue.vercel.app/?path=/story/a--b')
-		expect(
-			buildFrameworkUrl(
-				'react',
-				vue,
-				{protocol: 'https:', hostname: 'storybook.markput.dev'},
-				{id: 'a--b', type: 'story'}
-			)
-		).toBe('https://markput-vue.vercel.app/?path=/story/a--b')
-		expect(
-			buildFrameworkUrl(
-				'react',
-				vue,
-				{protocol: 'https:', hostname: 'markput-react-abc123def-nowely.vercel.app'},
-				{id: 'a--b', type: 'story'}
-			)
-		).toBe('https://markput-vue.vercel.app/?path=/story/a--b')
+		}
 	})
 })

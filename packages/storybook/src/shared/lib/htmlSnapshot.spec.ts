@@ -55,28 +55,52 @@ describe('waitForStylesheets', () => {
 		for (const el of added.splice(0)) el.remove()
 	})
 
-	it('resolves immediately for a link without href and does not hang on a failed link', async () => {
+	it('resolves immediately for a link without href, settles failed links without hanging, and re-checks reused links when href changes', async () => {
 		const emptyLink = document.createElement('link')
 		emptyLink.rel = 'stylesheet'
 		document.head.append(emptyLink)
 		added.push(emptyLink)
 
-		await expect(waitForStylesheets(200)).resolves.toBeUndefined()
+		const emptyStart = performance.now()
+		await expect(waitForStylesheets(2000)).resolves.toBeUndefined()
+		expect(performance.now() - emptyStart).toBeLessThan(500)
 
-		const brokenLink = document.createElement('link')
-		brokenLink.rel = 'stylesheet'
-		brokenLink.href = 'data:text/css,/invalid-not-loaded'
-		// Force an already-errored state (`sheet === null` after error event fired).
-		const errored = new Promise<void>(resolve => {
-			brokenLink.addEventListener('error', () => resolve(), {once: true})
-			brokenLink.addEventListener('load', () => resolve(), {once: true})
+		const stalledLink = document.createElement('link')
+		stalledLink.rel = 'stylesheet'
+		stalledLink.href = 'data:text/css,/*a*/'
+		await new Promise<void>(resolve => {
+			stalledLink.addEventListener('load', () => resolve(), {once: true})
+			document.head.append(stalledLink)
+			added.push(stalledLink)
 		})
-		document.head.append(brokenLink)
-		added.push(brokenLink)
-		await errored
+		// Simulate an unloaded stylesheet with no browser event in flight.
+		Object.defineProperty(stalledLink, 'sheet', {configurable: true, value: null})
 
-		await expect(waitForStylesheets(200)).resolves.toBeUndefined()
-		await expect(waitForStylesheets(200)).resolves.toBeUndefined()
+		const firstStart = performance.now()
+		await expect(waitForStylesheets(50)).resolves.toBeUndefined()
+		expect(performance.now() - firstStart).toBeGreaterThanOrEqual(40)
+
+		const secondStart = performance.now()
+		await expect(waitForStylesheets(2000)).resolves.toBeUndefined()
+		expect(performance.now() - secondStart).toBeLessThan(500)
+
+		await new Promise<void>(resolve => {
+			stalledLink.addEventListener('load', () => resolve(), {once: true})
+			stalledLink.href = 'data:text/css,/*b*/'
+		})
+
+		let resolved = false
+		const waitPromise = waitForStylesheets(2000).then(() => {
+			resolved = true
+			return undefined
+		})
+		await new Promise(resolve => setTimeout(resolve, 20))
+		expect(resolved).toBe(false)
+
+		const thirdStart = performance.now()
+		stalledLink.dispatchEvent(new Event('load'))
+		await expect(waitPromise).resolves.toBeUndefined()
+		expect(performance.now() - thirdStart).toBeLessThan(500)
 	})
 })
 
@@ -213,13 +237,34 @@ describe('snapshotDom', () => {
 		`)
 	})
 
-	it('handles detached elements without emitting empty shorthand declarations', () => {
+	it('handles detached elements without emitting empty or spurious declarations', () => {
 		const root = document.createElement('div')
-		root.innerHTML = '<div>detached</div>'
+		root.innerHTML = '<div>detached</div><button type="button">detached</button>'
 
-		const out = snapshotDom(root)
-		expect(out).not.toContain('padding: ;')
-		expect(out).not.toContain('border-radius: ;')
+		expect(snapshotDom(root)).toBe('<div>detached</div>\n<button type="button">detached</button>')
+	})
+
+	it('preserves calc() values in border-radius without splitting on internal spaces', () => {
+		const root = mountHtml('<div style="border-radius: calc(50% - 2px);">box</div>')
+
+		expect(snapshotDom(root)).toMatchInlineSnapshot(`
+			"<div>box</div>
+			<style>
+			div {
+			  border-radius: calc(50% - 2px);
+			}
+			</style>"
+		`)
+	})
+
+	it('re-initializes the isolated UA baseline iframe after it is removed from the document', () => {
+		const first = mountHtml('<div>warm</div>')
+		expect(snapshotDom(first)).toBe('<div>warm</div>')
+
+		document.querySelector('iframe[aria-hidden="true"]')?.remove()
+
+		const second = mountHtml('<select><option>a</option></select>')
+		expect(snapshotDom(second)).toBe('<select>\n  <option>a</option>\n</select>')
 	})
 
 	it('snaps an active CSS transition to its target value', () => {

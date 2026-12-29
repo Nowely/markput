@@ -29,6 +29,23 @@ export function registerManager(currentFrameworkId: FrameworkId): void {
 
 	const currentFramework = FRAMEWORKS.find(f => f.id === currentFrameworkId) ?? FRAMEWORKS[0]
 
+	const CheckIcon = () =>
+		React.createElement(
+			'svg',
+			{
+				width: 14,
+				height: 14,
+				viewBox: '0 0 14 14',
+				fill: 'none',
+				stroke: 'currentColor',
+				strokeWidth: 1.75,
+				strokeLinecap: 'round',
+				strokeLinejoin: 'round',
+				'aria-hidden': true,
+			},
+			React.createElement('path', {d: 'M3 7.5 5.5 10 11 4'})
+		)
+
 	function FrameworkSwitcherTool() {
 		const api = useStorybookApi()
 
@@ -48,6 +65,7 @@ export function registerManager(currentFrameworkId: FrameworkId): void {
 								React.createElement(
 									ActionList.Action,
 									{ariaLabel: false, onClick: onHide, 'aria-current': 'page'},
+									React.createElement(ActionList.Icon, null, React.createElement(CheckIcon)),
 									React.createElement(ActionList.Text, null, framework.label)
 								)
 							)
@@ -63,7 +81,16 @@ export function registerManager(currentFrameworkId: FrameworkId): void {
 							{key: framework.id},
 							React.createElement(
 								ActionList.Link,
-								{ariaLabel: false, href, onClick: onHide},
+								{
+									ariaLabel: false,
+									href,
+									onClick: onHide,
+									onAuxClick: (event: React.MouseEvent<HTMLElement>) => {
+										if (event.button === 1) onHide()
+									},
+								},
+								// Leading icon slot avoids Storybook 11's 8px first-child padding mismatch between <a> and <button>.
+								React.createElement(ActionList.Icon, null),
 								React.createElement(ActionList.Text, null, framework.label)
 							)
 						)

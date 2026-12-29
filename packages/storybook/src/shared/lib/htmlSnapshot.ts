@@ -35,8 +35,9 @@ interface TagBaseline {
 	overflowY: string
 }
 
-const settledLinks = new WeakSet<HTMLLinkElement>()
+const settledLinks = new WeakMap<HTMLLinkElement, string>()
 
+let uaIframe: HTMLIFrameElement | undefined
 let uaDocument: Document | undefined
 let uaBodyBaseline: Record<(typeof INHERITED_PROPERTIES)[number], string> | undefined
 const uaTagCache = new Map<string, TagBaseline>()
@@ -48,20 +49,22 @@ export function snapshotHtml(html: string): string {
 }
 
 export async function waitForStylesheets(timeoutMs = 5000): Promise<void> {
-	const pending = [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].filter(
-		link => !link.disabled && Boolean(link.getAttribute('href')) && link.sheet === null && !settledLinks.has(link)
-	)
+	const pending = [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].flatMap(link => {
+		const href = link.getAttribute('href')
+		if (link.disabled || !href || link.sheet !== null || settledLinks.get(link) === href) return []
+		return [{link, href}]
+	})
 	if (pending.length === 0) return
 
 	await Promise.all(
 		pending.map(
-			link =>
+			({link, href}) =>
 				new Promise<void>(resolve => {
 					const done = () => {
 						clearTimeout(timer)
 						link.removeEventListener('load', done)
 						link.removeEventListener('error', done)
-						settledLinks.add(link)
+						settledLinks.set(link, href)
 						resolve()
 					}
 					const timer = setTimeout(done, timeoutMs)
@@ -97,7 +100,7 @@ export function snapshotDom(container: Element): string {
 
 	try {
 		const clone = container.cloneNode(true)
-		const html = clone instanceof Element ? formatRoot(clone) : snapshotHtml(container.innerHTML)
+		const html = clone instanceof Element ? formatRoot(clone) : ''
 		const rulesByDeclarations = new Map<string, string[]>()
 
 		const walk = (parent: Element, parentStyle: CSSStyleDeclaration, parentSelector: string) => {
@@ -109,16 +112,18 @@ export function snapshotDom(container: Element): string {
 				const style = getComputedStyle(el)
 				const segment = children.length === 1 ? el.localName : `${el.localName}:nth-child(${i + 1})`
 				const selector = parentSelector ? `${parentSelector} > ${segment}` : segment
-				const {tag, body} = getUaBaseline(el)
-				const declarations = collectDeclarations(style, parentStyle, tag, body)
+				if (el.isConnected) {
+					const {tag, body} = getUaBaseline(el)
+					const declarations = collectDeclarations(style, parentStyle, tag, body)
 
-				if (declarations.length > 0) {
-					const block = declarations.map(line => `  ${line}`).join('\n')
-					const selectors = rulesByDeclarations.get(block)
-					if (selectors) {
-						selectors.push(selector)
-					} else {
-						rulesByDeclarations.set(block, [selector])
+					if (declarations.length > 0) {
+						const block = declarations.map(line => `  ${line}`).join('\n')
+						const selectors = rulesByDeclarations.get(block)
+						if (selectors) {
+							selectors.push(selector)
+						} else {
+							rulesByDeclarations.set(block, [selector])
+						}
 					}
 				}
 
@@ -146,36 +151,57 @@ function getUaBaseline(el: Element): {
 	tag: TagBaseline
 	body: Record<(typeof INHERITED_PROPERTIES)[number], string>
 } {
-	if (!uaDocument || !uaBodyBaseline) {
+	if (!uaIframe?.isConnected || !uaDocument?.defaultView || !uaBodyBaseline) {
+		uaIframe?.remove()
+		uaIframe = undefined
+		uaDocument = undefined
+		uaBodyBaseline = undefined
+		uaTagCache.clear()
+
 		const iframe = document.createElement('iframe')
-		iframe.src = 'about:blank'
 		iframe.setAttribute('aria-hidden', 'true')
 		iframe.style.cssText = 'position:fixed;left:-9999px;top:0;width:0;height:0;border:0;visibility:hidden;'
 		document.body.append(iframe)
 
-		const doc = iframe.contentDocument
-		if (!doc) {
+		try {
+			const doc = iframe.contentDocument
+			const win = doc?.defaultView
+			if (!doc || !win) {
+				throw new Error('Could not initialize isolated UA baseline iframe')
+			}
+			// Initialize Standards Mode to match Storybook and Vitest instead of about:blank Quirks Mode.
+			doc.open()
+			doc.write('<!DOCTYPE html>')
+			doc.close()
+			uaIframe = iframe
+			uaDocument = doc
+			uaBodyBaseline = readInherited(win.getComputedStyle(doc.body))
+		} catch (error) {
 			iframe.remove()
-			throw new Error('Could not initialize isolated UA baseline iframe')
+			throw error
 		}
-		uaDocument = doc
-		uaBodyBaseline = readInherited(getComputedStyle(doc.body))
 	}
 
-	const inputType = el.localName === 'input' ? (el.getAttribute('type') ?? 'text').toLowerCase() : ''
-	const key = inputType ? `input:${inputType}` : el.localName
+	const isSvg = el.namespaceURI === 'http://www.w3.org/2000/svg'
+	const rawType = !isSvg && el.localName === 'input' ? el.getAttribute('type') : null
+	const inputType = !isSvg && el.localName === 'input' ? (rawType ? rawType.toLowerCase() : 'text') : ''
+	const key = isSvg ? `svg:${el.localName}` : inputType ? `input:${inputType}` : el.localName
 	const cached = uaTagCache.get(key)
 	if (cached) return {tag: cached, body: uaBodyBaseline}
 
-	const probe =
-		el.namespaceURI === 'http://www.w3.org/2000/svg'
-			? uaDocument.createElementNS('http://www.w3.org/2000/svg', el.localName)
-			: uaDocument.createElement(el.localName)
+	const probe = isSvg
+		? uaDocument.createElementNS('http://www.w3.org/2000/svg', el.localName)
+		: uaDocument.createElement(el.localName)
 	if (inputType) {
 		probe.setAttribute('type', inputType)
 	}
 	uaDocument.body.append(probe)
-	const baseline = readTagBaseline(getComputedStyle(probe))
+	const win = uaDocument.defaultView
+	if (!win) {
+		probe.remove()
+		throw new Error('Isolated UA baseline iframe window disappeared')
+	}
+	const baseline = readTagBaseline(win.getComputedStyle(probe))
 	probe.remove()
 
 	uaTagCache.set(key, baseline)
@@ -234,6 +260,23 @@ function collapseFourValues(top: string, right: string, bottom: string, left: st
 	return `${top} ${right} ${bottom} ${left}`
 }
 
+function splitCssTokens(value: string): string[] {
+	const tokens: string[] = []
+	let depth = 0
+	let start = 0
+	for (let i = 0; i < value.length; i++) {
+		const ch = value[i]
+		if (ch === '(') depth++
+		else if (ch === ')') depth = Math.max(0, depth - 1)
+		else if (ch === ' ' && depth === 0) {
+			if (i > start) tokens.push(value.slice(start, i))
+			start = i + 1
+		}
+	}
+	if (start < value.length) tokens.push(value.slice(start))
+	return tokens
+}
+
 function collapseBorderRadius(style: CSSStyleDeclaration): string {
 	const corners = [
 		style.borderTopLeftRadius,
@@ -242,22 +285,20 @@ function collapseBorderRadius(style: CSSStyleDeclaration): string {
 		style.borderBottomLeftRadius,
 	]
 	if (corners.every(value => !value)) return ''
-	if (corners.some(value => value.includes(' '))) {
-		const split = corners.map(value => {
-			const [horizontal, vertical = horizontal] = value.split(' ')
-			return {horizontal, vertical}
-		})
-		const h = collapseFourValues(split[0].horizontal, split[1].horizontal, split[2].horizontal, split[3].horizontal)
-		const v = collapseFourValues(split[0].vertical, split[1].vertical, split[2].vertical, split[3].vertical)
+	const pairs = corners.map(value => {
+		const [horizontal = '', vertical = horizontal] = splitCssTokens(value)
+		return {horizontal, vertical}
+	})
+	if (pairs.some(pair => pair.horizontal !== pair.vertical)) {
+		const h = collapseFourValues(pairs[0].horizontal, pairs[1].horizontal, pairs[2].horizontal, pairs[3].horizontal)
+		const v = collapseFourValues(pairs[0].vertical, pairs[1].vertical, pairs[2].vertical, pairs[3].vertical)
 		return `${h} / ${v}`
 	}
-	return collapseFourValues(corners[0], corners[1], corners[2], corners[3])
+	return collapseFourValues(pairs[0].horizontal, pairs[1].horizontal, pairs[2].horizontal, pairs[3].horizontal)
 }
 
 function normalizeAlignment(value: string): string {
-	if (value === 'flow-start') return 'flex-start'
-	if (value === 'flow-end') return 'flex-end'
-	return value
+	return value.replace(/\bflow-(start|end)\b/g, 'flex-$1')
 }
 
 function collectDeclarations(
@@ -307,7 +348,7 @@ function collectDeclarations(
 	}
 
 	const bg = style.backgroundColor
-	if (bg && bg !== uaTag.backgroundColor && bg !== 'transparent') {
+	if (bg && bg !== uaTag.backgroundColor) {
 		declarations.push(`background-color: ${bg};`)
 	}
 

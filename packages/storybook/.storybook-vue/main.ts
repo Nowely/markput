@@ -16,7 +16,7 @@ const coreIndex = resolve(import.meta.dirname, '../../core/index.ts')
 const shouldTrackDocgenHotUpdate = (file: string): boolean => {
 	if (file.endsWith('.vue')) return true
 	const resolved = resolve(file)
-	if (/\.(spec|bench)\.ts$/.test(resolved)) return false
+	if (/\.(spec|bench)\.ts$/.test(resolved) || resolved.includes(`${sep}__testing__${sep}`)) return false
 	return (
 		resolved === vueIndex ||
 		resolved === coreIndex ||

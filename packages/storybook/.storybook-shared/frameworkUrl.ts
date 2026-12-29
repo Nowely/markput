@@ -17,9 +17,12 @@ export function buildFrameworkUrl(
 	const skipStory =
 		target.id !== currentFrameworkId && Boolean(storyData?.tags?.includes(`${currentFrameworkId}-only`))
 	const isNavigable = Boolean(
-		storyData && storyData.id.length > 0 && (storyData.type === 'story' || storyData.type === 'docs') && !skipStory
+		storyData &&
+		storyData.id.trim().length > 0 &&
+		(storyData.type === 'story' || storyData.type === 'docs') &&
+		!skipStory
 	)
-	const path = isNavigable && storyData ? `?path=/${storyData.type}/${storyData.id}` : ''
+	const path = isNavigable && storyData ? `?path=/${storyData.type}/${encodeURIComponent(storyData.id)}` : ''
 
 	const current = FRAMEWORKS.find(f => f.id === currentFrameworkId)
 	if (
@@ -33,7 +36,7 @@ export function buildFrameworkUrl(
 
 	// Anchor hosted rewrites strictly to the paired Vercel project hostnames so branch names
 	// or unrelated domains containing `react`/`vue` are never corrupted.
-	const vercelPrefix = new RegExp(`^markput-${currentFrameworkId}(?=\\.vercel\\.app$|-git-)`)
+	const vercelPrefix = new RegExp(`^markput-${currentFrameworkId}(?=(?:-git-[^.]+)?\\.vercel\\.app$)`)
 	if (vercelPrefix.test(location.hostname)) {
 		return `${location.protocol}//${location.hostname.replace(vercelPrefix, `markput-${target.id}`)}/${path}`
 	}

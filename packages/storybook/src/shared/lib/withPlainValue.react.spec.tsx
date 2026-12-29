@@ -10,6 +10,12 @@ const UPDATE_STORY_ARGS = 'updateStoryArgs'
 const getFirstChildDisplay = (root: Element): string | undefined =>
 	root.firstElementChild instanceof HTMLElement ? root.firstElementChild.style.display : undefined
 
+const clickUpdate = (root: Element): void => {
+	const button = [...root.querySelectorAll('button')].find(el => el.textContent === 'Update')
+	expect(button).toBeInstanceOf(HTMLButtonElement)
+	button?.click()
+}
+
 const createStory = (parameters: Record<string, unknown>, initialGlobals: Record<string, unknown>) =>
 	composeStory(
 		{
@@ -60,7 +66,7 @@ describe('withPlainValue (React)', () => {
 		expect(container.querySelector('.pvp-divider')).toBeNull()
 		expect(container.querySelector('.pvp-container')?.classList.contains('pvp-right')).toBe(true)
 
-		container.querySelector('button')?.click()
+		clickUpdate(container)
 		await expect.poll(() => container.querySelector('output')?.textContent).toBe('updated')
 		expect(container.querySelector('.pvp-pre')?.textContent).toBe('updated')
 
@@ -108,7 +114,7 @@ describe('withPlainValue (React)', () => {
 
 			expect(container.querySelector('.pvp-container')).toBeNull()
 
-			container.querySelector('button')?.click()
+			clickUpdate(container)
 
 			await expect.poll(() => container.querySelector('output')?.textContent).toBe('updated')
 			expect(emitted).toContainEqual({storyId: Story.id, updatedArgs: {value: 'updated'}})
