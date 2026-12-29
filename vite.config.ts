@@ -284,8 +284,6 @@ export default defineConfig({
 					'**/*.spec.tsx',
 					'**/*.stories.ts',
 					'**/*.stories.tsx',
-					'**/*.stories.react.tsx',
-					'**/*.stories.vue.ts',
 					'**/*.fixtures.react.tsx',
 					'**/*.fixtures.vue.ts',
 					'**/*.bench.ts',

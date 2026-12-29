@@ -1,6 +1,8 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
     "jsx": "preserve",
     "jsxImportSource": "vue",
     "moduleSuffixes": [".vue", ""]
@@ -11,11 +13,19 @@
     "**/*.vue.spec.ts",
     "src/pages/**/*.spec.ts",
     "src/pages/**/*.stories.ts",
-    ".storybook/**/*.vue.ts",
-    ".storybook/preview.ts",
+    ".storybook-vue/**/*.ts",
+    ".storybook-shared/**/*.ts",
     "src/shared/lib/*.ts",
-    "vite.config.ts",
     "src/env.d.ts"
   ],
-  "exclude": ["node_modules", "dist-react", "dist-vue", "**/*.tsx", "**/*.react.ts"]
+  "exclude": [
+    "node_modules",
+    "dist-react",
+    "dist-vue",
+    ".storybook-react",
+    "**/*.tsx",
+    "**/*.react.ts",
+    "**/*.react.stories.ts",
+    "**/*.react.spec.ts"
+  ]
 }

@@ -1,4 +1,4 @@
-import type {Decorator} from '@storybook/react'
+import type {Decorator} from '@storybook/react-vite'
 import {useCallback, useEffect, useRef, useState} from 'react'
 import type {ComponentType} from 'react'
 import {useArgs, useGlobals} from 'storybook/preview-api'

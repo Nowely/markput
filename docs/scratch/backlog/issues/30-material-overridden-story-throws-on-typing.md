@@ -8,7 +8,7 @@ Typing into Material → Overridden leaves the text unchanged and raises
 upgrade.
 
 The story passes `MarkedInput` to MUI's `Input` as its `inputComponent` and reads the change as an
-event (`Material.stories.react.tsx:69`):
+event (`Material.react.stories.tsx`):
 
 ```tsx
 onChange={(e: ChangeEvent<HTMLInputElement>) => setValue(e.target.value)}

@@ -7,13 +7,13 @@ import {snapshotHtml} from '../shared/lib/htmlSnapshot'
 /** The React-only pages. Everything both frameworks have is swept by the shared `stories.spec.ts`. */
 
 // Automatically import all stories files
-const storiesModules = import.meta.glob('./**/*.stories.react.tsx', {eager: true})
+const storiesModules = import.meta.glob('./**/*.react.stories.tsx', {eager: true})
 
 // Group stories by category
 const storiesByCategory = new Map<string, Record<string, any>>()
 
 for (const [path, module] of Object.entries(storiesModules)) {
-	// Extract category from the path: ./Ant/Ant.stories.tsx -> Ant
+	// Extract category from the path: ./Ant/Ant.react.stories.tsx -> Ant
 	const match = path.match(/\.\/([^/]+)\//)
 	if (!match) continue
 
