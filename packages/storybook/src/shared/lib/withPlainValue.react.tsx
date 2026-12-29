@@ -4,7 +4,7 @@ import type {ComponentType} from 'react'
 import {useArgs} from 'storybook/preview-api'
 
 import {PlainValuePanel} from '../components/Text'
-import {NARROW_BREAKPOINT, narrowGlobal, narrowPosition, type PanelGlobalPosition} from './withPlainValue.shared'
+import {narrowGlobal, narrowPosition, observeNarrow, type PanelGlobalPosition} from './withPlainValue.shared'
 
 // ─── Proper React component that owns all local state ─────────────────────────
 // withPlainValue (a Storybook decorator) is NOT called as a React component —
@@ -45,11 +45,7 @@ function PanelContainer({Story, args, value: valueProp, position: positionProp, 
 		}
 		const el = wrapperRef.current
 		if (!el) return
-		const observer = new ResizeObserver(([entry]) => {
-			setIsNarrow(entry.contentRect.width < NARROW_BREAKPOINT)
-		})
-		observer.observe(el)
-		return () => observer.disconnect()
+		return observeNarrow(el, setIsNarrow)
 	}, [isHidden])
 
 	const handleChange = useCallback(

@@ -3,7 +3,7 @@ import {useArgs} from 'storybook/preview-api'
 import {defineComponent, h, reactive, ref, watch} from 'vue'
 
 import PlainValuePanel from '../components/Text/PlainValuePanel.vue'
-import {NARROW_BREAKPOINT, narrowGlobal, narrowPosition} from './withPlainValue.shared'
+import {narrowGlobal, narrowPosition, observeNarrow} from './withPlainValue.shared'
 
 // `VueRenderer['storyResult']`, not `VNode`: a decorated story may also be a component
 // options object, and the narrower annotation makes this decorator unassignable to `Decorator`,
@@ -58,11 +58,11 @@ export const withPlainValue = (story: () => VueRenderer['storyResult'], context:
 					isNarrow.value = false
 					return
 				}
-				const observer = new ResizeObserver(([entry]) => {
-					isNarrow.value = entry.contentRect.width < NARROW_BREAKPOINT
-				})
-				observer.observe(el)
-				onCleanup(() => observer.disconnect())
+				onCleanup(
+					observeNarrow(el, narrow => {
+						isNarrow.value = narrow
+					})
+				)
 			})
 
 			return () => {
