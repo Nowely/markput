@@ -81,8 +81,9 @@ export default defineConfig({
 					include: [
 						'packages/storybook/src/pages/**/*.react.spec.tsx',
 						'packages/storybook/src/pages/**/*.spec.ts',
+						'packages/storybook/src/shared/lib/**/*.react.spec.tsx',
 					],
-					exclude: ['**/node_modules/**', 'packages/storybook/src/pages/**/*.vue.spec.ts', BOUNDARY_SPEC],
+					exclude: ['**/node_modules/**', 'packages/storybook/src/**/*.vue.spec.*', BOUNDARY_SPEC],
 					browser: {
 						...browserBase,
 						instances: [{browser: 'chromium' as const}],
@@ -106,8 +107,9 @@ export default defineConfig({
 					include: [
 						'packages/storybook/src/pages/**/*.vue.spec.ts',
 						'packages/storybook/src/pages/**/*.spec.ts',
+						'packages/storybook/src/shared/lib/**/*.vue.spec.ts',
 					],
-					exclude: ['**/node_modules/**', BOUNDARY_SPEC],
+					exclude: ['**/node_modules/**', 'packages/storybook/src/**/*.react.spec.*', BOUNDARY_SPEC],
 					browser: {
 						...browserBase,
 						instances: [{browser: 'chromium' as const}],
