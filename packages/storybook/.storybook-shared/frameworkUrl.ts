@@ -1,14 +1,12 @@
 export type FrameworkId = 'react' | 'vue'
-export type FrameworkConfig = {id: FrameworkId; label: string; devPort: number}
-export type FrameworkLocation = {protocol: string; hostname: string}
-export type FrameworkStoryRef = {id: string; type: string; tags?: readonly string[]}
+type FrameworkConfig = {id: FrameworkId; label: string; devPort: number}
+type FrameworkLocation = {protocol: string; hostname: string; port?: string}
+type FrameworkStoryRef = {id: string; type: string; tags?: readonly string[]}
 
 export const FRAMEWORKS: readonly FrameworkConfig[] = [
 	{id: 'react', label: 'React', devPort: 6006},
 	{id: 'vue', label: 'Vue', devPort: 6007},
 ]
-
-export const FRAMEWORK_OPTIONS = FRAMEWORKS.map(f => ({value: f.id, title: f.label}))
 
 export function buildFrameworkUrl(
 	currentFrameworkId: FrameworkId,
@@ -16,15 +14,29 @@ export function buildFrameworkUrl(
 	location: FrameworkLocation,
 	storyData?: FrameworkStoryRef
 ): string {
-	const skipStory = target.id === 'vue' && storyData?.tags?.includes('react-only')
-	const path = storyData && !skipStory ? `?path=/${storyData.type === 'docs' ? 'docs' : 'story'}/${storyData.id}` : ''
+	const skipStory =
+		target.id !== currentFrameworkId && Boolean(storyData?.tags?.includes(`${currentFrameworkId}-only`))
+	const isNavigable = Boolean(
+		storyData && storyData.id.length > 0 && (storyData.type === 'story' || storyData.type === 'docs') && !skipStory
+	)
+	const path = isNavigable && storyData ? `?path=/${storyData.type}/${storyData.id}` : ''
 
-	if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+	const current = FRAMEWORKS.find(f => f.id === currentFrameworkId)
+	if (
+		location.hostname === 'localhost' ||
+		location.hostname === '127.0.0.1' ||
+		location.hostname === '[::1]' ||
+		(current !== undefined && location.port === String(current.devPort))
+	) {
 		return `${location.protocol}//${location.hostname}:${target.devPort}/${path}`
 	}
 
-	// Replace the explicit currentFrameworkId (first match, i.e. the `markput-<fw>` prefix)
-	// instead of sniffing with `hostname.includes()` so Vercel branch names are not misread.
-	const hostname = location.hostname.replace(currentFrameworkId, target.id)
-	return `${location.protocol}//${hostname}/${path}`
+	// Anchor hosted rewrites strictly to the paired Vercel project hostnames so branch names
+	// or unrelated domains containing `react`/`vue` are never corrupted.
+	const vercelPrefix = new RegExp(`^markput-${currentFrameworkId}(?=\\.vercel\\.app$|-git-)`)
+	if (vercelPrefix.test(location.hostname)) {
+		return `${location.protocol}//${location.hostname.replace(vercelPrefix, `markput-${target.id}`)}/${path}`
+	}
+
+	return `https://markput-${target.id}.vercel.app/${path}`
 }

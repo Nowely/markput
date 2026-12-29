@@ -1,9 +1,9 @@
 import React from 'react'
-import {Select} from 'storybook/internal/components'
+import {ActionList, Button, PopoverProvider} from 'storybook/internal/components'
 import {addons, types, useStorybookApi} from 'storybook/manager-api'
 import {create} from 'storybook/theming'
 
-import {buildFrameworkUrl, FRAMEWORK_OPTIONS, FRAMEWORKS, type FrameworkId} from './frameworkUrl'
+import {buildFrameworkUrl, FRAMEWORKS, type FrameworkId} from './frameworkUrl'
 
 const ADDON_ID = 'framework-switcher'
 const TOOL_ID = `${ADDON_ID}/tool`
@@ -27,23 +27,59 @@ export function registerManager(currentFrameworkId: FrameworkId): void {
 		theme: brandTheme(darkMedia.matches ? 'dark' : 'light'),
 	})
 
+	const currentFramework = FRAMEWORKS.find(f => f.id === currentFrameworkId) ?? FRAMEWORKS[0]
+
 	function FrameworkSwitcherTool() {
 		const api = useStorybookApi()
 
-		return React.createElement(Select, {
+		return React.createElement(PopoverProvider, {
 			ariaLabel: 'Framework',
-			options: FRAMEWORK_OPTIONS,
-			defaultOptions: currentFrameworkId,
-			onSelect: value => {
-				const target = FRAMEWORKS.find(f => f.id === value)
-				if (!target || target.id === currentFrameworkId) return
-				window.location.href = buildFrameworkUrl(
-					currentFrameworkId,
-					target,
-					window.location,
-					api.getCurrentStoryData()
-				)
-			},
+			placement: 'bottom-start',
+			padding: 0,
+			popover: ({onHide}) =>
+				React.createElement(
+					ActionList,
+					null,
+					FRAMEWORKS.map(framework => {
+						if (framework.id === currentFrameworkId) {
+							return React.createElement(
+								ActionList.Item,
+								{key: framework.id, active: true},
+								React.createElement(
+									ActionList.Action,
+									{ariaLabel: false, onClick: onHide, 'aria-current': 'page'},
+									React.createElement(ActionList.Text, null, framework.label)
+								)
+							)
+						}
+						const href = buildFrameworkUrl(
+							currentFrameworkId,
+							framework,
+							window.location,
+							api.getCurrentStoryData()
+						)
+						return React.createElement(
+							ActionList.Item,
+							{key: framework.id},
+							React.createElement(
+								ActionList.Link,
+								{ariaLabel: false, href, onClick: onHide},
+								React.createElement(ActionList.Text, null, framework.label)
+							)
+						)
+					})
+				),
+			// oxlint-disable-next-line no-unsafe-type-assertion -- PopoverProviderProps types children with type `string`, though Storybook's Button forwards refs as expected at runtime.
+			children: React.createElement(
+				Button,
+				{
+					variant: 'ghost',
+					padding: 'small',
+					ariaLabel: `Framework: ${currentFramework.label}`,
+					tooltip: 'Switch framework',
+				},
+				currentFramework.label
+			) as unknown as React.ReactElement<React.DOMAttributes<Element>, string>,
 		})
 	}
 
