@@ -19,7 +19,9 @@ export default defineMain({
 	// oxc-resolver@11.21.2 / createModuleResolver do not honor moduleSuffixes or docgenTsconfig.
 	// Classic builder docgen preserves autodocs prop tables until upstream fixes / Storybook 12.
 	features: {docgenServer: false},
-	storySorts: [{method: 'alphabetical', order: ['Markput', 'Notion', 'Styled'], locales: 'en-US'}],
+	storySorts: [
+		{method: 'alphabetical', order: ['Markput', 'Notion', 'Styled', 'API', 'Clipboard'], locales: 'en-US'},
+	],
 	staticDirs: devPublicStaticDirs,
 	viteFinal: withFrameworkVite('react', react()),
 })

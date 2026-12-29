@@ -11,6 +11,7 @@ import {MaterialMentions} from './components/MaterialMentions'
 
 export default {
 	title: 'Styled/Material',
+	tags: ['react-only'],
 	component: MarkedInput,
 	/** A plain annotated field: this page never splits its value into rows (ADR-0011). */
 	args: {separator: null},

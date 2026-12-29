@@ -4,8 +4,9 @@ Status: needs-info
 
 Grouping is half applied. Of 11 pages, 8 titles carry a group segment and 3 are bare roots:
 `MarkedInput` (Base), `Clipboard`, `Api`. `Api` and `API/Slots` are two distinct roots
-differing only in case. `storySort.order` lists 3 of the 5 actual roots
-(`.storybook/annotations.base.ts:31`). `MarkedInput` is simultaneously a root with its own
+differing only in case. `storySorts.order` in `.storybook-{react,vue}/main.ts` now lists all 5
+roots (`['Markput', 'Notion', 'Styled', 'API', 'Clipboard']`), while the `Api`/`API/Slots` split
+and bare roots remain open. `MarkedInput` is simultaneously a root with its own
 stories and the parent of four subgroups. `Styled/*` appears only in the React sidebar — all
 three of its pages are React-only integration demos (antd `Tag`, MUI `Chip`, rsuite).
 

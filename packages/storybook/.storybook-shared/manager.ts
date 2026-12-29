@@ -1,5 +1,6 @@
 import React from 'react'
 import {Select} from 'storybook/internal/components'
+import type {API_LeafEntry} from 'storybook/internal/types'
 import {addons, types, useStorybookApi} from 'storybook/manager-api'
 import {create} from 'storybook/theming'
 
@@ -16,7 +17,8 @@ const FRAMEWORK_OPTIONS = FRAMEWORKS.map(f => ({value: f.id, title: f.label}))
 const ADDON_ID = 'framework-switcher'
 const TOOL_ID = `${ADDON_ID}/tool`
 
-// Picked once at load: Storybook's manager cannot switch a custom theme live.
+let removeMediaListener: (() => void) | undefined
+
 const brandTheme = (base: 'light' | 'dark') =>
 	create({
 		base,
@@ -28,25 +30,29 @@ const brandTheme = (base: 'light' | 'dark') =>
 	})
 
 export function registerManager(currentFrameworkId: FrameworkId): void {
+	const darkMedia = window.matchMedia('(prefers-color-scheme: dark)')
+
 	addons.setConfig({
-		theme: brandTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
+		theme: brandTheme(darkMedia.matches ? 'dark' : 'light'),
 	})
 
-	const getUrlForFramework = (target: FrameworkConfig, storyId?: string): string => {
-		const path = storyId ? `?path=/story/${storyId}` : ''
+	const getUrlForFramework = (target: FrameworkConfig, storyData?: API_LeafEntry): string => {
+		const skipStory = target.id === 'vue' && storyData?.tags.includes('react-only')
+		const path =
+			storyData && !skipStory ? `?path=/${storyData.type === 'docs' ? 'docs' : 'story'}/${storyData.id}` : ''
 
-		if (window.location.hostname === 'localhost') {
-			return `http://localhost:${target.devPort}/${path}`
+		if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+			return `${window.location.protocol}//${window.location.hostname}:${target.devPort}/${path}`
 		}
 
+		// Replace the explicit currentFrameworkId (first match, i.e. the `markput-<fw>` prefix)
+		// instead of sniffing with `hostname.includes()` so Vercel branch names are not misread.
 		const hostname = window.location.hostname.replace(currentFrameworkId, target.id)
 		return `${window.location.protocol}//${hostname}/${path}`
 	}
 
 	function FrameworkSwitcherTool() {
 		const api = useStorybookApi()
-		// oxlint-disable-next-line typescript-eslint/no-unnecessary-condition
-		const storyId = api.getCurrentStoryData()?.id
 
 		return React.createElement(Select, {
 			ariaLabel: 'Framework',
@@ -55,12 +61,19 @@ export function registerManager(currentFrameworkId: FrameworkId): void {
 			onSelect: value => {
 				const target = FRAMEWORKS.find(f => f.id === value)
 				if (!target || target.id === currentFrameworkId) return
-				window.location.href = getUrlForFramework(target, storyId)
+				window.location.href = getUrlForFramework(target, api.getCurrentStoryData())
 			},
 		})
 	}
 
-	addons.register(ADDON_ID, () => {
+	addons.register(ADDON_ID, api => {
+		removeMediaListener?.()
+		const handleThemeChange = (event: MediaQueryListEvent) => {
+			api.setOptions({theme: brandTheme(event.matches ? 'dark' : 'light')})
+		}
+		darkMedia.addEventListener('change', handleThemeChange)
+		removeMediaListener = () => darkMedia.removeEventListener('change', handleThemeChange)
+
 		addons.add(TOOL_ID, {
 			type: types.TOOL,
 			title: 'Framework',

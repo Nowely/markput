@@ -12,6 +12,7 @@ import {withStyle} from '../../shared/lib/withStyle.react'
 
 export default {
 	title: 'Styled/Rsuite',
+	tags: ['react-only'],
 	component: MarkedInput,
 	decorators: [withStyle('rsuite.min.css')],
 	/** A plain annotated field: this page never splits its value into rows (ADR-0011). */
