@@ -2,6 +2,7 @@ import {faker} from '@faker-js/faker'
 import {beforeEach, describe, expect, it} from 'vite-plus/test'
 
 import {countMarks, dedent, findMaxDepth, tokensToDebugTree} from './__testing__/tokensToDebugTree'
+import {toString} from './__testing__/toString'
 import {Parser} from './Parser'
 import type {MarkToken, Markup, Token} from './types'
 
@@ -1315,6 +1316,71 @@ describe('Parser', () => {
 					1.2: TEXT "" [5-5]
 				 2: TEXT " tail" [6-11]"
 			`)
+		})
+	})
+
+	describe('conflict resolution inside nested slots', () => {
+		it('rejects a match straddling the enclosing slot after an earlier child', () => {
+			const p = new Parser(['**__slot__**', '`__value__`', '[__value__](__meta__)'])
+			const input = '** `x` [a ** b](url)'
+			const result = p.parse(input)
+
+			expect(toString(result)).toBe(input)
+			expect(tokensToDebugTree(result)).toMatchInlineSnapshot(`
+				"0: TEXT "" [0-0]
+				 1: MARK "** \`x\` [a **" [0-12] [value="", slot=" \`x\` [a "]
+					1.0: TEXT " " [2-3]
+					1.1: MARK "\`x\`" [3-6] [value="x"]
+					1.2: TEXT " [a " [6-10]
+				 2: TEXT " b](url)" [12-20]"
+			`)
+		})
+
+		it('rejects a match inside enclosing meta after a slot child', () => {
+			const p = new Parser(['@[__slot__](__meta__)', '#[__value__]', '(__value__)'])
+			const input = '@[ #[x] ]((y))'
+			const result = p.parse(input)
+
+			expect(toString(result)).toBe(input)
+			expect(tokensToDebugTree(result)).toMatchInlineSnapshot(`
+				"0: TEXT "" [0-0]
+				 1: MARK "@[ #[x] ]((y))" [0-14] [value="", meta="(y)", slot=" #[x] "]
+					1.0: TEXT " " [2-3]
+					1.1: MARK "#[x]" [3-7] [value="x"]
+					1.2: TEXT " " [7-8]
+				 2: TEXT "" [14-14]"
+			`)
+		})
+
+		it('rejects a match straddling an outer ancestor after a nested slot closes', () => {
+			const p = new Parser(['@[__slot__]', '**__slot__**', '`__value__`', '[__value__](__meta__)'])
+			const input = '@[ ** `x` ** [a ] b](url)'
+			const result = p.parse(input)
+
+			expect(toString(result)).toBe(input)
+
+			const checkNonInverted = (tokens: Token[]): void => {
+				for (const token of tokens) {
+					expect(token.position.start).toBeLessThanOrEqual(token.position.end)
+					if (token.type === 'mark') checkNonInverted(token.children)
+				}
+			}
+			checkNonInverted(result)
+
+			const outer = getMarkToken(result)
+			expect(outer.content).not.toContain('[a ] b](url)')
+		})
+
+		it('accepts multiple sibling children inside an enclosing slot', () => {
+			const p = new Parser(['**__slot__**', '`__value__`'])
+			const input = '** `a` `b` **'
+			const result = p.parse(input)
+
+			expect(toString(result)).toBe(input)
+			const bold = getMarkToken(result)
+			expect(bold.children).toHaveLength(5)
+			expect(bold.children.filter(t => t.type === 'mark')).toHaveLength(2)
+			expect(bold.children.filter(t => t.type === 'text')).toHaveLength(3)
 		})
 	})
 })
