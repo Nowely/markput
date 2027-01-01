@@ -8,16 +8,20 @@ import type {Match} from './Match'
  */
 
 /**
- * The single conflict authority: drops every match that overlaps the last kept
- * one without nesting inside its slot. `TreeBuilder.build` assumes its input
+ * The single conflict authority: drops every match that overlaps any open kept
+ * match without nesting inside its slot. `TreeBuilder.build` assumes its input
  * already passed through here.
  */
 export function acceptMatches(matches: Match[]): Match[] {
 	const accepted: Match[] = []
-	let last: Match | null = null
+	const open: Match[] = []
 	for (const match of matches) {
-		if (last && match.conflictsWith(last)) continue
-		last = match
+		while (open.length > 0 && open[open.length - 1].end <= match.start) {
+			open.pop()
+		}
+		const enclosing = open.at(-1)
+		if (enclosing && match.conflictsWith(enclosing)) continue
+		open.push(match)
 		accepted.push(match)
 	}
 	return accepted
