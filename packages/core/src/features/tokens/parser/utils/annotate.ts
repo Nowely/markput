@@ -1,6 +1,8 @@
 import {PLACEHOLDER} from '../constants'
 import type {Markup} from '../types'
 
+const PLACEHOLDER_PATTERN = new RegExp(`${PLACEHOLDER.Value}|${PLACEHOLDER.Meta}|${PLACEHOLDER.Slot}`, 'g')
+
 /**
  * Make annotation from the markup for Parser
  *
@@ -23,8 +25,16 @@ export function annotate(
 		slot?: string
 	}
 ): string {
-	return (markup as string)
-		.replaceAll(PLACEHOLDER.Value, params.value ?? '')
-		.replaceAll(PLACEHOLDER.Meta, params.meta ?? '')
-		.replaceAll(PLACEHOLDER.Slot, params.slot ?? '')
+	return (markup as string).replace(PLACEHOLDER_PATTERN, placeholder => {
+		switch (placeholder) {
+			case PLACEHOLDER.Value:
+				return params.value ?? ''
+			case PLACEHOLDER.Meta:
+				return params.meta ?? ''
+			case PLACEHOLDER.Slot:
+				return params.slot ?? ''
+			default:
+				return placeholder
+		}
+	})
 }

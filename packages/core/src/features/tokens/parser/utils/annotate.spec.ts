@@ -59,4 +59,32 @@ describe(`Utility: ${annotate.name}`, () => {
 		const result = annotate(markup, {slot: 'Hello #[world]'})
 		expect(result).toBe('@[Hello #[world]]')
 	})
+
+	it('does not re-substitute placeholder literals inside substituted values', () => {
+		expect(
+			annotate('```__meta__\n__value__\n```', {
+				value: 'const x = "__meta__"',
+				slot: 'const x = "__meta__"',
+				meta: 'ts',
+			})
+		).toBe('```ts\nconst x = "__meta__"\n```')
+
+		expect(
+			annotate('```__meta__\n__value__\n```', {
+				value: 'a __slot__ b',
+				slot: 'a __slot__ b',
+				meta: 'ts',
+			})
+		).toBe('```ts\na __slot__ b\n```')
+
+		expect(annotate('@[__value__](__meta__)', {value: '__meta__ __slot__', meta: 'M', slot: 'S'})).toBe(
+			'@[__meta__ __slot__](M)'
+		)
+	})
+
+	it('preserves dollar replacement sequences literally', () => {
+		expect(annotate('@[__value__](__meta__)', {value: "cost $$100 $& $' $`", meta: '$&'})).toBe(
+			"@[cost $$100 $& $' $`]($&)"
+		)
+	})
 })
